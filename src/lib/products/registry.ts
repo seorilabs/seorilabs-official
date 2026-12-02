@@ -1009,5 +1009,28 @@ export const products: Product[] = [
 				updated: '2026-12-02'
 			}
 		]
+	},
+	{
+		slug: 'odomark',
+		order: 124,
+		status: 'upcoming',
+		category: 'app',
+		hasLanding: false,
+		updatedOn: '2026-12-03',
+		name: { ko: 'Odomark', en: 'Odomark' },
+		tagline: {
+			ko: '다음 정비 시기를 놓치지 않는 오프라인 차량 정비·주유 기록',
+			en: 'An offline car maintenance and fuel log that shows when service is due.'
+		},
+		badges: { ko: ['생활 앱'], en: ['App'] },
+		channels: [],
+		media: {},
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/odomark/privacy/', en: '/en/apps/odomark/privacy/' },
+				updated: '2026-12-03'
+			}
+		]
 	}
 ];
