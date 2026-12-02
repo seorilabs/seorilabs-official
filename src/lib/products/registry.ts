@@ -986,5 +986,28 @@ export const products: Product[] = [
 				updated: '2026-11-21'
 			}
 		]
+	},
+	{
+		slug: 'dial-in-brew',
+		order: 123,
+		status: 'upcoming',
+		category: 'app',
+		hasLanding: false,
+		updatedOn: '2026-12-02',
+		name: { ko: 'Dial-In Brew', en: 'Dial-In Brew' },
+		tagline: {
+			ko: '핸드드립 두 잔을 비교하고 마음에 드는 레시피를 저장하세요.',
+			en: 'Compare two pour-over brews and save the recipe you prefer.'
+		},
+		badges: { ko: ['생활 앱'], en: ['App'] },
+		channels: [],
+		media: {},
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/dial-in-brew/privacy/', en: '/en/apps/dial-in-brew/privacy/' },
+				updated: '2026-12-02'
+			}
+		]
 	}
 ];
