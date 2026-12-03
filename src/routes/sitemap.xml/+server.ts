@@ -58,6 +58,11 @@ const LEGAL_INDEX_UPDATED = latest(
 
 const groups: SitemapGroup[] = [
 	{
+		priority: '0.5',
+		lastmod: '2026-12-03',
+		pages: pair('/apps/cutlist-offcut/privacy/', '/en/apps/cutlist-offcut/privacy/')
+	},
+	{
 		priority: '0.6',
 		lastmod: '2026-11-27',
 		pages: [{ path: '/en/studio/', hreflang: HREFLANG.en }]
