@@ -21,6 +21,7 @@ const KO_PATHS = [
 	'/apps/babycare/privacy/',
 	'/apps/babycare/account-deletion/',
 	'/apps/cutlist-offcut/privacy/',
+	'/apps/fretrelay/privacy/',
 	'/apps/cycle-pair/privacy/',
 	'/apps/cycle-pair/account-deletion/',
 	'/apps/four-alike/privacy/',
