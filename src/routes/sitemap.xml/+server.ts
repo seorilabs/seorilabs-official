@@ -60,6 +60,11 @@ const groups: SitemapGroup[] = [
 	{
 		priority: '0.5',
 		lastmod: '2026-12-04',
+		pages: pair('/apps/limitpack/privacy/', '/en/apps/limitpack/privacy/')
+	},
+	{
+		priority: '0.5',
+		lastmod: '2026-12-04',
 		pages: pair('/apps/fretrelay/privacy/', '/en/apps/fretrelay/privacy/')
 	},
 	{
