@@ -9,14 +9,14 @@ export const matchPicturePrivacyContent: Record<'ko' | 'en', LegalDocContent> = 
 	ko: {
 		title: '같은 그림 찾아보기 / Match Symbols 개인정보 처리방침',
 		description:
-			'iOS 같은 그림 찾아보기 1.1.8의 광고 동의, 추적 허용, 기록과 동의 데이터 처리 안내입니다.',
+			'iOS 같은 그림 찾아보기의 게임 기록, 광고 동의, 추적 허용 및 사용 통계 처리 안내입니다.',
 		kicker: 'Match Symbols Privacy Policy',
-		lastUpdated: '2026년 10월 14일',
+		lastUpdated: '2026년 12월 6일',
 		lastUpdatedLabel: '작성일',
 		backLabel: '서리랩스 홈으로',
 		languageLabel: '언어',
 		intro:
-			'이 문서는 Seori Labs의 iOS 앱 Match Symbols(앱 식별자 com.github.magicsih.MatchSymbol) 1.1.8 버전의 데이터 처리를 설명합니다. 해당 버전이 공개되기 전에는 예정된 변경에 대한 안내이며, 이전 버전에는 같은 동작이 적용된다고 보장하지 않습니다. 이 앱의 데이터 처리에는 회사 공통 방침보다 앱별 고지가 우선합니다.',
+			'이 문서는 Seori Labs의 iOS 앱 Match Symbols(앱 식별자 com.github.magicsih.MatchSymbol) 1.1.8 및 1.1.10 버전의 데이터 처리를 설명합니다. 이 앱의 데이터 처리에는 회사 공통 방침보다 앱별 고지가 우선합니다.',
 		sections: [
 			{
 				title: '게임 기록과 Game Center',
@@ -35,30 +35,36 @@ export const matchPicturePrivacyContent: Record<'ko' | 'en', LegalDocContent> = 
 			{
 				title: '동의 처리를 위한 데이터',
 				body: [
-					'광고가 없어도 Google UMP는 필요한 동의 정보를 확인하기 위해 대략적 위치·제품 상호작용·성능 정보를 앱 기능 목적으로 처리할 수 있습니다. 이 iOS 1.1.8 빌드는 별도의 앱 이용 통계를 전송하지 않습니다. 광고·동의 SDK가 처리할 수 있는 데이터는 위의 광고 및 동의 처리 안내를 따릅니다.'
+					'광고가 없어도 Google UMP는 필요한 동의 정보를 확인하기 위해 대략적 위치·제품 상호작용·성능 정보를 앱 기능 목적으로 처리할 수 있습니다.'
+				]
+			},
+			{
+				title: '사용 통계',
+				body: [
+					'iOS 1.1.10에서 사용 통계는 기본적으로 꺼져 있습니다. 설정에서 사용 통계를 켜면 Google Firebase Analytics가 앱 실행, 안내 진행, 게임 시작과 완료, 완료 시간, 오답 수, 최고 기록과 같은 이벤트를 받습니다. 앱 설치를 구분하는 식별자, 기기와 앱 정보, 접속 IP에서 추정한 대략적 위치와 SDK 진단 정보가 함께 처리될 수 있습니다. 이 정보는 게임 흐름을 파악하고 문제를 찾는 데 사용합니다.',
+					'설정에서 언제든 사용 통계를 끌 수 있습니다. 끄면 이후 수집을 멈추며 플레이와 기록 저장은 계속 사용할 수 있습니다. 이미 전송한 데이터의 삭제는 아래 연락처로 요청할 수 있습니다. 분석 데이터는 서비스의 데이터 보관 설정에 따라 보관됩니다.'
 				]
 			},
 			{
 				title: '처리 사업자·보관·문의',
 				body: [
-					'광고와 동의 처리에는 Google AdMob·UMP, 순위표에는 Apple Game Center를 사용합니다. 네트워크 요청에는 HTTPS를 사용합니다. Google과 Apple은 해당 서비스의 정책에 따라 사용자 국가 밖에서 정보를 처리할 수 있습니다. 전송한 정보의 보관·국제 이전·권리 처리에는 각 제공자의 정책도 적용됩니다. 개인정보 열람·정정·삭제·처리 제한 또는 앱 문의는 cs@seorilabs.com으로 보내 주세요. 요청 처리에 필요한 최소한의 정보를 알려 주시고 비밀번호·인증 토큰은 보내지 마세요.'
+					'광고와 동의 처리에는 Google AdMob·UMP를, 순위표에는 Apple Game Center를, 사용 통계에는 Google Firebase Analytics를 사용합니다. 네트워크 요청에는 HTTPS를 사용합니다. Google과 Apple은 해당 서비스의 정책에 따라 사용자 국가 밖에서 정보를 처리할 수 있습니다. 전송한 정보의 보관·국제 이전·권리 처리에는 각 제공자의 정책도 적용됩니다. 개인정보 열람·정정·삭제·처리 제한 또는 앱 문의는 cs@seorilabs.com으로 보내 주세요. 요청 처리에 필요한 최소한의 정보를 알려 주시고 비밀번호·인증 토큰은 보내지 마세요.'
 				]
 			}
 		],
-		footerNote:
-			'이 고지는 iOS 1.1.8 버전의 예정된 동작을 설명합니다. 해당 버전 공개 전에는 이전 버전의 추적 허용이나 광고 동작을 보장하지 않습니다.'
+		footerNote: '사용 통계 항목은 iOS 1.1.10부터 적용됩니다.'
 	},
 	en: {
 		title: 'Match Symbols Privacy Policy',
 		description:
-			'Advertising consent, tracking permission, records and consent data in Match Symbols for iOS 1.1.8.',
+			'Game records, advertising consent, tracking permission, and usage analytics in Match Symbols for iOS.',
 		kicker: 'Match Symbols Privacy Policy',
-		lastUpdated: 'October 14, 2026',
+		lastUpdated: 'December 6, 2026',
 		lastUpdatedLabel: 'Prepared on',
 		backLabel: 'Back to Seori Labs',
 		languageLabel: 'Language',
 		intro:
-			"This notice describes data handling in Seori Labs' iOS app Match Symbols (app identifier com.github.magicsih.MatchSymbol), version 1.1.8. Before that version becomes public, it describes planned changes and does not promise the same behavior in earlier versions. This app-specific notice takes precedence over the company's general policy for this app.",
+			"This notice describes data handling in Seori Labs' iOS app Match Symbols (app identifier com.github.magicsih.MatchSymbol), versions 1.1.8 and 1.1.10. This app-specific notice takes precedence over the company's general policy for this app.",
 		sections: [
 			{
 				title: 'Game records and Game Center',
@@ -77,17 +83,23 @@ export const matchPicturePrivacyContent: Record<'ko' | 'en', LegalDocContent> = 
 			{
 				title: 'Data for consent processing',
 				body: [
-					'Even without ads, Google UMP may process approximate location, product interaction and performance data for the functionality of checking required consent. This iOS 1.1.8 build does not send separate app usage analytics. Data that advertising and consent SDKs may process is described above.'
+					'Even without ads, Google UMP may process approximate location, product interaction and performance data for the functionality of checking required consent.'
+				]
+			},
+			{
+				title: 'Usage analytics',
+				body: [
+					'Usage analytics is off by default in iOS 1.1.10. If you enable it in Settings, Google Firebase Analytics receives events such as app launches, tutorial progress, game starts and finishes, completion times, incorrect matches and best times. It may also process an app installation identifier, device and app information, approximate location inferred from your IP address, and SDK diagnostics. We use this information to understand gameplay and identify problems.',
+					'You can disable usage analytics at any time in Settings. This stops future collection. You can still play and save records. To request deletion of previously shared information, use the contact address below. Analytics data is retained according to the service’s data retention settings.'
 				]
 			},
 			{
 				title: 'Providers, retention and contact',
 				body: [
-					'The app uses Google AdMob and UMP for advertising and consent, and Apple Game Center for leaderboards. Network requests use HTTPS. Google and Apple may process information outside your country according to their service policies. Their policies also apply to retention, international transfers and rights requests for information sent to those services. For access, correction, deletion, restriction or app support, contact cs@seorilabs.com. Provide only the information needed to handle your request; do not send passwords or authentication tokens.'
+					'The app uses Google AdMob and UMP for advertising and consent, Apple Game Center for leaderboards, and Google Firebase Analytics for usage analytics. Network requests use HTTPS. Google and Apple may process information outside your country according to their service policies. Their policies also apply to retention, international transfers and rights requests for information sent to those services. For access, correction, deletion, restriction or app support, contact cs@seorilabs.com. Provide only the information needed to handle your request; do not send passwords or authentication tokens.'
 				]
 			}
 		],
-		footerNote:
-			'This notice describes planned behavior for iOS version 1.1.8. Before that version is public, it does not promise the same tracking permission or advertising behavior in earlier versions.'
+		footerNote: 'The usage analytics section applies starting with iOS version 1.1.10.'
 	}
 };
