@@ -12,8 +12,8 @@ export const bloomhandOddsContent: Record<'ko' | 'en', LegalDocContent> = {
 			'블룸핸드 친구 상자(확률형 아이템)의 종류별·친구별 확률, 보장 조건, 누적 확률, 강화 규칙입니다.',
 		kicker: 'Bloomhand Friend Box Odds',
 		intro:
-			'블룸핸드의 친구 상자는 확률형 아이템입니다. 상자 1개를 열면 아래 상자 친구 20종 가운데 1마리가 나옵니다. 상자 친구는 끝없는 도전 개량 리그에서만 등장하고, 토종 리그·10일 도전·오늘의 정원에는 영향을 주지 않습니다. 이 페이지의 확률은 게임 안 상자 화면에 표시되는 값과 같습니다.',
-		lastUpdated: '2026년 10월 1일',
+			'블룸핸드의 친구 상자는 확률형 아이템입니다. 상자 1개를 열면 아래 상자 친구 20종 가운데 1마리가 나옵니다. 상자 친구와 강화는 연습을 뺀 모든 판(꽃 축제와 무한 모드)에 나와 그 판의 점수에 영향을 줄 수 있습니다. 순위는 없습니다. 지금 앱인토스 버전에서는 끝없는 도전 개량 리그 판에만 나옵니다. 이 페이지의 확률은 게임 안 상자 화면에 표시되는 값과 같습니다.',
+		lastUpdated: '2026년 12월 6일',
 		sections: [
 			{
 				title: '판매 상품',
@@ -96,8 +96,8 @@ export const bloomhandOddsContent: Record<'ko' | 'en', LegalDocContent> = {
 			'Odds by rarity and by friend, the rare guarantee, cumulative chances and power-up rules for Bloomhand Friend Boxes (random items).',
 		kicker: 'Bloomhand Friend Box Odds',
 		intro:
-			"Friend Boxes in Bloomhand contain random items. Opening one box gives one of the 20 box friends below. Box friends appear only in the Endless Hybrid League and do not affect the Heirloom League, the 10-day challenge or Today's Garden. The odds on this page match the ones shown on the in-game box screen.",
-		lastUpdated: 'October 1, 2026',
+			"Friend Boxes in Bloomhand contain random items. Opening one box gives one of the 20 box friends below. Box friends and their upgrades can appear in every run except Practice (Flower Festival and Endless) and can affect that run's score. There are no rankings. In the current AppsInToss version they appear only in Endless Hybrid League runs. The odds on this page match the ones shown on the in-game box screen.",
+		lastUpdated: 'December 6, 2026',
 		sections: [
 			{
 				title: 'Products',
