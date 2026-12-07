@@ -18,7 +18,7 @@ export const stitchPlanPrivacyContent: Record<'ko' | 'en', LegalDocContent> = {
 				"title": "뜨개 기록 보관",
 				"body": [
 					"시험편 측정값, 비교 초안, 저장한 계획, 단위와 언어 설정을 기기에 저장합니다. 로그인 없이 계산과 저장 기능을 이용할 수 있습니다. Seori Labs는 뜨개 기록을 서버로 보내거나 별도의 앱 이용 통계를 수집하지 않습니다.",
-					"설정에서 시험편, 계획과 초안을 삭제할 수 있습니다. 백업을 내보내면 Android에서 사용자가 선택한 위치나 앱으로 파일을 보냅니다. Stitch Plan에서 데이터를 삭제해도 이미 내보낸 파일은 해당 위치에 남습니다."
+					"설정에서 시험편, 계획과 초안을 삭제할 수 있습니다. 백업을 내보내면 Android에서 사용자가 선택한 위치나 앱으로 파일을 보냅니다. Stitch Plan에서 데이터를 삭제해도 이미 내보낸 파일은 해당 위치에 남습니다. 공유할 때 쓰는 임시 사본은 기기의 앱 캐시에 두고, 다음에 내보낼 때 24시간이 지난 사본을 삭제합니다."
 				]
 			},
 			{
@@ -57,7 +57,7 @@ export const stitchPlanPrivacyContent: Record<'ko' | 'en', LegalDocContent> = {
 				"title": "Knitting records on your device",
 				"body": [
 					"Stitch Plan stores swatch measurements, comparison drafts, saved plans, unit and language settings on your device. You can calculate and save without creating an account. Seori Labs does not send knitting records to a server or collect its own in-app usage analytics.",
-					"You can delete swatches, plans and drafts in Settings. Exported backups are files that Android sends to the destination or app you choose. Deleting the data in Stitch Plan leaves any files you previously exported at that destination."
+					"You can delete swatches, plans and drafts in Settings. Exported backups are files that Android sends to the destination or app you choose. Deleting the data in Stitch Plan leaves any files you previously exported at that destination. We keep a temporary copy in the app cache for the sharing destination to read. The next export removes copies that are more than 24 hours old."
 				]
 			},
 			{
