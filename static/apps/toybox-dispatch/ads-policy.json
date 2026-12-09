@@ -1,0 +1,6 @@
+{
+	"rewarded_parcel_hint_enabled": true,
+	"rewarded_parcel_hint_cooldown_s": 180,
+	"rewarded_parcel_hint_session_cap": 2,
+	"rewarded_parcel_hint_daily_cap": 4
+}

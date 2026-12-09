@@ -63,6 +63,11 @@ const groups: SitemapGroup[] = [
 		pages: pair('/apps/stitch-plan/privacy/', '/en/apps/stitch-plan/privacy/')
 	},
 	{
+		priority: '0.3',
+		lastmod: '2026-12-09',
+		pages: pair('/apps/toybox-dispatch/privacy/', '/en/apps/toybox-dispatch/privacy/')
+	},
+	{
 		priority: '0.5',
 		lastmod: '2026-12-04',
 		pages: pair('/apps/limitpack/privacy/', '/en/apps/limitpack/privacy/')
