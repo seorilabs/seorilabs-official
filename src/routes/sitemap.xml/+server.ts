@@ -58,6 +58,11 @@ const LEGAL_INDEX_UPDATED = latest(
 
 const groups: SitemapGroup[] = [
 	{
+		priority: '0.3',
+		lastmod: '2026-12-13',
+		pages: pair('/apps/betta-raising/privacy/', '/en/apps/betta-raising/privacy/')
+	},
+	{
 		priority: '0.5',
 		lastmod: '2026-12-08',
 		pages: pair('/apps/stitch-plan/privacy/', '/en/apps/stitch-plan/privacy/')
