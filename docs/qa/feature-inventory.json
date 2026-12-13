@@ -87,7 +87,7 @@
 		{
 			"id": "seo-discovery",
 			"core": true,
-			"paths": ["src/lib/seo/**", "src/routes/sitemap.xml/**", "src/routes/robots.txt/**"]
+			"paths": ["src/lib/seo/**", "src/routes/sitemap.xml/**", "src/routes/robots.txt/**", "static/ads.txt"]
 		}
 	]
 }
