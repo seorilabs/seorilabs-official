@@ -3,7 +3,10 @@
 		bettaAtelierPrivacyContent,
 		bettaAtelierPrivacyPaths
 	} from '$lib/bettaAtelierPrivacyContent';
+	import { site } from '$lib/content';
 	import LegalDocPage from '$lib/legal/LegalDocPage.svelte';
+
+	const contactHref = `mailto:${site.email}?subject=${encodeURIComponent('Betta Atelier 계정 삭제 요청')}`;
 </script>
 
 <LegalDocPage
@@ -11,5 +14,5 @@
 	content={bettaAtelierPrivacyContent.ko}
 	docKind="privacy"
 	documentPaths={bettaAtelierPrivacyPaths}
-	contactHref="mailto:cs@seorilabs.com?subject=Betta%20Atelier%20account%20deletion%20request"
+	{contactHref}
 />

@@ -25,7 +25,7 @@ export const bettaAtelierPrivacyContent: Record<Locale, LegalDocContent> = {
 			{
 				title: 'Google Play 결제',
 				body: [
-					'Google Play가 결제 수단과 주문을 처리합니다. 앱은 결제 카드 정보를 받지 않습니다. Seori Labs Platform은 상품, 주문과 구매 확인 정보, 계정 식별자, 지급과 환불 상태를 처리해 구매한 진주와 권리를 기록하고 복원합니다.',
+					'Google Play가 결제 수단과 주문을 처리합니다. Seori Labs Platform은 상품, 주문과 구매 확인 정보, 계정 식별자, 지급과 환불 상태를 처리해 구매한 진주와 권리를 기록하고 복원합니다.',
 					'결제·환불 기록은 거래 확인, 중복 지급 방지, 분쟁 대응과 관련 법령에 따른 보존을 위해 유지합니다.'
 				]
 			},
@@ -60,7 +60,7 @@ export const bettaAtelierPrivacyContent: Record<Locale, LegalDocContent> = {
 			{
 				title: 'Google Play purchases',
 				body: [
-					'Google Play handles payment methods and orders. The app does not receive your card details. Seori Labs Platform processes product and order details, purchase verification information, account identifiers, and grant and refund status to record and restore purchased pearls and benefits.',
+					'Google Play handles payment methods and orders. Seori Labs Platform processes product and order details, purchase verification information, account identifiers, and grant and refund status to record and restore purchased pearls and benefits.',
 					'We retain purchase and refund records to verify transactions, prevent duplicate grants, resolve disputes, and meet legal recordkeeping requirements.'
 				]
 			},
