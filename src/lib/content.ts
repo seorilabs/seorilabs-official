@@ -133,6 +133,13 @@ export const content: Record<Locale, HomeContent> = {
 						'서울 아파트 매매와 전월세 실거래가, 온비드 공매, 청약 결과를 단지별로 찾아봅니다. 공공기관이 공개한 신고 자료를 계약일 기준으로 정리합니다.',
 					href: 'https://apt.seorilabs.com/',
 					badges: ['웹사이트', '공공데이터']
+				},
+				{
+					name: '기업도감',
+					description:
+						'전국 사업장의 국민연금 가입자 규모와 추정 평균 연봉을 업종과 지역별로 찾아봅니다. 국민연금공단과 금융감독원이 공개한 자료를 정리합니다.',
+					href: 'https://firmdex.seorilabs.com/',
+					badges: ['웹사이트', '공공데이터']
 				}
 			]
 		},
@@ -208,6 +215,13 @@ export const content: Record<Locale, HomeContent> = {
 					description:
 						'Look up Seoul apartment sale and rental prices, public auctions, and housing subscription results by complex, compiled from official reports.',
 					href: 'https://apt.seorilabs.com/',
+					badges: ['Website', 'Korean only']
+				},
+				{
+					name: 'Firmdex',
+					description:
+						'Explore Korean workplaces by size, industry, region, and estimated average salary, compiled from public pension and corporate disclosure data.',
+					href: 'https://firmdex.seorilabs.com/',
 					badges: ['Website', 'Korean only']
 				}
 			]
