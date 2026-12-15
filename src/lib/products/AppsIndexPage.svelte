@@ -44,7 +44,7 @@
 		{ hreflang: 'en', path: '/en' + base }
 	]}
 	xDefaultPath={base}
-	image={ogImage(locale === 'ko' ? '/og/apps-1200x630.png' : '/og/apps-en-1200x630.png', c.title)}
+	image={ogImage(`/og/${category}s${locale === 'ko' ? '' : '-en'}-1200x630.png`, c.title)}
 	jsonLd={[
 		breadcrumbSchema([
 			{ name: site.name, path: homeHref(locale) },

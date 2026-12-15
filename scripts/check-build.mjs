@@ -69,6 +69,9 @@ for (const prefix of ['', '/en']) {
 			continue;
 		}
 		const html = readFileSync(path, 'utf8');
+		const artwork = `/og/${category}s${prefix ? '-en' : ''}-1200x630.png`;
+		if (!html.includes('property="og:image" content="' + SITE + artwork + '"'))
+			errors.push('Incorrect catalog artwork ' + path);
 		const expected = products
 			.filter((p) => p.category === category && p.status === 'live')
 			.sort((a, b) => a.order - b.order)
