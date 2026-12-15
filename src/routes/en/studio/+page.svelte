@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { content } from '$lib/content';
 	import Seo from '$lib/seo/Seo.svelte';
 	import { organizationSchema } from '$lib/seo/jsonld';
 	import SiteFooter from '$lib/ui/SiteFooter.svelte';
@@ -7,7 +6,8 @@
 
 	const path = '/en/studio/';
 	const title = 'Studio | Seori Labs';
-	const description = 'The Seori Labs studio logo and game opening for landscape and portrait screens.';
+	const description =
+		'The Seori Labs studio logo and game opening for landscape and portrait screens.';
 	const splashLogo = '/brand/seori-labs-logo-stacked-reverse.svg';
 	const frames = [
 		{ name: 'Landscape', width: 844, height: 390 },
@@ -65,7 +65,7 @@
 	</section>
 </main>
 
-<SiteFooter locale="en" tagline={content.en.footer.tagline} />
+<SiteFooter locale="en" />
 
 <style>
 	main {

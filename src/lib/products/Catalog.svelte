@@ -1,0 +1,367 @@
+<script lang="ts">
+	import { afterNavigate } from '$app/navigation';
+	import { Search, ArrowUpRight, X } from '@lucide/svelte';
+	import { content, type Locale } from '$lib/content';
+	import ProductCard from '$lib/ui/ProductCard.svelte';
+	import { catalogLink } from '$lib/ui/nav';
+	import { appsIndexContent } from './appsIndexContent';
+	import { liveProducts, upcomingProducts } from './derive';
+	import type { ProductCategory } from './types';
+	let {
+		locale,
+		category,
+		query = $bindable('')
+	}: { locale: Locale; category?: ProductCategory; query?: string } = $props();
+	const c = $derived(appsIndexContent[locale]);
+	const web = $derived(content[locale].web);
+	let input: HTMLInputElement;
+
+	const normalize = (value: string) => value.toLowerCase().replace(/[\s,:]+/g, '');
+	const term = $derived(normalize(query));
+	afterNavigate(({ from }) => {
+		if (from) query = '';
+	});
+	function reset() {
+		query = '';
+		input.focus();
+	}
+	const services = $derived(
+		category
+			? []
+			: web.sites.filter((service) =>
+					[...content.ko.web.sites, ...content.en.web.sites].some(
+						(item) =>
+							item.href === service.href &&
+							normalize(item.name + item.description + item.href).includes(term)
+					)
+				)
+	);
+	const categories: ProductCategory[] = ['app', 'game'];
+	const groups = $derived(
+		categories
+			.filter((k) => !category || category === k)
+			.map((kind) => {
+				const items = liveProducts.filter(
+					(p) =>
+						p.category === kind &&
+						[
+							...(p.searchAliases ?? []),
+							p.name.ko,
+							p.name.en,
+							p.tagline.ko,
+							p.tagline.en,
+							p.description?.[locale] ?? ''
+						].some((v) => normalize(v).includes(term))
+				);
+				return {
+					kind,
+					items,
+					link: catalogLink(locale, kind),
+					limit: category || term ? items.length : kind === 'app' ? 3 : 6
+				};
+			})
+	);
+	const count = $derived(groups.reduce((n, g) => n + g.items.length, services.length));
+	const upcoming = $derived(upcomingProducts.filter((p) => p.category === category));
+</script>
+
+<div class="catalog">
+	{#if category}
+		<h1>{c[category].title}</h1>
+		<p>{c[category].description}</p>
+	{:else}<h1 class="sr">{content[locale].metaTitle}</h1>{/if}
+	<div class="search" role="search">
+		<Search size={22} aria-hidden="true" />
+		<input
+			bind:this={input}
+			type="search"
+			placeholder={c.search}
+			aria-label={c.search}
+			bind:value={query}
+		/>
+		{#if query}<button onclick={reset} aria-label={c.reset}><X size={20} /></button>{/if}
+	</div>
+	<div class="sr" role="status">{term ? c.results + ' ' + count : ''}</div>
+	{#if !count}<div class="empty">{c.empty}<button onclick={reset}>{c.reset}</button></div>{/if}
+	{#if !category}
+		<section id="web" hidden={!services.length}>
+			<h2>{web.title}<small>{services.length}</small></h2>
+			<div class="grid sites">
+				{#each services as service (service.href)}
+					<a class="service" class:company={service.art === 'company'} href={service.href}>
+						<strong>{service.name}</strong>
+						<p>{service.description}</p>
+						<span
+							>{service.action}
+							<ArrowUpRight size={17} aria-hidden="true" />{locale === 'en'
+								? 'Korean only'
+								: ''}</span
+						>
+						<svg viewBox="0 0 206 146" aria-hidden="true">
+							{#each service.art === 'chart' ? [58, 21, 49, 38, 76] : [85, 55, 71, 14, 44] as y, i}
+								<g transform={'translate(' + (6 + 40 * i) + ' ' + y + ')'}>
+									<path fill="currentColor" opacity={(i + 1) / 10} d="M0 0l22 -9 16 9v140h-38Z" />
+									<path fill="currentColor" opacity=".25" d="M0 0l22 -9v140h-22Z" />
+									<path
+										stroke="white"
+										stroke-width="5"
+										stroke-dasharray="5 8"
+										d="M7 8v140M15 6v140M30 6v140"
+									/>
+								</g>
+							{/each}
+							<g stroke="currentColor">
+								{#if service.art === 'chart'}
+									<path stroke-width="5" fill="none" d="M0 128 59 85 90 99 173 17m-29 0h29v29" />
+								{:else}
+									<circle
+										cx="86"
+										cy="64"
+										r="39"
+										fill="white"
+										fill-opacity=".6"
+										stroke-width="8"
+									/><path stroke-width="12" d="m112 92 43 43" />
+								{/if}
+							</g>
+						</svg>
+					</a>
+				{/each}
+			</div>
+		</section>
+	{/if}
+	{#each groups as group (group.kind)}
+		{#if group.items.length}
+			<section id={group.kind + 's'}>
+				<div class="heading">
+					<h2>
+						{category ? (locale === 'ko' ? '전체' : 'All') : group.link.name}<small
+							>{group.items.length}</small
+						>
+					</h2>
+					{#if !category}<a href={group.link.path} aria-label={group.link.name + ' ' + c.more}
+							>{c.more} →</a
+						>{/if}
+				</div>
+				<div class="grid">
+					{#each group.items.slice(0, group.limit) as product (product.slug)}
+						<ProductCard {locale} {product} placement={category ? 'apps_card' : 'home_card'} />
+					{/each}
+				</div>
+			</section>
+		{/if}
+	{/each}
+	{#if !term && upcoming.length}
+		<section>
+			<h2>{c.upcoming}</h2>
+			<div class="grid">
+				{#each upcoming as product (product.slug)}<ProductCard
+						{locale}
+						{product}
+						placement="apps_card"
+					/>{/each}
+			</div>
+		</section>
+	{/if}
+</div>
+
+<style>
+	.catalog {
+		width: min(var(--container), 91%);
+		margin: 0 auto;
+		padding: 32px 0 52px;
+		word-break: keep-all;
+		overflow-wrap: anywhere;
+	}
+	.sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	h1 {
+		margin: 0;
+	}
+	p {
+		color: var(--c-muted);
+		line-height: 1.5;
+	}
+	.search,
+	.heading,
+	button,
+	.service span {
+		display: flex;
+		align-items: center;
+		color: var(--c-accent-strong);
+	}
+	.search {
+		gap: 12px;
+		padding: 0 18px;
+		background: white;
+		border: 1px solid #c9d9dc;
+		border-radius: 17px;
+	}
+	.search:focus-within {
+		outline: 2px solid var(--c-accent);
+	}
+	input {
+		min-width: 0;
+		flex: 1;
+		border: none;
+		background: none;
+		padding: 18px 0;
+		outline: none;
+		color: inherit;
+	}
+	input::-webkit-search-cancel-button {
+		display: none;
+	}
+	button {
+		background: none;
+		border: 0;
+		cursor: pointer;
+		min-height: 44px;
+		justify-content: center;
+		min-width: 44px;
+	}
+	.empty {
+		padding: 56px 0;
+		text-align: center;
+	}
+	.empty button {
+		margin: auto;
+		text-decoration: underline;
+	}
+	section {
+		margin-top: 30px;
+		scroll-margin-top: 24px;
+	}
+	.heading {
+		justify-content: space-between;
+		margin-bottom: 14px;
+	}
+	.heading a {
+		font-weight: 650;
+		font-size: 0.93rem;
+		padding: 10px 0;
+	}
+	.heading a:hover,
+	.service:hover span {
+		text-decoration: underline;
+	}
+	h2 {
+		margin: 0;
+		color: var(--c-ink);
+		font-size: 1.46rem;
+	}
+	small {
+		font-size: 0.95rem;
+		color: var(--c-muted);
+		font-weight: 500;
+		margin-left: 10px;
+	}
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 14px;
+		align-items: start;
+	}
+	.sites {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin-top: 18px;
+		align-items: stretch;
+	}
+	.service {
+		display: flex;
+		flex-direction: column;
+		position: relative;
+		overflow: hidden;
+		padding: 26px;
+		min-height: 192px;
+		background: #dcefee;
+		border-radius: 20px;
+	}
+	.company {
+		background: #e6edf7;
+	}
+	.company > svg {
+		color: #365c88;
+	}
+	.service strong {
+		font-size: 1.55rem;
+		letter-spacing: -0.04em;
+	}
+	.service p {
+		width: 65%;
+		margin: 9px 0 18px;
+		color: #374e59;
+	}
+	.service span {
+		gap: 5px;
+		font-weight: 650;
+		font-size: 0.9rem;
+		margin-top: auto;
+		flex-wrap: wrap;
+		max-width: 70%;
+	}
+	.service > svg {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		width: 37%;
+		color: var(--c-accent);
+	}
+	@media (max-width: 980px) {
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.service > svg {
+			width: 31%;
+		}
+		.service p {
+			width: 74%;
+		}
+	}
+	@media (max-width: 720px) {
+		.grid {
+			grid-template-columns: 1fr;
+			gap: 10px;
+		}
+		.catalog {
+			padding: 18px 0 32px;
+		}
+		section {
+			margin-top: 20px;
+		}
+		.service {
+			padding: 18px;
+			min-height: 156px;
+		}
+		.service strong,
+		h2 {
+			font-size: 1.25rem;
+		}
+		.service p {
+			font-size: 0.9rem;
+			margin: 7px 0 14px;
+			width: 69%;
+		}
+		.service > svg {
+			max-height: 85%;
+			width: 33%;
+		}
+		.heading {
+			margin-bottom: 8px;
+		}
+		.sites {
+			margin-top: 12px;
+		}
+		.search {
+			padding: 0 12px;
+		}
+		input {
+			padding: 14px 0;
+		}
+	}
+</style>

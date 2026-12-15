@@ -39,8 +39,6 @@ export const lizardTycoonLanding: AppLandingSet = {
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
 		contentRating: '전체이용가',
-		tagline: '모바일 게임과 생활 앱을 직접 만들고 운영합니다.',
-		backLabel: '앱 목록으로',
 		sections: [
 			{
 				kind: 'prose',
@@ -245,8 +243,6 @@ export const lizardTycoonLanding: AppLandingSet = {
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
 		contentRating: 'Rated 3+',
-		tagline: 'We build our own mobile games and everyday apps, and we run them.',
-		backLabel: 'Back to apps',
 		sections: [
 			{
 				kind: 'prose',

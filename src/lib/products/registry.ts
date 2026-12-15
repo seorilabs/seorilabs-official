@@ -3,7 +3,7 @@ import type { Product } from '$lib/products/types';
 /**
  * 서리랩스 제품 단일 원장.
  *
- * 홈 제품 섹션, /apps/ 목록, /apps/{slug}/ 랜딩, /legal/ 인덱스, sitemap이
+ * 홈 제품 섹션, /apps/ 및 /games/ 목록, /apps/{slug}/ 랜딩, /legal/ 인덱스, sitemap이
  * 모두 이 배열에서 파생된다. 새 앱은 여기에 항목을 추가하면 된다.
  *
  * name과 tagline은 실제 스토어 등록 문구를 따른다. 임의로 고쳐 쓰면 심사 문구와
@@ -12,6 +12,7 @@ import type { Product } from '$lib/products/types';
 export const products: Product[] = [
 	{
 		slug: 'lizard-tycoon',
+		searchAliases: ['안녕, 도마뱀: 나만의 픽셀 펫 키우기', 'Hello, Lizards: Pixel Pet Care'],
 		order: 1,
 		status: 'live',
 		category: 'game',
@@ -154,6 +155,7 @@ export const products: Product[] = [
 	},
 	{
 		slug: 'spiritgate-defenders',
+		searchAliases: ['혼문: 픽셀 디펜스 RPG', 'Spiritgate: Pixel Defense RPG'],
 		order: 5,
 		status: 'live',
 		category: 'game',
@@ -349,6 +351,7 @@ export const products: Product[] = [
 	},
 	{
 		slug: 'lucid-reels',
+		searchAliases: ['Slot Machine Collection'],
 		order: 12,
 		status: 'live',
 		category: 'game',
@@ -683,18 +686,18 @@ export const products: Product[] = [
 	{
 		slug: 'slot-defense',
 		order: 110,
-		status: 'upcoming',
+		status: 'live',
 		category: 'game',
 		hasLanding: false,
-		updatedOn: '2026-11-16',
+		updatedOn: '2026-12-16',
 		name: { ko: '타이탄스트라이드: 코어 디펜스', en: 'Titanstride: Core Defense' },
 		tagline: {
-			ko: '릴에서 얻은 영웅으로 도시를 지키는 전략 디펜스',
-			en: 'A reel-driven strategy defense game'
+			ko: '릴을 돌려 영웅을 모으고, 배치와 합성으로 몰려오는 기계를 막아 도시를 지키세요.',
+			en: 'Spin for heroes, merge your squad and hold the line against the machines.'
 		},
-		badges: { ko: ['비공개 테스트 중'], en: ['In private testing'] },
-		channels: [],
-		media: { icon: '/products/slot-defense/icon.svg' },
+		badges: { ko: ['게임'], en: ['Game'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.slotdefense' }],
+		media: { icon: '/products/slot-defense/icon-256.webp' },
 		legal: [
 			{
 				kind: 'privacy',
@@ -706,17 +709,17 @@ export const products: Product[] = [
 	{
 		slug: 'titanstride',
 		order: 109,
-		status: 'upcoming',
+		status: 'live',
 		category: 'game',
 		hasLanding: false,
-		updatedOn: '2026-11-11',
+		updatedOn: '2026-12-16',
 		name: { ko: 'Titanstride', en: 'Titanstride' },
 		tagline: {
-			ko: '게이트를 골라 부대를 이끌고 120단계 캠페인에 도전하세요.',
-			en: 'Lead your squad through gates in a 120-stage campaign.'
+			ko: '게이트를 골라 부대를 키우세요. 120단계 캠페인과 무기 12종, 무한 방어에 도전합니다.',
+			en: 'Lead your squad through gates. Unlock 12 weapons across a 120-stage campaign.'
 		},
-		badges: { ko: ['비공개 테스트 준비'], en: ['Preparing private tests'] },
-		channels: [],
+		badges: { ko: ['게임'], en: ['Game'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.titanstride.android' }],
 		media: { icon: '/products/titanstride/icon-256.webp' },
 		legal: [
 			{
@@ -768,16 +771,20 @@ export const products: Product[] = [
 	},
 	{
 		slug: 'malang',
+		searchAliases: ['Squish Nook: ASMR Toys'],
 		order: 113,
 		status: 'live',
 		category: 'game',
 		hasLanding: false,
 		releasedOn: '2026-11-21',
-		updatedOn: '2026-11-21',
+		updatedOn: '2026-12-16',
 		name: { ko: '말랑: 말랑이 ASMR', en: 'Malang: Squishy ASMR Toys' },
 		tagline: { ko: '꾹 누르고 쭉 늘리는 손맛 장난감', en: 'Squeeze, stretch and pop' },
 		badges: { ko: ['게임', '광고 없음'], en: ['Game', 'No ads'] },
-		channels: [{ kind: 'app-store', appId: '6835785376' }],
+		channels: [
+			{ kind: 'google-play', packageName: 'com.seorilabs.malang' },
+			{ kind: 'app-store', appId: '6835785376' }
+		],
 		media: { icon: '/products/malang/icon-256.webp' },
 		legal: [
 			{
@@ -977,7 +984,10 @@ export const products: Product[] = [
 			en: 'Find four cards that belong together. Flip hidden cards and clear the table.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
-		channels: [{ kind: 'google-play', packageName: 'com.seoleeapps.fouralike' }],
+		channels: [
+			{ kind: 'google-play', packageName: 'com.seoleeapps.fouralike' },
+			{ kind: 'app-store', appId: '6837877091' }
+		],
 		media: { icon: '/products/four-alike/icon-256.webp' },
 		legal: [
 			{
@@ -990,18 +1000,18 @@ export const products: Product[] = [
 	{
 		slug: 'dial-in-brew',
 		order: 123,
-		status: 'upcoming',
+		status: 'live',
 		category: 'app',
 		hasLanding: false,
-		updatedOn: '2026-12-02',
+		updatedOn: '2026-12-16',
 		name: { ko: 'Dial-In Brew', en: 'Dial-In Brew' },
 		tagline: {
 			ko: '핸드드립 두 잔을 비교하고 마음에 드는 레시피를 저장하세요.',
 			en: 'Compare two pour-over brews and save the recipe you prefer.'
 		},
-		badges: { ko: ['생활 앱'], en: ['App'] },
-		channels: [],
-		media: {},
+		badges: { ko: ['앱'], en: ['App'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.dialinbrew' }],
+		media: { icon: '/products/dial-in-brew/icon-256.webp' },
 		legal: [
 			{
 				kind: 'privacy',
@@ -1013,18 +1023,18 @@ export const products: Product[] = [
 	{
 		slug: 'odomark',
 		order: 124,
-		status: 'upcoming',
+		status: 'live',
 		category: 'app',
 		hasLanding: false,
-		updatedOn: '2026-12-03',
-		name: { ko: 'Odomark', en: 'Odomark' },
+		updatedOn: '2026-12-16',
+		name: { ko: '오도마크: 차량 정비·주유 기록', en: 'Odomark: Car Maintenance Log' },
 		tagline: {
-			ko: '다음 정비 시기를 놓치지 않는 오프라인 차량 정비·주유 기록',
-			en: 'An offline car maintenance and fuel log that shows when service is due.'
+			ko: '다음 정비 시기를 알려 드려요. 주유와 비용을 오프라인으로 기록하고, 계정은 필요 없어요.',
+			en: 'Know when service is due. Log fuel and costs offline, no account needed.'
 		},
-		badges: { ko: ['생활 앱'], en: ['App'] },
-		channels: [],
-		media: {},
+		badges: { ko: ['앱'], en: ['App'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.odomark' }],
+		media: { icon: '/products/odomark/icon-256.webp' },
 		legal: [
 			{
 				kind: 'privacy',
@@ -1032,5 +1042,243 @@ export const products: Product[] = [
 				updated: '2026-12-03'
 			}
 		]
+	},
+	{
+		slug: 'animal-sound-12',
+		order: 125,
+		status: 'live',
+		category: 'app',
+		hasLanding: false,
+		updatedOn: '2026-12-16',
+		name: { ko: '12가지 동물의 소리', en: 'Animal Sounds 12' },
+		tagline: {
+			ko: '12종의 동물 소리를 듣고, 세 문제로 구성된 소리 퀴즈를 풀어 보세요.',
+			en: 'Hear 12 real animal sounds and try a three-question listening quiz.'
+		},
+		badges: { ko: ['앱'], en: ['App'] },
+		channels: [
+			{ kind: 'google-play', packageName: 'com.github.magicsih.animalsoundapp' },
+			{ kind: 'app-store', appId: '1496566589' }
+		],
+		media: { icon: '/products/animal-sound-12/icon-256.webp' },
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/animal-sound-12/privacy/', en: '/en/apps/animal-sound-12/privacy/' },
+				updated: '2026-11-22'
+			}
+		]
+	},
+	{
+		slug: 'meniere-support',
+		order: 126,
+		status: 'live',
+		category: 'app',
+		hasLanding: false,
+		updatedOn: '2026-12-16',
+		name: { ko: '메니에르 기록', en: 'Meniere Journal' },
+		tagline: {
+			ko: '증상·생활 기록, 진료 질문과 의료진과 정한 운동을 한곳에서',
+			en: 'Symptom and habit journal, appointment questions and clinician-agreed exercises'
+		},
+		badges: { ko: ['앱'], en: ['App'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seoleeapps.menieresupport' }],
+		media: { icon: '/products/meniere-support/icon-256.webp' },
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/meniere-support/privacy/', en: '/en/apps/meniere-support/privacy/' },
+				updated: '2026-11-26'
+			}
+		]
+	},
+	{
+		slug: 'moment-atlas',
+		order: 127,
+		status: 'live',
+		category: 'game',
+		hasLanding: false,
+		updatedOn: '2026-12-16',
+		name: { ko: '모먼트 아틀라스: 시대의 우체국', en: 'Moment Atlas: Timeline Puzzle' },
+		tagline: {
+			ko: '역사 속 사건을 시간순으로 배달하고, 매일 새 연표를 완성해 우표를 모으세요.',
+			en: 'Sort history into a timeline, play a daily puzzle and collect event stamps.'
+		},
+		badges: { ko: ['게임'], en: ['Game'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seoleeapps.momentatlas' }],
+		media: { icon: '/products/moment-atlas/icon-256.webp' },
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/moment-atlas/privacy/', en: '/en/apps/moment-atlas/privacy/' },
+				updated: '2026-11-22'
+			}
+		]
+	},
+	{
+		slug: 'cutlist-offcut',
+		order: 128,
+		status: 'live',
+		category: 'app',
+		hasLanding: false,
+		updatedOn: '2026-12-16',
+		name: { ko: '컷리스트 & 자투리', en: 'CutList & Offcut: Cut Planner' },
+		tagline: {
+			ko: '판재 재단을 계획하고 치수를 비교해 보관 중인 자투리를 다시 쓰세요.',
+			en: 'Plan straight sheet cuts, compare sizes and reuse plywood offcuts.'
+		},
+		badges: { ko: ['앱'], en: ['App'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.cutlistoffcut' }],
+		media: { icon: '/products/cutlist-offcut/icon-256.webp' },
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/cutlist-offcut/privacy/', en: '/en/apps/cutlist-offcut/privacy/' },
+				updated: '2026-12-03'
+			}
+		]
+	},
+	{
+		slug: 'fretrelay',
+		order: 129,
+		status: 'live',
+		category: 'app',
+		hasLanding: false,
+		updatedOn: '2026-12-16',
+		name: { ko: 'FretRelay: 기타 지판 청음', en: 'FretRelay: Guitar Ear Trainer' },
+		tagline: {
+			ko: '짧은 멜로디를 듣고, 기타 지판의 두 구역에서 같은 음을 찾아보세요.',
+			en: 'Hear a melody and play it in two positions on a virtual guitar fretboard.'
+		},
+		badges: { ko: ['앱'], en: ['App'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.fretrelay' }],
+		media: { icon: '/products/fretrelay/icon-256.webp' },
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/fretrelay/privacy/', en: '/en/apps/fretrelay/privacy/' },
+				updated: '2026-12-04'
+			}
+		]
+	},
+	{
+		slug: 'limitpack',
+		order: 130,
+		status: 'live',
+		category: 'app',
+		hasLanding: false,
+		updatedOn: '2026-12-16',
+		name: { ko: 'LimitPack: 제출용 사진 PDF', en: 'LimitPack: Photo to PDF' },
+		tagline: {
+			ko: '사진을 서류별 PDF로 묶고 파일마다 제출 용량 제한을 맞추세요.',
+			en: 'Make separate PDFs from photos, each under its own upload limit.'
+		},
+		badges: { ko: ['앱'], en: ['App'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.limitpack' }],
+		media: { icon: '/products/limitpack/icon-256.webp' },
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/limitpack/privacy/', en: '/en/apps/limitpack/privacy/' },
+				updated: '2026-12-04'
+			}
+		]
+	},
+	{
+		slug: 'stitch-plan',
+		order: 131,
+		status: 'live',
+		category: 'app',
+		hasLanding: false,
+		updatedOn: '2026-12-16',
+		name: { ko: '스티치 플랜: 뜨개 게이지', en: 'Stitch Plan: Knitting Gauge' },
+		tagline: {
+			ko: '뜨개 시험편으로 완성 치수를 비교하고 필요한 코 수와 단수를 저장하세요.',
+			en: 'Compare knitting sizes using your swatches and plan how many rows to knit.'
+		},
+		badges: { ko: ['앱'], en: ['App'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.stitchplan' }],
+		media: { icon: '/products/stitch-plan/icon-256.webp' },
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/stitch-plan/privacy/', en: '/en/apps/stitch-plan/privacy/' },
+				updated: '2026-12-08'
+			}
+		]
+	},
+	{
+		slug: 'we-moor',
+		order: 132,
+		status: 'live',
+		category: 'game',
+		hasLanding: false,
+		updatedOn: '2026-12-16',
+		name: { ko: '위 무어', en: 'We Moor' },
+		tagline: {
+			ko: '작업장을 짓고 배로 교역하며, 스물네 이웃과 항구 마을을 가꾸세요.',
+			en: 'Rebuild a harbor, trade by sea, and make room for your neighbors.'
+		},
+		badges: { ko: ['게임'], en: ['Game'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.wemoor.android' }],
+		media: { icon: '/products/we-moor/icon-256.webp' },
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/we-moor/privacy/', en: '/en/apps/we-moor/privacy/' },
+				updated: '2026-11-25'
+			}
+		]
+	},
+	{
+		slug: 'spoollog',
+		order: 133,
+		status: 'live',
+		category: 'app',
+		hasLanding: false,
+		updatedOn: '2026-12-16',
+		name: { ko: '스풀로그: 3D 필라멘트 재고·원가', en: 'SpoolLog: 3D Filament & Cost' },
+		tagline: {
+			ko: '계정 없는 오프라인 3D 필라멘트 스풀 재고, 저울 공스풀 보정 및 출력 원가 계산기.',
+			en: 'Offline 3D filament spool tracker, scale tare tool & print cost calculator.'
+		},
+		badges: { ko: ['앱'], en: ['App'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.spoollog' }],
+		media: { icon: '/products/spoollog/icon-256.webp' },
+		legal: []
+	},
+	{
+		slug: 'stargap',
+		order: 134,
+		status: 'live',
+		category: 'game',
+		hasLanding: false,
+		updatedOn: '2026-12-16',
+		name: { ko: '스타갭: 별자리 논리 퍼즐', en: 'Stargap: Star Battle Puzzle' },
+		tagline: {
+			ko: '계정·구독 없는 완전 오프라인 데일리 Star Battle·Two Not Touch 논리 퍼즐.',
+			en: 'Offline daily Star Battle & Two Not Touch logic puzzles with smart logic hints.'
+		},
+		badges: { ko: ['게임'], en: ['Game'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.stargap' }],
+		media: { icon: '/products/stargap/icon-256.webp' },
+		legal: []
+	},
+	{
+		slug: 'tankdelta',
+		order: 135,
+		status: 'live',
+		category: 'app',
+		hasLanding: false,
+		updatedOn: '2026-12-16',
+		name: { ko: 'TankDelta: 어항 환수', en: 'TankDelta: Aquarium Changes' },
+		tagline: {
+			ko: '어항 환수 후 질산염 예상값과 실측값을 같은 화면에서 비교하세요.',
+			en: 'Compare expected and measured nitrate after aquarium water changes.'
+		},
+		badges: { ko: ['앱'], en: ['App'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.tankdelta' }],
+		media: { icon: '/products/tankdelta/icon-256.webp' },
+		legal: []
 	}
 ];

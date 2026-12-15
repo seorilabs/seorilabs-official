@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { AnalyticsPlacement } from '$lib/analytics';
 	import type { Locale } from '$lib/content';
+	import { LEGAL_DOC_KIND_LABEL } from '$lib/legal/docs';
 	import type { Product } from '$lib/products/types';
 	import StoreLinks from '$lib/ui/StoreLinks.svelte';
 
@@ -19,103 +20,141 @@
 	const name = $derived(product.name[locale]);
 </script>
 
-<article class="card">
-	{#if product.media.icon}
-		<img class="icon" src={product.media.icon} alt="" width="56" height="56" loading="lazy" />
-	{/if}
-	<div class="body">
-		<h3>
-			{#if landingHref}
-				<a href={landingHref}>{name}</a>
-			{:else}
-				{name}
-			{/if}
-		</h3>
-		<p class="tagline">{product.tagline[locale]}</p>
-		<ul class="badges">
-			{#each product.badges[locale] as badge (badge)}
-				<li>{badge}</li>
-			{/each}
-		</ul>
-		{#if isLive}
-			<StoreLinks channels={product.channels} {locale} productSlug={product.slug} {placement} />
+<article data-product={isLive ? product.slug : undefined}>
+	{#snippet heading()}
+		{#if product.media.icon}
+			<img src={product.media.icon} alt="" width="64" height="64" loading="lazy" />
 		{/if}
-		{#if landingHref}
-			<a class="more" href={landingHref}>
-				{locale === 'ko' ? '자세히 보기' : 'Learn more'} →
-			</a>
-		{/if}
-	</div>
+		<span><strong>{name}</strong><span class="tagline">{product.tagline[locale]}</span></span>
+	{/snippet}
+	{#if isLive}
+		<details>
+			<summary>{@render heading()}<span class="expand" aria-hidden="true"></span></summary>
+			<div class="actions">
+				{#if landingHref}<a href={landingHref}>{locale === 'ko' ? '자세히 보기' : 'Learn more'} →</a
+					>{/if}
+				<StoreLinks channels={product.channels} {locale} productSlug={product.slug} {placement} />
+				<div class="docs">
+					{#if !product.legal.some((doc) => doc.kind === 'privacy')}<a
+							href={locale === 'ko' ? '/privacy/' : '/en/privacy/'}
+							>{LEGAL_DOC_KIND_LABEL.privacy[locale]}</a
+						>{/if}
+					{#each product.legal as doc}
+						<a
+							href={doc.legacyAnchor
+								? doc.legacyAnchor.path + '#' + doc.legacyAnchor.id
+								: doc.path[locale]}>{LEGAL_DOC_KIND_LABEL[doc.kind][locale]}</a
+						>
+					{/each}
+				</div>
+			</div>
+		</details>
+	{:else}<div class="preview">{@render heading()}</div>{/if}
 </article>
 
 <style>
-	.card {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		gap: 16px;
-		padding: 22px;
-		border: 1px solid rgba(19, 32, 39, 0.1);
-		border-radius: var(--r-sm);
-		background: #fff;
+	article {
+		border-radius: 16px;
+		border: 1px solid #d9e3e4;
+		background: white;
+		min-width: 0;
 	}
-
-	.icon {
-		width: 56px;
-		height: 56px;
-		border-radius: 13px;
-		image-rendering: pixelated;
+	article:has(summary:hover),
+	article:has(details[open]) {
+		border-color: var(--c-accent);
 	}
-
-	h3 {
-		margin: 0;
-		color: var(--c-text-strong);
-		font-size: 1.06rem;
-		line-height: 1.4;
-		word-break: keep-all;
+	summary,
+	.preview {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 16px;
+		min-height: 110px;
 	}
-
-	h3 a:hover {
-		color: var(--c-accent);
+	summary {
+		cursor: pointer;
+		list-style: none;
+		border-radius: 16px;
 	}
-
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	img {
+		border-radius: 15px;
+		flex: none;
+	}
+	summary > span,
+	.preview > span {
+		min-width: 0;
+	}
+	strong {
+		display: block;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
 	.tagline {
-		margin: 8px 0 0;
-		color: rgba(19, 32, 39, 0.7);
-		font-size: 0.94rem;
-		line-height: 1.65;
-		word-break: keep-all;
+		display: -webkit-box;
+		line-clamp: 2;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		font-size: 0.89rem;
+		color: var(--c-muted);
+		line-height: 1.5;
+		margin-top: 5px;
 	}
-
-	.badges {
+	details[open] strong,
+	.preview strong {
+		white-space: normal;
+	}
+	details[open] .tagline,
+	.preview .tagline {
+		display: block;
+	}
+	.expand {
+		flex: none;
+		margin-left: auto;
+		width: 9px;
+		height: 9px;
+		border: solid var(--c-accent);
+		border-width: 0 2px 2px 0;
+		transform: rotate(45deg);
+	}
+	details[open] .expand {
+		transform: rotate(225deg);
+	}
+	.actions {
+		padding: 0 16px 12px;
+		display: grid;
+		gap: 8px;
+	}
+	.docs {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 6px;
-		margin: 12px 0 14px;
-		padding: 0;
-		list-style: none;
+		gap: 0 12px;
+		font-size: 0.86rem;
 	}
-
-	.badges li {
-		padding: 3px 9px;
-		border-radius: 999px;
-		background: var(--c-frost);
-		color: var(--c-muted);
-		font-size: 0.76rem;
-		font-weight: 700;
+	a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 36px;
+		color: var(--c-accent-strong);
+		font-weight: 600;
 	}
-
-	.more {
-		display: inline-block;
-		margin-top: 14px;
-		color: var(--c-accent);
-		font-size: 0.9rem;
-		font-weight: 800;
+	a:hover {
+		text-decoration: underline;
 	}
-
-	@media (max-width: 560px) {
-		.card {
-			grid-template-columns: 1fr;
-			gap: 14px;
+	@media (max-width: 480px) {
+		summary,
+		.preview {
+			padding: 12px;
+			min-height: 98px;
+			gap: 12px;
+		}
+		img {
+			width: 54px;
+			height: 54px;
 		}
 	}
 </style>

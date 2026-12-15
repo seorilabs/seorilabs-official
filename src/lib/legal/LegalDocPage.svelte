@@ -9,7 +9,7 @@
 	import Seo from '$lib/seo/Seo.svelte';
 	import SiteFooter from '$lib/ui/SiteFooter.svelte';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
-	import { homeHref } from '$lib/ui/nav';
+	import { catalogLink, homeHref } from '$lib/ui/nav';
 
 	let {
 		content,
@@ -77,11 +77,6 @@
 	const languageLabel = $derived(
 		content.languageLabel ?? (uiLocale === 'ko' ? '언어' : 'Language')
 	);
-	const tagline = $derived(
-		uiLocale === 'ko'
-			? '모바일 게임과 생활 앱을 직접 만들고 운영합니다.'
-			: 'We build our own mobile games and everyday apps, and we run them.'
-	);
 
 	/** 제품 랜딩 경로. 랜딩이 없는 제품은 null이다. */
 	const landingPath = $derived(
@@ -92,10 +87,7 @@
 		product
 			? [
 					{ name: site.name, path: homeHref(uiLocale) },
-					{
-						name: uiLocale === 'ko' ? '앱' : 'Apps',
-						path: uiLocale === 'ko' ? '/apps/' : '/en/apps/'
-					},
+					catalogLink(uiLocale, product.category),
 					...(landingPath ? [{ name: product.name[uiLocale], path: landingPath }] : []),
 					{ name: content.title, path }
 				]
@@ -210,7 +202,7 @@
 		</section>
 	</main>
 
-	<SiteFooter locale={uiLocale} {tagline} />
+	<SiteFooter locale={uiLocale} />
 </div>
 
 <style>

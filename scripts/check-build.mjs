@@ -6,6 +6,7 @@
  * 이 스크립트가 그 사각지대를 메운다.
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { products } from '../src/lib/products/registry.ts';
 import { join, relative } from 'node:path';
 
 const buildDir = process.argv[2] ?? 'build';
@@ -52,6 +53,31 @@ const sharedTerms = [
 ];
 
 const errors = [];
+for (const prefix of ['', '/en']) {
+	const home = readFileSync(join(buildDir, prefix, 'index.html'), 'utf8');
+	if (
+		!home.includes('type="search"') ||
+		!home.includes('href="' + prefix + '/games/"') ||
+		home.indexOf('id="web"') < 0 ||
+		home.indexOf('id="web"') > home.indexOf('id="apps"')
+	)
+		errors.push('Portal navigation or search missing ' + prefix);
+	for (const category of ['app', 'game']) {
+		const path = join(buildDir, prefix, category + 's', 'index.html');
+		if (!existsSync(path)) {
+			errors.push('Missing catalog ' + path);
+			continue;
+		}
+		const html = readFileSync(path, 'utf8');
+		const expected = products
+			.filter((p) => p.category === category && p.status === 'live')
+			.sort((a, b) => a.order - b.order)
+			.map((p) => p.slug);
+		const actual = Array.from(html.matchAll(/data-product="([^"]+)"/g), (m) => m[1]);
+		if (actual.join() !== expected.join())
+			errors.push('Public products differ from registry ' + path);
+	}
+}
 const pages = htmlFiles(buildDir);
 /** 색인 대상 페이지의 루트 상대 경로. sitemap 누락 검사에 쓴다. */
 const indexablePaths = new Set();
@@ -172,10 +198,7 @@ const studioPage = existsSync(studioPath) ? readFileSync(studioPath, 'utf8') : '
 const homePage = readFileSync(join(buildDir, 'en/index.html'), 'utf8');
 if (!homePage.includes('href="/en/studio/"'))
 	errors.push('The English home page is missing the studio link');
-for (const asset of [
-	'/brand/seori-labs-logo.svg',
-	'/brand/seori-labs-logo-stacked-reverse.svg'
-]) {
+for (const asset of ['/brand/seori-labs-logo.svg', '/brand/seori-labs-logo-stacked-reverse.svg']) {
 	if (!studioPage.includes(`href="${asset}"`) || !existsSync(join(buildDir, asset))) {
 		errors.push(`Studio asset is missing from the public downloads: ${asset}`);
 	}

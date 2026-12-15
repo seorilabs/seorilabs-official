@@ -41,7 +41,7 @@ export const globalLegalDocs: GlobalLegalDoc[] = [
 			{ hreflang: 'ko-KR', path: '/support/' },
 			{ hreflang: 'en', path: '/en/support/' }
 		],
-		updated: '2026-05-16'
+		updated: '2026-12-16'
 	}
 ];
 
