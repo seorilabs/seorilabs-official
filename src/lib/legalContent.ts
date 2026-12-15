@@ -93,23 +93,21 @@ export const legalContent: Record<Locale, Record<LegalPageKey, LegalPageContent>
 		},
 		support: {
 			title: '고객지원',
-			description: '서리랩스 웹사이트, 앱, 서비스 관련 문의와 지원 요청 안내입니다.',
+			description:
+				'서리랩스 웹 서비스, 앱, 게임 이용 중 겪은 문제나 개인정보 관련 요청을 보내는 방법입니다.',
 			kicker: 'Support',
-			lastUpdated: '2026년 5월 16일',
+			lastUpdated: '2026년 12월 16일',
 			intro:
-				'서리랩스 웹사이트, 앱, 서비스에 대한 문의는 이메일로 받고 있습니다. 앱스토어 심사, 사용자 문의, 개인정보 요청에 사용할 수 있는 공식 지원 페이지입니다.',
+				'웹 서비스, 앱, 게임을 이용하다 문제가 생기면 이메일로 알려 주세요. 제품 이름과 문제가 생긴 상황을 함께 보내 주시면 원인을 찾는 데 도움이 됩니다.',
 			sections: [
 				{
 					title: '지원 연락처',
-					body: [
-						`이메일: ${site.email}`,
-						'일반 문의, 프로젝트 상담, 앱 지원, 개인정보 요청을 이 주소로 보내주세요.'
-					]
+					body: [`이메일: ${site.email}`, '제품 이용, 결제, 개인정보에 관한 문의를 받습니다.']
 				},
 				{
 					title: '문의 시 포함하면 좋은 정보',
 					body: [
-						'사용 중인 앱 또는 서비스 이름',
+						'웹 서비스 주소나 앱 또는 게임 이름',
 						'문제가 발생한 날짜와 시간',
 						'사용 중인 기기, 운영체제, 브라우저 또는 앱 버전',
 						'문제를 재현하는 단계와 화면 캡처',
@@ -131,7 +129,7 @@ export const legalContent: Record<Locale, Record<LegalPageKey, LegalPageContent>
 					]
 				}
 			],
-			footerNote: '앱별 지원 URL이 필요한 경우 /apps/{app-name}/support/ 형태로 확장할 수 있습니다.'
+			footerNote: '화면을 보내실 때는 비밀번호, 결제 정보 등 민감한 내용을 가려 주세요.'
 		}
 	},
 	en: {
@@ -206,23 +204,21 @@ export const legalContent: Record<Locale, Record<LegalPageKey, LegalPageContent>
 		},
 		support: {
 			title: 'Support',
-			description: 'Support information for Seori Labs websites, apps, and services.',
+			description:
+				'Get help with Seori Labs web services, apps and games, or send us a privacy request.',
 			kicker: 'Support',
-			lastUpdated: 'May 16, 2026',
+			lastUpdated: 'December 16, 2026',
 			intro:
-				'Seori Labs receives support requests by email. This page can be used for app store review, user support, and privacy requests.',
+				'If you encounter a problem with a web service, app or game, email us the product name and a description of what happened.',
 			sections: [
 				{
 					title: 'Support Contact',
-					body: [
-						`Email: ${site.email}`,
-						'Use this address for general inquiries, project discussions, app support, and privacy requests.'
-					]
+					body: [`Email: ${site.email}`, 'Contact us about using a product, billing or privacy.']
 				},
 				{
 					title: 'Helpful Information to Include',
 					body: [
-						'The app or service name',
+						'The web address or the name of the app or game',
 						'The date and time of the issue',
 						'Your device, operating system, browser, or app version',
 						'Steps to reproduce the issue and screenshots',
@@ -245,7 +241,7 @@ export const legalContent: Record<Locale, Record<LegalPageKey, LegalPageContent>
 				}
 			],
 			footerNote:
-				'When app-specific support URLs are needed, this can expand to /apps/{app-name}/support/.'
+				'Hide passwords, payment details and other sensitive information before sharing screenshots.'
 		}
 	}
 };

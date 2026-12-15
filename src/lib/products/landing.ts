@@ -54,8 +54,6 @@ export type AppLanding = {
 		supportLabel: string;
 		contactLabel: string;
 	};
-	tagline: string;
-	backLabel: string;
 	/** schema.org applicationCategory. 게임은 GameApplication을 쓴다. */
 	applicationCategory: string;
 	operatingSystem: string;

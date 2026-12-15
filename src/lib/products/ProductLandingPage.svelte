@@ -11,7 +11,7 @@
 	import SiteFooter from '$lib/ui/SiteFooter.svelte';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
 	import StoreLinks from '$lib/ui/StoreLinks.svelte';
-	import { homeHref } from '$lib/ui/nav';
+	import { catalogLink, homeHref } from '$lib/ui/nav';
 
 	let { product, locale }: { product: Product; locale: Locale } = $props();
 
@@ -19,7 +19,7 @@
 	const prefix = $derived(locale === 'ko' ? '' : '/en');
 	const path = $derived(`${prefix}/apps/${product.slug}/`);
 	const otherPath = $derived(`${locale === 'ko' ? '/en' : ''}/apps/${product.slug}/`);
-	const appsHref = $derived(`${prefix}/apps/`);
+	const catalog = $derived(catalogLink(locale, product.category));
 	const supportHref = $derived(`${prefix}/support/`);
 	const privacyDoc = $derived(product.legal.find((doc) => doc.kind === 'privacy'));
 
@@ -70,7 +70,7 @@
 	jsonLd={[
 		breadcrumbSchema([
 			{ name: site.name, path: homeHref(locale) },
-			{ name: locale === 'ko' ? '앱' : 'Apps', path: appsHref },
+			catalog,
 			{ name: product.name[locale], path }
 		]),
 		appSchema,
@@ -79,13 +79,17 @@
 />
 
 <div class="page">
-	<SiteHeader {locale} otherLocalePath={otherPath} currentPath={path} />
+	<SiteHeader {locale} otherLocalePath={otherPath} currentPath={catalog.path} />
 
 	<main>
 		<section class="hero">
-			<a class="back" href={appsHref}>
+			<a class="back" href={catalog.path}>
 				<ArrowLeft size={17} aria-hidden="true" />
-				<span>{c.backLabel}</span>
+				<span
+					>{locale === 'ko'
+						? `${catalog.name} 목록으로`
+						: `Back to ${catalog.name.toLowerCase()}`}</span
+				>
 			</a>
 			<div class="hero-head">
 				{#if product.media.icon}
@@ -196,7 +200,7 @@
 		</section>
 	</main>
 
-	<SiteFooter {locale} tagline={c.tagline} />
+	<SiteFooter {locale} />
 </div>
 
 <style>

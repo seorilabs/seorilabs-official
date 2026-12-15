@@ -20,8 +20,6 @@ export const mergeArmadaLanding: AppLandingSet = {
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
 		contentRating: '13세 이상',
-		tagline: '모바일 게임과 생활 앱을 직접 만들고 운영합니다.',
-		backLabel: '앱 목록으로',
 		sections: [
 			{
 				kind: 'prose',
@@ -98,8 +96,6 @@ export const mergeArmadaLanding: AppLandingSet = {
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
 		contentRating: 'Ages 13+',
-		tagline: 'We build and run our own mobile games and everyday apps.',
-		backLabel: 'Back to apps',
 		sections: [
 			{
 				kind: 'prose',

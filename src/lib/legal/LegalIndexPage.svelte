@@ -20,6 +20,7 @@
 	const nativeLabel = new Map(privacyLocales.map((meta) => [meta.hreflang, meta.nativeLabel]));
 
 	// 문서를 보유한 제품만 노출한다. 출시 전 제품도 방침은 이미 심사에 쓰이고 있다.
+	const categories = ['app', 'game'] as const;
 	const documented = products
 		.filter((product) => product.legal.length > 0)
 		.sort((a, b) => a.order - b.order);
@@ -74,34 +75,36 @@
 			</ul>
 		</section>
 
-		<section class="group" aria-labelledby="product-docs">
-			<h2 id="product-docs">{c.productHeading}</h2>
-			<p class="group-note">{c.productNote}</p>
-			{#each documented as product (product.slug)}
-				<article class="product">
-					<h3>{product.name[locale]}</h3>
-					<ul class="doc-list">
-						{#each product.legal as doc (doc.kind)}
-							<li>
-								<div class="doc-name">{LEGAL_DOC_KIND_LABEL[doc.kind][locale]}</div>
-								<div class="doc-links">
-									{#if doc.legacyAnchor}
-										<a href={`${doc.legacyAnchor.path}#${doc.legacyAnchor.id}`}>
-											{locale === 'ko' ? '방침 내 해당 항목' : 'Section in the policy'}
-										</a>
-									{:else}
-										<a href={doc.path.ko}>한국어</a>
-										<a href={doc.path.en}>English</a>
-									{/if}
-								</div>
-								<div class="doc-date">{c.updatedLabel} {doc.updated}</div>
-							</li>
-						{/each}
-					</ul>
-				</article>
+		<div id="product-docs">
+			{#each categories as category (category)}
+				<section class="group" aria-labelledby={`${category}-docs`}>
+					<h2 id={`${category}-docs`}>{c.productHeading[category]}</h2>
+					{#each documented.filter((entry) => entry.category === category) as product (product.slug)}
+						<article class="product">
+							<h3>{product.name[locale]}</h3>
+							<ul class="doc-list">
+								{#each product.legal as doc (doc.kind)}
+									<li>
+										<div class="doc-name">{LEGAL_DOC_KIND_LABEL[doc.kind][locale]}</div>
+										<div class="doc-links">
+											{#if doc.legacyAnchor}
+												<a href={`${doc.legacyAnchor.path}#${doc.legacyAnchor.id}`}>
+													{locale === 'ko' ? '방침 내 해당 항목' : 'Section in the policy'}
+												</a>
+											{:else}
+												<a href={doc.path.ko}>한국어</a>
+												<a href={doc.path.en}>English</a>
+											{/if}
+										</div>
+										<div class="doc-date">{c.updatedLabel} {doc.updated}</div>
+									</li>
+								{/each}
+							</ul>
+						</article>
+					{/each}
+				</section>
 			{/each}
-		</section>
-
+		</div>
 		<section class="contact">
 			<p>
 				{locale === 'ko'
@@ -115,7 +118,7 @@
 		</section>
 	</main>
 
-	<SiteFooter {locale} tagline={c.tagline} />
+	<SiteFooter {locale} />
 </div>
 
 <style>
@@ -177,14 +180,6 @@
 		font-size: 1.34rem;
 	}
 
-	.group-note {
-		margin: 10px 0 0;
-		color: rgba(19, 32, 39, 0.66);
-		font-size: 0.94rem;
-		line-height: 1.7;
-		word-break: keep-all;
-	}
-
 	.product {
 		margin-top: 30px;
 	}
@@ -235,7 +230,7 @@
 	}
 
 	.doc-date {
-		color: rgba(19, 32, 39, 0.54);
+		color: var(--c-muted);
 		font-size: 0.84rem;
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;

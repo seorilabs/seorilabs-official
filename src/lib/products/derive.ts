@@ -1,5 +1,5 @@
 import { products } from '$lib/products/registry';
-import type { LegalDocRef, Product, StoreChannel } from '$lib/products/types';
+import type { LegalDocRef, Product } from '$lib/products/types';
 
 const byOrder = (a: Product, b: Product) => a.order - b.order;
 
@@ -28,13 +28,3 @@ export function productBySlug(slug: string): Product | undefined {
 export const productLegalDocs: Array<{ product: Product; doc: LegalDocRef }> = products.flatMap(
 	(product) => product.legal.filter((doc) => !doc.legacyAnchor).map((doc) => ({ product, doc }))
 );
-
-/** 화면에 쓰는 수치는 타이핑하지 않고 원장에서 센다. 그래야 낡지 않는다. */
-export const liveStats = {
-	total: liveProducts.length,
-	games: liveProducts.filter((product) => product.category === 'game').length,
-	apps: liveProducts.filter((product) => product.category === 'app').length,
-	channels: new Set<StoreChannel['kind']>(
-		liveProducts.flatMap((product) => product.channels.map((channel) => channel.kind))
-	).size
-};

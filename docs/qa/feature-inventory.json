@@ -31,6 +31,10 @@
 			"core": true,
 			"paths": [
 				"src/lib/products/registry.ts",
+				"src/lib/products/Catalog.svelte",
+				"src/lib/products/types.ts",
+				"src/routes/games/+page.svelte",
+				"src/routes/en/games/+page.svelte",
 				"src/lib/products/derive.ts",
 				"src/lib/products/AppsIndexPage.svelte",
 				"src/lib/products/appsIndexContent.ts",

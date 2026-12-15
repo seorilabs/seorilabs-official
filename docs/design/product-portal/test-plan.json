@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"level": "L3",
+	"baseline": "d2dd82ea73841633bd149a642493fc94d72e0874",
+	"changedFeatures": [
+		"studio-brand",
+		"home",
+		"navigation-locales",
+		"product-catalog",
+		"product-landings",
+		"legal-documents",
+		"support-contact",
+		"consent-analytics",
+		"seo-discovery"
+	],
+	"environments": [
+		"dev"
+	],
+	"redesign": true,
+	"foundationRerun": true,
+	"floorOverrides": [],
+	"release": {
+		"markets": [
+			"web"
+		],
+		"until": "public"
+	}
+}
