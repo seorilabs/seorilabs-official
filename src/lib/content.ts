@@ -67,6 +67,13 @@ type HomeContent = {
 		body: string;
 		cta: string;
 	};
+	/** 스토어 앱이 아닌 웹사이트. 제품 원장은 스토어 등록 정보를 다루므로 따로 둔다. */
+	web: {
+		kicker: string;
+		title: string;
+		body: string;
+		sites: Array<{ name: string; description: string; href: string; badges: string[] }>;
+	};
 	how: {
 		kicker: string;
 		title: string;
@@ -114,6 +121,20 @@ export const content: Record<Locale, HomeContent> = {
 			title: '서비스 중인 앱',
 			body: '전부 서리랩스가 직접 만들고 운영하는 제품입니다. 각 앱의 설치 경로와 정책 문서를 함께 공개합니다.',
 			cta: '앱 전체 보기'
+		},
+		web: {
+			kicker: 'On the web',
+			title: '웹에서 쓰는 서비스',
+			body: '설치 없이 브라우저에서 바로 여는 서리랩스의 웹사이트입니다.',
+			sites: [
+				{
+					name: '서울 아파트 차트',
+					description:
+						'서울 아파트 매매와 전월세 실거래가, 온비드 공매, 청약 결과를 단지별로 찾아봅니다. 공공기관이 공개한 신고 자료를 계약일 기준으로 정리합니다.',
+					href: 'https://apt.seorilabs.com/',
+					badges: ['웹사이트', '공공데이터']
+				}
+			]
 		},
 		how: {
 			kicker: 'How we build',
@@ -176,6 +197,20 @@ export const content: Record<Locale, HomeContent> = {
 			title: 'Live right now',
 			body: 'Every app here was built and is operated by Seori Labs. Each one links to where you can install it and to its own policy documents.',
 			cta: 'See all apps'
+		},
+		web: {
+			kicker: 'On the web',
+			title: 'Web services',
+			body: 'Seori Labs websites that open in your browser with nothing to install.',
+			sites: [
+				{
+					name: 'Seoul Apartment Chart',
+					description:
+						'Look up Seoul apartment sale and rental prices, public auctions, and housing subscription results by complex, compiled from official reports.',
+					href: 'https://apt.seorilabs.com/',
+					badges: ['Website', 'Korean only']
+				}
+			]
 		},
 		how: {
 			kicker: 'How we build',

@@ -82,6 +82,31 @@
 			<a class="section-cta" href={appsHref}>{c.products.cta} →</a>
 		</section>
 
+		<section class="section web" id="web" aria-labelledby="web-title">
+			<div class="section-head">
+				<p class="kicker">{c.web.kicker}</p>
+				<h2 id="web-title">{c.web.title}</h2>
+				<p>{c.web.body}</p>
+			</div>
+			<div class="product-grid">
+				{#each c.web.sites as service (service.href)}
+					<article class="web-card">
+						<h3>
+							<a href={service.href} rel="noopener"
+								>{service.name}<ArrowUpRight size={16} aria-hidden="true" /></a
+							>
+						</h3>
+						<p>{service.description}</p>
+						<ul class="badges">
+							{#each service.badges as badge (badge)}
+								<li>{badge}</li>
+							{/each}
+						</ul>
+					</article>
+				{/each}
+			</div>
+		</section>
+
 		<section class="section how" id="how" aria-labelledby="how-title">
 			<div class="section-head narrow">
 				<p class="kicker light">{c.how.kicker}</p>
@@ -304,6 +329,62 @@
 		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
 		gap: 16px;
 		margin-top: 40px;
+	}
+
+	.web {
+		padding-top: 0;
+		background: var(--c-surface);
+	}
+
+	.web-card {
+		padding: 22px;
+		border: 1px solid rgba(19, 32, 39, 0.1);
+		border-radius: var(--r-sm);
+		background: #fff;
+	}
+
+	.web-card h3 {
+		margin: 0;
+		color: var(--c-text-strong);
+		font-size: 1.06rem;
+		line-height: 1.4;
+		word-break: keep-all;
+	}
+
+	.web-card h3 a {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+	}
+
+	.web-card h3 a:hover {
+		color: var(--c-accent);
+	}
+
+	.web-card p {
+		margin: 8px 0 0;
+		color: rgba(19, 32, 39, 0.7);
+		font-size: 0.94rem;
+		line-height: 1.65;
+		word-break: keep-all;
+	}
+
+	.web-card .badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin: 12px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.web-card .badges li {
+		padding: 3px 9px;
+		border-radius: 999px;
+		background: var(--c-frost);
+		color: var(--c-muted);
+		font-size: 0.76rem;
+		font-weight: 700;
 	}
 
 	.section-cta {
