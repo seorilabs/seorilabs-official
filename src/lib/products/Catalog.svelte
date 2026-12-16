@@ -86,7 +86,7 @@
 	{#if !category}
 		<section id="web" hidden={!services.length}>
 			<h2>{content[locale].webTitle}<small>{services.length}</small></h2>
-			<div class="grid sites" class:pair={services.length === 2}>
+			<div class="grid sites" class:compact={services.length <= 2}>
 				{#each services as service (service.href)}
 					{@const copy = service.copy[locale]}
 					<a
@@ -302,7 +302,7 @@
 		gap: 14px;
 		align-items: start;
 	}
-	.sites.pair {
+	.sites.compact {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 	.sites {
@@ -376,7 +376,7 @@
 	}
 	@media (max-width: 720px) {
 		.grid,
-		.sites.pair {
+		.sites.compact {
 			grid-template-columns: 1fr;
 			gap: 10px;
 		}
