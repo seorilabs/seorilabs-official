@@ -62,6 +62,16 @@ for (const prefix of ['', '/en']) {
 		home.indexOf('id="web"') > home.indexOf('id="apps"')
 	)
 		errors.push('Portal navigation or search missing ' + prefix);
+	const web = /<section\b[^>]*id="web"[^>]*>([\s\S]*?)<\/section>/.exec(home)?.[1] ?? '';
+	const links = Array.from(
+		web.matchAll(/href="(https:\/\/(?:apt|firmdex|franchise)\.seorilabs\.com\/)"/g),
+		(m) => m[1]
+	);
+	const required = ['apt', 'firmdex', 'franchise'].map(
+		(subdomain) => 'https://' + subdomain + '.seorilabs.com/'
+	);
+	if (links.join() !== required.join() || !web.includes(prefix ? 'Franchise View' : '프랜차이즈뷰'))
+		errors.push('Missing or misplaced web service on ' + prefix + '/');
 	for (const category of ['app', 'game']) {
 		const path = join(buildDir, prefix, category + 's', 'index.html');
 		if (!existsSync(path)) {

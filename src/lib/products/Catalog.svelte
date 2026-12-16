@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { Search, ArrowUpRight, X } from '@lucide/svelte';
-	import { content, type Locale } from '$lib/content';
+	import { content, webServices, type Locale } from '$lib/content';
 	import ProductCard from '$lib/ui/ProductCard.svelte';
 	import { catalogLink } from '$lib/ui/nav';
 	import { appsIndexContent } from './appsIndexContent';
@@ -13,7 +13,7 @@
 		query = $bindable('')
 	}: { locale: Locale; category?: ProductCategory; query?: string } = $props();
 	const c = $derived(appsIndexContent[locale]);
-	const web = $derived(content[locale].web);
+
 	let input: HTMLInputElement;
 
 	const normalize = (value: string) => value.toLowerCase().replace(/[\s,:]+/g, '');
@@ -28,12 +28,12 @@
 	const services = $derived(
 		category
 			? []
-			: web.sites.filter((service) =>
-					[...content.ko.web.sites, ...content.en.web.sites].some(
-						(item) =>
-							item.href === service.href &&
-							normalize(item.name + item.description + item.href).includes(term)
-					)
+			: webServices.filter(
+					({ href, copy }) =>
+						normalize(href).includes(term) ||
+						Object.values(copy).some(({ name, description, action }) =>
+							[name, description, action].some((text) => normalize(text).includes(term))
+						)
 				)
 	);
 	const categories: ProductCategory[] = ['app', 'game'];
@@ -85,46 +85,81 @@
 	{#if !count}<div class="empty">{c.empty}<button onclick={reset}>{c.reset}</button></div>{/if}
 	{#if !category}
 		<section id="web" hidden={!services.length}>
-			<h2>{web.title}<small>{services.length}</small></h2>
-			<div class="grid sites">
+			<h2>{content[locale].webTitle}<small>{services.length}</small></h2>
+			<div class="grid sites" class:compact={services.length <= 2}>
 				{#each services as service (service.href)}
-					<a class="service" class:company={service.art === 'company'} href={service.href}>
-						<strong>{service.name}</strong>
-						<p>{service.description}</p>
+					{@const copy = service.copy[locale]}
+					<a
+						class="service"
+						class:storefront={service.art === 'storefront'}
+						class:company={service.art === 'company'}
+						href={service.href}
+					>
+						<strong>{copy.name}</strong>
+						<p>{copy.description}</p>
 						<span
-							>{service.action}
-							<ArrowUpRight size={17} aria-hidden="true" />{locale === 'en'
-								? 'Korean only'
-								: ''}</span
-						>
+							>{copy.action}
+							<ArrowUpRight size={17} aria-hidden="true" />
+							{#if locale === 'en'}<small class="language">Korean only</small>{/if}
+						</span>
 						<svg viewBox="0 0 206 146" aria-hidden="true">
-							{#each service.art === 'chart' ? [58, 21, 49, 38, 76] : [85, 55, 71, 14, 44] as y, i}
-								<g transform={'translate(' + (6 + 40 * i) + ' ' + y + ')'}>
-									<path fill="currentColor" opacity={(i + 1) / 10} d="M0 0l22 -9 16 9v140h-38Z" />
-									<path fill="currentColor" opacity=".25" d="M0 0l22 -9v140h-22Z" />
-									<path
-										stroke="white"
-										stroke-width="5"
-										stroke-dasharray="5 8"
-										d="M7 8v140M15 6v140M30 6v140"
-									/>
+							{#if service.art === 'storefront'}
+								<path fill="currentColor" opacity=".15" d="M6 105 42 78h139l25 19v49H6Z" />
+								<path fill="#fffcf1" d="M33 47h149v99H33Z" />
+								<path
+									fill="currentColor"
+									opacity=".22"
+									d="M34 70h148v10H34zM43 88h72v44H43zM129 88h40v58h-40z"
+								/>
+								<g stroke="currentColor" fill="none" stroke-width="4">
+									<path d="M33 65v81m149-81v81M43 88h72v44H43zM79 88v44M129 146V88h40v58" />
+									<path stroke-linecap="round" d="M137 115v8" />
 								</g>
-							{/each}
-							<g stroke="currentColor">
-								{#if service.art === 'chart'}
-									<path stroke-width="5" fill="none" d="M0 128 59 85 90 99 173 17m-29 0h29v29" />
-								{:else}
-									<circle
-										cx="86"
-										cy="64"
-										r="39"
-										fill="white"
-										fill-opacity=".6"
-										stroke-width="8"
-									/><path stroke-width="12" d="m112 92 43 43" />
-								{/if}
-							</g>
-						</svg>
+								<path d="M50 123 76 97m9 23 21-21" stroke="white" stroke-width="5" />
+								<g transform="translate(17 0)">
+									{#each [0, 1, 2, 3, 4, 5, 6] as i}
+										<path
+											fill={i % 2 ? '#fff9eb' : 'currentColor'}
+											d={'M' +
+												i * 26 +
+												' 55 L' +
+												(17 + i * 21) +
+												' 20h21L' +
+												(i * 26 + 26) +
+												' 55v5a13 13 0 0 1-26 0Z'}
+										/>
+									{/each}
+									<path fill="currentColor" opacity=".16" d="M0 55h182v5H0z" />
+								</g>
+							{:else}
+								{#each service.art === 'chart' ? [58, 21, 49, 38, 76] : [85, 55, 71, 14, 44] as y, i}
+									<g transform={'translate(' + (6 + 40 * i) + ' ' + y + ')'}>
+										<path fill="currentColor" opacity={(i + 1) / 10} d="M0 0l22 -9 16 9v140h-38Z" />
+										<path fill="currentColor" opacity=".25" d="M0 0l22 -9v140h-22Z" />
+										<path
+											stroke="white"
+											stroke-width="5"
+											stroke-dasharray="5 8"
+											d="M7 8v140M15 6v140M30 6v140"
+										/>
+									</g>
+								{/each}
+								<g stroke="currentColor">
+									{#if service.art === 'chart'}
+										<path stroke-width="5" fill="none" d="M0 128 59 85 90 99 173 17m-29 0h29v29" />
+									{:else}
+										<circle
+											cx="86"
+											cy="64"
+											r="39"
+											fill="white"
+											fill-opacity=".6"
+											stroke-width="8"
+										/><path stroke-width="12" d="m112 92 43 43" />
+									{/if}
+								</g>
+							{/if}</svg
+						>
 					</a>
 				{/each}
 			</div>
@@ -267,8 +302,10 @@
 		gap: 14px;
 		align-items: start;
 	}
-	.sites {
+	.sites.compact {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.sites {
 		margin-top: 18px;
 		align-items: stretch;
 	}
@@ -282,10 +319,17 @@
 		background: #dcefee;
 		border-radius: 20px;
 	}
+	.storefront {
+		background: #faebd6;
+	}
+	.service.storefront > svg,
+	.storefront span {
+		color: #995023;
+	}
 	.company {
 		background: #e6edf7;
 	}
-	.company > svg {
+	.service.company > svg {
 		color: #365c88;
 	}
 	.service strong {
@@ -303,13 +347,20 @@
 		font-size: 0.9rem;
 		margin-top: auto;
 		flex-wrap: wrap;
-		max-width: 70%;
+		max-width: 65%;
+	}
+	.language {
+		flex-basis: 100%;
+		margin: 0;
+		font-size: 0.82rem;
+		color: var(--c-muted);
 	}
 	.service > svg {
 		position: absolute;
 		right: 0;
 		bottom: 0;
-		width: 37%;
+		width: 32%;
+		max-height: 85%;
 		color: var(--c-accent);
 	}
 	@media (max-width: 980px) {
@@ -320,11 +371,12 @@
 			width: 31%;
 		}
 		.service p {
-			width: 74%;
+			width: 68%;
 		}
 	}
 	@media (max-width: 720px) {
-		.grid {
+		.grid,
+		.sites.compact {
 			grid-template-columns: 1fr;
 			gap: 10px;
 		}

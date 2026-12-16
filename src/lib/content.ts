@@ -44,20 +44,68 @@ export function privacyPath(prefix: string): string {
 	return prefix ? `/${prefix}/privacy/` : '/privacy/';
 }
 
+type WebService = {
+	href: string;
+	art: 'chart' | 'company' | 'storefront';
+	copy: Record<Locale, { name: string; description: string; action: string }>;
+};
+
+// 공개가 확인된 서비스부터 표시 순서대로 등록한다. 검색은 두 언어의 문구를 함께 쓴다.
+export const webServices: WebService[] = [
+	{
+		href: 'https://apt.seorilabs.com/',
+		art: 'chart',
+		copy: {
+			ko: {
+				name: '서울 아파트 차트',
+				description: '단지별 매매·전월세 실거래가와 청약 결과를 확인하세요.',
+				action: '실거래가 보기'
+			},
+			en: {
+				name: 'Seoul Apartment Chart',
+				description: 'Check sales and rental prices by apartment complex in Seoul.',
+				action: 'Explore prices'
+			}
+		}
+	},
+	{
+		href: 'https://firmdex.seorilabs.com/',
+		art: 'company',
+		copy: {
+			ko: {
+				name: '기업도감',
+				description: '업종과 지역별로 사업장 규모와 추정 평균 연봉을 비교하세요.',
+				action: '기업 찾아보기'
+			},
+			en: {
+				name: 'Firmdex',
+				description: 'Compare estimated salaries and workforce sizes across Korea.',
+				action: 'Find companies'
+			}
+		}
+	},
+	{
+		href: 'https://franchise.seorilabs.com/',
+		art: 'storefront',
+		copy: {
+			ko: {
+				name: '프랜차이즈뷰',
+				description: '브랜드별 가맹점 수와 계약 종료·해지 현황을 비교하세요.',
+				action: '브랜드 비교하기'
+			},
+			en: {
+				name: 'Franchise View',
+				description: 'Compare store counts and contract terminations by franchise brand in Korea.',
+				action: 'Compare brands'
+			}
+		}
+	}
+];
 type HomeContent = {
 	hreflang: string;
 	metaTitle: string;
 	metaDescription: string;
-	web: {
-		title: string;
-		sites: Array<{
-			name: string;
-			description: string;
-			href: string;
-			action: string;
-			art: 'chart' | 'company';
-		}>;
-	};
+	webTitle: string;
 	studio: {
 		title: string;
 		body: string;
@@ -74,26 +122,8 @@ export const content: Record<Locale, HomeContent> = {
 		hreflang: 'ko-KR',
 		metaTitle: '서리랩스 | 웹 서비스, 앱, 게임',
 		metaDescription:
-			'서울 아파트 차트와 기업도감에서 공공데이터를 찾아보세요. 서리랩스의 생활 앱과 게임도 한곳에서 검색하고 설치할 수 있습니다.',
-		web: {
-			title: '웹 서비스',
-			sites: [
-				{
-					name: '서울 아파트 차트',
-					description: '단지별 매매·전월세 실거래가와 청약 결과를 확인하세요.',
-					action: '실거래가 보기',
-					href: 'https://apt.seorilabs.com/',
-					art: 'chart'
-				},
-				{
-					name: '기업도감',
-					description: '업종과 지역별로 사업장 규모와 추정 평균 연봉을 비교하세요.',
-					action: '기업 찾아보기',
-					href: 'https://firmdex.seorilabs.com/',
-					art: 'company'
-				}
-			]
-		},
+			'서울 아파트 차트, 기업도감, 프랜차이즈뷰에서 공공데이터를 찾아보세요. 서리랩스의 생활 앱과 게임도 한곳에서 검색하고 설치할 수 있습니다.',
+		webTitle: '웹 서비스',
 		studio: {
 			title: '두 사람의 성에서 시작한 이름',
 			body: "'서리'는 두 사람의 성 '서'와 '이'를 하나로 합쳐 만든 이름입니다. 작은 팀이라 만드는 사람과 답장하는 사람이 같습니다."
@@ -111,26 +141,8 @@ export const content: Record<Locale, HomeContent> = {
 		hreflang: 'en',
 		metaTitle: 'Seori Labs | Web services, apps and games',
 		metaDescription:
-			'Explore Seoul Apartment Chart and Firmdex, find everyday tools and discover games from Seori Labs.',
-		web: {
-			title: 'Web services',
-			sites: [
-				{
-					name: 'Seoul Apartment Chart',
-					description: 'Check sales and rental prices by apartment complex in Seoul.',
-					action: 'Explore prices',
-					href: 'https://apt.seorilabs.com/',
-					art: 'chart'
-				},
-				{
-					name: 'Firmdex',
-					description: 'Compare estimated salaries and workforce sizes across Korea.',
-					action: 'Find companies',
-					href: 'https://firmdex.seorilabs.com/',
-					art: 'company'
-				}
-			]
-		},
+			'Explore Seoul Apartment Chart, Firmdex and Franchise View. Find everyday tools and discover games from Seori Labs.',
+		webTitle: 'Web services',
 		studio: {
 			title: 'A name made of two surnames',
 			body: 'Seori joins two family names, Seo and Lee, into one word. The team is small enough that the person who builds an app is the one who writes back.'
