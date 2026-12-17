@@ -52,6 +52,10 @@ const sharedTerms = [
 	}
 ];
 
+const BOOKS_LINK = 'href="https://seoritales.com/"';
+/** 푸터에도 같은 링크가 있으므로 본문만 떼어 검사한다. */
+const mainOf = (html) => /<main\b[\s\S]*<\/main>/.exec(html)?.[0] ?? '';
+
 const errors = [];
 for (const prefix of ['', '/en']) {
 	const home = readFileSync(join(buildDir, prefix, 'index.html'), 'utf8');
@@ -72,6 +76,16 @@ for (const prefix of ['', '/en']) {
 	);
 	if (links.join() !== required.join() || !web.includes(prefix ? 'Franchise View' : '프랜차이즈뷰'))
 		errors.push('Missing or misplaced web service on ' + prefix + '/');
+	const homeMain = mainOf(home);
+	const books = /<section\b[^>]*id="books"[^>]*>([\s\S]*?)<\/section>/.exec(homeMain)?.[1] ?? '';
+	if (
+		homeMain.split(BOOKS_LINK).length !== 2 ||
+		!books.includes(BOOKS_LINK) ||
+		homeMain.indexOf('id="books"') < homeMain.indexOf('id="games"')
+	)
+		errors.push('Missing or misplaced picture books on ' + prefix + '/');
+	for (const [, src] of books.matchAll(/<img[^>]*src="([^"]+)"/g))
+		if (!existsSync(join(buildDir, src))) errors.push('Missing book cover ' + src);
 	for (const category of ['app', 'game']) {
 		const path = join(buildDir, prefix, category + 's', 'index.html');
 		if (!existsSync(path)) {
@@ -79,6 +93,7 @@ for (const prefix of ['', '/en']) {
 			continue;
 		}
 		const html = readFileSync(path, 'utf8');
+		if (mainOf(html).includes(BOOKS_LINK)) errors.push('Picture books leaked into ' + path);
 		const artwork = `/og/${category}s${prefix ? '-en' : ''}-1200x630.png`;
 		if (!html.includes('property="og:image" content="' + SITE + artwork + '"'))
 			errors.push('Incorrect catalog artwork ' + path);
