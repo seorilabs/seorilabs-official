@@ -1,6 +1,5 @@
 import { content, site, type Locale } from '$lib/content';
 import { globalLegalDocs } from '$lib/legal/docs';
-import { matchPicturePrivacyPaths } from '$lib/matchPicturePrivacyContent';
 import { mergeLizardAccountDeletionPaths } from '$lib/mergeLizardAccountDeletionContent';
 import { mergeLizardOddsPaths } from '$lib/mergeLizardOddsContent';
 import { mergeLizardPrivacyPaths } from '$lib/mergeLizardPrivacyContent';
@@ -45,10 +44,12 @@ const catalogUpdated = (category: 'app' | 'game') =>
 			.map((product) => product.updatedOn)
 	);
 const LEGAL_INDEX_UPDATED = latest(
-	SITE_PAGES_UPDATED,
+	'2026-12-17',
 	...globalLegalDocs.map((doc) => doc.updated),
 	// legacyAnchor 문서도 인덱스에 줄이 하나 생기므로 productLegalDocs가 아니라 원장을 본다.
-	...products.flatMap((product) => product.legal.map((doc) => doc.updated))
+	...products.flatMap((product) =>
+		[...product.legal, ...(product.scopedDocs ?? [])].map((doc) => doc.updated)
+	)
 );
 
 const groups: SitemapGroup[] = [
@@ -74,11 +75,6 @@ const groups: SitemapGroup[] = [
 	},
 	{
 		priority: '0.5',
-		lastmod: '2026-11-15',
-		pages: pair('/apps/jangi/apps-in-toss/privacy/', '/en/apps/jangi/apps-in-toss/privacy/')
-	},
-	{
-		priority: '0.5',
 		lastmod: '2026-11-13',
 		pages: pair('/apps/my-little-parasite/support/', '/en/apps/my-little-parasite/support/')
 	},
@@ -91,11 +87,6 @@ const groups: SitemapGroup[] = [
 		priority: '0.5',
 		lastmod: '2026-10-21',
 		pages: pair('/apps/crowd-gate-duel/privacy/', '/en/apps/crowd-gate-duel/privacy/')
-	},
-	{
-		priority: '0.5',
-		lastmod: '2026-10-20',
-		pages: pair('/apps/memorize-all/support/', '/en/apps/memorize-all/support/')
 	},
 	{ priority: '1.0', lastmod: HOME_UPDATED, pages: pair('/', '/en/') },
 	{ priority: '0.9', lastmod: catalogUpdated('game'), pages: pair('/games/', '/en/games/') },
@@ -116,13 +107,6 @@ const groups: SitemapGroup[] = [
 		pages: doc.paths
 	})),
 
-	// iOS 1.1.8 전용 문서: 공통 제품 정책 목록에 등록하지 않는다.
-	{
-		priority: '0.5',
-		lastmod: '2026-10-14',
-		pages: matchPicturePrivacyPaths.map(({ key, path }) => ({ path, hreflang: HREFLANG[key] }))
-	},
-
 	// 출시 전 제품의 확률 정보와 정책 문서: 제품 원장에 넣지 않고 경로를 직접 둔다.
 	{
 		priority: '0.5',
@@ -136,7 +120,10 @@ const groups: SitemapGroup[] = [
 	})),
 
 	// 제품별 법무 문서. 원장에서 파생되므로 새 제품을 추가해도 누락되지 않는다.
-	...productLegalDocs.map(({ doc }) => ({
+	...[
+		...productLegalDocs.map(({ doc }) => doc),
+		...products.flatMap((product) => product.scopedDocs ?? [])
+	].map((doc) => ({
 		priority: '0.5',
 		lastmod: doc.updated,
 		pages: pair(doc.path.ko, doc.path.en)
