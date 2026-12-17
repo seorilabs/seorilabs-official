@@ -390,7 +390,7 @@
 		display: flex;
 		justify-content: space-between;
 		gap: 32px;
-		height: 232px;
+		min-height: 232px;
 		margin-top: 18px;
 		padding: 30px 40px 0 26px;
 		overflow: hidden;
@@ -414,7 +414,10 @@
 		display: flex;
 		flex: none;
 		align-items: flex-start;
+		align-self: flex-end;
 		gap: 14px;
+		/* 표지보다 낮게 잡아 카드 바닥에서 아래쪽이 잘리게 한다. */
+		height: 202px;
 	}
 	.covers img {
 		width: 132px;
@@ -450,7 +453,7 @@
 			width: 68%;
 		}
 		.covers {
-			margin-top: 22px;
+			height: 180px;
 		}
 		.covers img {
 			width: 120px;
@@ -483,7 +486,7 @@
 		.series {
 			flex-direction: column;
 			gap: 18px;
-			height: auto;
+			min-height: 0;
 			margin-top: 12px;
 			padding: 18px 18px 0;
 		}
@@ -495,9 +498,9 @@
 			margin: 7px 0 14px;
 		}
 		.covers {
+			align-self: stretch;
 			gap: 10px;
 			height: 112px;
-			margin-top: 0;
 		}
 		.covers img {
 			width: calc((100% - 20px) / 3);
