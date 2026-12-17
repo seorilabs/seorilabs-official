@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { Search, ArrowUpRight, X } from '@lucide/svelte';
-	import { content, webServices, type Locale } from '$lib/content';
+	import { bookSeries, content, webServices, type Locale } from '$lib/content';
 	import ProductCard from '$lib/ui/ProductCard.svelte';
 	import { catalogLink } from '$lib/ui/nav';
 	import { appsIndexContent } from './appsIndexContent';
@@ -61,7 +61,17 @@
 				};
 			})
 	);
-	const count = $derived(groups.reduce((n, g) => n + g.items.length, services.length));
+	const books = $derived(bookSeries.copy[locale]);
+	const showBooks = $derived(
+		!category &&
+			[
+				bookSeries.href,
+				...Object.values(bookSeries.copy).flatMap((copy) => Object.values(copy))
+			].some((text) => normalize(text).includes(term))
+	);
+	const count = $derived(
+		groups.reduce((n, g) => n + g.items.length, services.length + Number(showBooks))
+	);
 	const upcoming = $derived(upcomingProducts.filter((p) => p.category === category));
 </script>
 
@@ -186,6 +196,27 @@
 			</section>
 		{/if}
 	{/each}
+	{#if !category}
+		<section id="books" hidden={!showBooks}>
+			<h2>{books.title}</h2>
+			<a class="series" href={bookSeries.href}>
+				<div class="text">
+					<strong>{books.name}</strong>
+					<p>{books.description}</p>
+					<span
+						>{books.action}
+						<ArrowUpRight size={17} aria-hidden="true" />
+						{#if books.note}<small class="language">{books.note}</small>{/if}
+					</span>
+				</div>
+				<div class="covers">
+					{#each bookSeries.covers as cover (cover)}
+						<img src={cover} alt="" width="360" height="576" loading="lazy" />
+					{/each}
+				</div>
+			</a>
+		</section>
+	{/if}
 	{#if !term && upcoming.length}
 		<section>
 			<h2>{c.upcoming}</h2>
@@ -225,7 +256,8 @@
 	.search,
 	.heading,
 	button,
-	.service span {
+	.service span,
+	.series span {
 		display: flex;
 		align-items: center;
 		color: var(--c-accent-strong);
@@ -282,7 +314,8 @@
 		padding: 10px 0;
 	}
 	.heading a:hover,
-	.service:hover span {
+	.service:hover span,
+	.series:hover span {
 		text-decoration: underline;
 	}
 	h2 {
@@ -332,7 +365,8 @@
 	.service.company > svg {
 		color: #365c88;
 	}
-	.service strong {
+	.service strong,
+	.series strong {
 		font-size: 1.55rem;
 		letter-spacing: -0.04em;
 	}
@@ -341,13 +375,55 @@
 		margin: 9px 0 18px;
 		color: #374e59;
 	}
-	.service span {
+	.service span,
+	.series span {
 		gap: 5px;
 		font-weight: 650;
 		font-size: 0.9rem;
 		margin-top: auto;
 		flex-wrap: wrap;
+	}
+	.service span {
 		max-width: 65%;
+	}
+	.series {
+		display: flex;
+		justify-content: space-between;
+		gap: 32px;
+		height: 232px;
+		margin-top: 18px;
+		padding: 30px 40px 0 26px;
+		overflow: hidden;
+		background: #ece7f3;
+		border-radius: 20px;
+	}
+	.series .text {
+		display: flex;
+		flex-direction: column;
+		max-width: 440px;
+		padding-bottom: 30px;
+	}
+	.series p {
+		margin: 9px 0 18px;
+		color: #463f57;
+	}
+	.series span {
+		color: #6a4390;
+	}
+	.covers {
+		display: flex;
+		flex: none;
+		align-items: flex-start;
+		gap: 14px;
+	}
+	.covers img {
+		width: 132px;
+		height: auto;
+		border-radius: 8px;
+		box-shadow: 0 8px 20px rgba(45, 30, 70, 0.22);
+	}
+	.covers img:nth-child(even) {
+		margin-top: 26px;
 	}
 	.language {
 		flex-basis: 100%;
@@ -373,6 +449,15 @@
 		.service p {
 			width: 68%;
 		}
+		.covers {
+			margin-top: 22px;
+		}
+		.covers img {
+			width: 120px;
+		}
+		.covers img:nth-child(4) {
+			display: none;
+		}
 	}
 	@media (max-width: 720px) {
 		.grid,
@@ -391,8 +476,34 @@
 			min-height: 156px;
 		}
 		.service strong,
+		.series strong,
 		h2 {
 			font-size: 1.25rem;
+		}
+		.series {
+			flex-direction: column;
+			gap: 18px;
+			height: auto;
+			margin-top: 12px;
+			padding: 18px 18px 0;
+		}
+		.series .text {
+			padding: 0;
+		}
+		.series p {
+			font-size: 0.9rem;
+			margin: 7px 0 14px;
+		}
+		.covers {
+			gap: 10px;
+			height: 112px;
+			margin-top: 0;
+		}
+		.covers img {
+			width: calc((100% - 20px) / 3);
+		}
+		.covers img:nth-child(even) {
+			margin-top: 14px;
 		}
 		.service p {
 			font-size: 0.9rem;
