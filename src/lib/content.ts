@@ -101,6 +101,39 @@ export const webServices: WebService[] = [
 		}
 	}
 ];
+// 아동 그림책 임프린트. 권수는 새 책이 나올 때마다 바뀌므로 문구에 적지 않는다.
+export const bookSeries: {
+	href: string;
+	covers: string[];
+	copy: Record<
+		Locale,
+		{ title: string; name: string; description: string; action: string; note?: string }
+	>;
+} = {
+	href: 'https://seoritales.com/',
+	covers: [
+		'/books/the-sun-and-the-moon.webp',
+		'/books/the-rabbit-and-the-dragon-king.webp',
+		'/books/kongjwi-and-the-flower-shoe.webp',
+		'/books/the-goblins-and-the-hazelnut.webp'
+	],
+	copy: {
+		ko: {
+			title: '그림책',
+			name: 'Seori Tales',
+			description:
+				'한국 전래동화를 영어로 다시 쓴 그림책입니다. 4~8세 아이에게 소리 내어 읽어 주기 좋습니다.',
+			action: '그림책 둘러보기',
+			note: '영어로 제공'
+		},
+		en: {
+			title: 'Picture books',
+			name: 'Seori Tales',
+			description: 'Korean folktales retold in read-aloud English for ages 4–8.',
+			action: 'Browse the books'
+		}
+	}
+};
 type HomeContent = {
 	hreflang: string;
 	metaTitle: string;
