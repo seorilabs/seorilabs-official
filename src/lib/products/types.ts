@@ -26,6 +26,19 @@ export type LegalDocRef = {
 	legacyAnchor?: { path: string; id: string };
 };
 
+/**
+ * 제품 전체 방침이 아닌 문서. 특정 마켓에만 적용되는 방침과 지원 문서가 여기에 속한다.
+ * legal에 넣으면 제품 카드와 상세 화면이 모든 마켓의 방침처럼 보여주므로 따로 둔다.
+ * 법적 고지 목록과 sitemap에만 쓰고, 이름에는 적용 범위를 적는다.
+ */
+export type ScopedDocRef = {
+	label: Record<Locale, string>;
+	/** 스토어 콘솔에 등록된 경로. 절대 바꾸지 않는다. 반드시 '/'로 끝난다. */
+	path: Record<Locale, string>;
+	/** sitemap lastmod 전용 ISO 날짜. */
+	updated: string;
+};
+
 export type Product = {
 	slug: string;
 	/** 목록 노출 순서. 대표작이 밀리지 않도록 자동 정렬하지 않는다. */
@@ -50,4 +63,5 @@ export type Product = {
 	channels: StoreChannel[];
 	media: { icon?: string; ogImage?: Record<Locale, string> };
 	legal: LegalDocRef[];
+	scopedDocs?: ScopedDocRef[];
 };

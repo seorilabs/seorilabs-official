@@ -390,7 +390,14 @@ export const products: Product[] = [
 			{ kind: 'apps-in-toss', searchName: '같은 그림 찾기' }
 		],
 		media: { icon: '/products/match-picture/icon-256.webp' },
-		legal: []
+		legal: [],
+		scopedDocs: [
+			{
+				label: { ko: '개인정보 처리방침 (iOS)', en: 'Privacy Policy (iOS)' },
+				path: { ko: '/apps/match-picture/privacy/', en: '/en/apps/match-picture/privacy/' },
+				updated: '2026-12-06'
+			}
+		]
 	},
 	{
 		slug: 'baby-feeding-logger',
@@ -857,6 +864,16 @@ export const products: Product[] = [
 				path: { ko: '/apps/jangi/privacy/', en: '/en/apps/jangi/privacy/' },
 				updated: '2026-11-14'
 			}
+		],
+		scopedDocs: [
+			{
+				label: { ko: '개인정보 처리방침 (앱인토스)', en: 'Privacy Policy (AppsInToss)' },
+				path: {
+					ko: '/apps/jangi/apps-in-toss/privacy/',
+					en: '/en/apps/jangi/apps-in-toss/privacy/'
+				},
+				updated: '2026-11-15'
+			}
 		]
 	},
 	{
@@ -925,6 +942,13 @@ export const products: Product[] = [
 			{
 				kind: 'privacy',
 				path: { ko: '/apps/memorize-all/privacy/', en: '/en/apps/memorize-all/privacy/' },
+				updated: '2026-10-20'
+			}
+		],
+		scopedDocs: [
+			{
+				label: { ko: '도움과 문의', en: 'Support' },
+				path: { ko: '/apps/memorize-all/support/', en: '/en/apps/memorize-all/support/' },
 				updated: '2026-10-20'
 			}
 		]

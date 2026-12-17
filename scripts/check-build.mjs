@@ -205,6 +205,23 @@ if (existsSync(sitemapPath)) {
 	}
 }
 
+// 특정 마켓 전용 방침과 지원 문서는 제품 카드에 나오지 않아 법적 고지 목록이 유일한 진입 경로다.
+// 원장에서 빠지면 sitemap 검사만으로는 이유를 알기 어려우므로 주소를 그대로 적어 확인한다.
+for (const indexPath of ['/legal/', '/en/legal/']) {
+	const html = readFileSync(join(buildDir, indexPath, 'index.html'), 'utf8');
+	for (const path of [
+		'/apps/match-picture/privacy/',
+		'/apps/jangi/apps-in-toss/privacy/',
+		'/apps/memorize-all/support/'
+	]) {
+		for (const href of [path, `/en${path}`]) {
+			if (!html.includes(`href="${href}"`)) {
+				errors.push(`${indexPath}: 제품 문서 링크가 없습니다 -> ${href}`);
+			}
+		}
+	}
+}
+
 // Brand downloads are part of the public Studio page contract.
 const studioPath = join(buildDir, 'en/studio/index.html');
 const studioPage = existsSync(studioPath) ? readFileSync(studioPath, 'utf8') : '';

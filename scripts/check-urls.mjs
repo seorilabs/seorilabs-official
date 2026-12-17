@@ -5,7 +5,7 @@
  * 그대로 통과해 검사가 무의미해진다. 경로를 옮겨야 할 일이 생기면 먼저 스토어
  * 콘솔을 바꾸고, 그 다음에 이 목록을 고친다.
  */
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const KO_PATHS = [
@@ -46,6 +46,9 @@ const EN_MIRRORS = KO_PATHS.filter((path) => !/^\/(ja|zh|zh-tw|de|fr|es)\//.test
 
 const REQUIRED = [...KO_PATHS, ...EN_MIRRORS];
 
+// 문서를 옮긴 뒤에도 검색 결과와 외부 링크에 남아 있는 옛 주소. 새 주소로 이동해야 한다.
+const MOVED = [{ from: '/babycare/privacy/', to: '/apps/babycare/privacy/' }];
+
 const buildDir = process.argv[2] ?? 'build';
 const missing = REQUIRED.filter((path) => !existsSync(join(buildDir, path, 'index.html')));
 
@@ -56,4 +59,19 @@ if (missing.length > 0) {
 	process.exit(1);
 }
 
-console.log(`check-urls: 고정 URL ${REQUIRED.length}개 확인`);
+const brokenMoves = MOVED.filter(({ from, to }) => {
+	const file = join(buildDir, from, 'index.html');
+	return (
+		!existsSync(join(buildDir, to, 'index.html')) ||
+		!existsSync(file) ||
+		!readFileSync(file, 'utf8').includes(`<meta http-equiv="refresh" content="0;url=${to}">`)
+	);
+});
+
+if (brokenMoves.length > 0) {
+	console.error(`옮긴 주소 ${brokenMoves.length}개가 새 주소로 이동하지 않습니다:`);
+	for (const { from, to } of brokenMoves) console.error(`  ${from} -> ${to}`);
+	process.exit(1);
+}
+
+console.log(`check-urls: 고정 URL ${REQUIRED.length}개, 옮긴 주소 ${MOVED.length}개 확인`);

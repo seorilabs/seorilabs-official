@@ -22,7 +22,7 @@
 	// 문서를 보유한 제품만 노출한다. 출시 전 제품도 방침은 이미 심사에 쓰이고 있다.
 	const categories = ['app', 'game'] as const;
 	const documented = products
-		.filter((product) => product.legal.length > 0)
+		.filter((product) => product.legal.length > 0 || product.scopedDocs)
 		.sort((a, b) => a.order - b.order);
 </script>
 
@@ -95,6 +95,16 @@
 												<a href={doc.path.ko}>한국어</a>
 												<a href={doc.path.en}>English</a>
 											{/if}
+										</div>
+										<div class="doc-date">{c.updatedLabel} {doc.updated}</div>
+									</li>
+								{/each}
+								{#each product.scopedDocs ?? [] as doc (doc.path.ko)}
+									<li>
+										<div class="doc-name">{doc.label[locale]}</div>
+										<div class="doc-links">
+											<a href={doc.path.ko}>한국어</a>
+											<a href={doc.path.en}>English</a>
 										</div>
 										<div class="doc-date">{c.updatedLabel} {doc.updated}</div>
 									</li>
