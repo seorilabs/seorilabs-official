@@ -5,9 +5,9 @@ export const matgoPrivacyContent: Record<'ko' | 'en', PrivacyContent> = {
 	ko: {
 		title: '달빛 맞고 개인정보 처리방침',
 		description:
-			'달빛 맞고의 기기 내 저장, 1.1.0부터의 선택형 사용 분석, 버전별 광고 데이터와 삭제 안내입니다.',
+			'달빛 맞고의 기기 내 저장, 1.1.0부터의 선택형 사용 분석, 버전별 광고 데이터, 광고 제거 구매와 삭제 안내입니다.',
 		kicker: 'Moonlight Matgo Privacy Policy',
-		lastUpdated: '2026년 11월 26일',
+		lastUpdated: '2026년 12월 23일',
 		lastUpdatedLabel: '시행일 및 최종 수정일',
 		backLabel: '서리랩스 홈으로',
 		languageLabel: '언어',
@@ -19,7 +19,15 @@ export const matgoPrivacyContent: Record<'ko' | 'en', PrivacyContent> = {
 				body: [
 					'진행 중인 대국, 결과·복기 기록, 게임 내 냥·매듭, 라이벌 진행 상태, 언어·화면·소리 설정, 18세 이상 확인 여부를 기기에 저장합니다. 이어하기와 설정 유지에 사용합니다. 전체 저장 파일, 손패와 복기 명령은 서버로 전송하지 않습니다. 아래 사용 분석을 켠 경우 대국의 시작과 완료 같은 이벤트는 별도로 전송됩니다.',
 					'냥과 매듭은 현금화, 실물 교환 또는 다른 이용자에게 이전할 수 없는 게임 내 값입니다. 금융 계좌나 결제 정보와 연결되지 않습니다.',
-					'생년월일·신분증을 받지 않습니다. 앱에 회원가입, 온라인 대전, 게임 데이터 서버 동기화 또는 인앱 결제 기능은 없습니다.'
+					'생년월일·신분증을 받지 않습니다. 앱에 회원가입, 온라인 대전, 게임 데이터 서버 동기화 기능은 없습니다.'
+				]
+			},
+			{
+				title: '광고 제거 구매',
+				body: [
+					'1.3.0부터 판 사이 전면 광고를 없애는 상품을 한 번 결제해 살 수 있습니다. 1.2.0 이하에는 인앱 결제가 없습니다.',
+					'결제는 Apple App Store 또는 Google Play가 처리합니다. 서리랩스는 카드 번호나 청구지 같은 결제 정보를 받지 않습니다. 앱은 스토어에서 상품을 보유했는지 확인하고 그 결과를 기기에 저장합니다. 이 정보를 서리랩스 서버로 보내지 않습니다.',
+					'Android에서 아래 사용 분석을 켠 경우 Firebase Analytics가 구매 상품, 가격과 통화를 구매 이벤트로 기록할 수 있습니다. 분석을 켜지 않으면 기록하지 않습니다.'
 				]
 			},
 			{
@@ -75,9 +83,9 @@ export const matgoPrivacyContent: Record<'ko' | 'en', PrivacyContent> = {
 	en: {
 		title: 'Moonlight Matgo Privacy Policy',
 		description:
-			'Privacy Policy for local game data, optional analytics, advertising by version, and deletion.',
+			'Privacy Policy for local game data, optional analytics, advertising by version, the remove ads purchase, and deletion.',
 		kicker: 'Moonlight Matgo Privacy Policy',
-		lastUpdated: 'November 26, 2026',
+		lastUpdated: 'December 23, 2026',
 		lastUpdatedLabel: 'Effective and last updated',
 		backLabel: 'Back to Seori Labs',
 		languageLabel: 'Language',
@@ -89,7 +97,15 @@ export const matgoPrivacyContent: Record<'ko' | 'en', PrivacyContent> = {
 				body: [
 					'We store ongoing matches, results and reviews, in-game Nyang and Knots, rival progress, language, display and sound settings, and your confirmation that you are at least 18 on your device. This supports resuming play and retaining settings. We do not transmit complete save files, card hands, or replay commands. If you enable the analytics described below, events such as starting and finishing a match are sent separately.',
 					'Nyang and Knots have no cash value and cannot be exchanged for goods or transferred to another player. They are not linked to financial accounts or payment details.',
-					'We do not ask for a date of birth or identity document. The app has no account, online multiplayer, game-data server sync, or in-app purchase feature.'
+					'We do not ask for a date of birth or identity document. The app has no account, online multiplayer, or game-data server sync.'
+				]
+			},
+			{
+				title: 'Remove Ads Purchase',
+				body: [
+					'From version 1.3.0, you can make a one-time purchase that removes the interstitial ads between matches. Versions 1.2.0 and earlier have no in-app purchases.',
+					'The Apple App Store or Google Play processes the payment. Seori Labs does not receive payment details such as your card number or billing address. The app checks with the store whether you own the product and saves the result on your device. It does not send this information to Seori Labs servers.',
+					'On Android, if you enable the usage analytics described below, Firebase Analytics may record the product, price, and currency as a purchase event. Nothing is recorded while analytics is off.'
 				]
 			},
 			{
