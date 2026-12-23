@@ -22,7 +22,12 @@ export const bloomhandLanding: AppLandingSet = {
 		kicker: '열흘 동안 가꾸는 카드 정원',
 		title: '블룸핸드: 정원 카드 로그라이크',
 		lead: '포커 족보를 알면 바로 시작할 수 있는 정원 카드 게임입니다. 하루에 주어진 물 여덟 방울을 아껴 카드를 바꾸고 점수를 내며, 갈수록 높아지는 목표를 열흘 동안 넘깁니다.',
-		quickFacts: ['무료, 선택형 광고', '한 판 열흘', '확률형 상품 포함', '실제 돈을 거는 요소 없음'],
+		quickFacts: [
+			'무료, 선택형 광고와 구매',
+			'한 판 열흘',
+			'확률형 상품 포함',
+			'실제 돈을 거는 요소 없음'
+		],
 		installCtaTitle: '첫 꽃을 피워 보세요',
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
@@ -119,7 +124,7 @@ export const bloomhandLanding: AppLandingSet = {
 		title: 'Bloomhand: Poker Roguelike',
 		lead: 'If you know a pair from a flush, you can start right away. Spend eight drops of water a day on swapping cards and scoring hands, and clear a rising goal for ten days.',
 		quickFacts: [
-			'Free, optional ads',
+			'Free, optional ads and purchases',
 			'Ten days per run',
 			'Contains random items',
 			'No real-money play'

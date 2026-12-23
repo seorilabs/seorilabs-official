@@ -282,9 +282,17 @@ for (const prefix of ['', '/en']) {
 		if ((main.match(/<dt\b/g) ?? []).length < 3) errors.push(`${path}: 질문이 3개보다 적습니다`);
 		if (!main.includes('id="pricing"')) errors.push(`${path}: 광고와 결제 안내가 없습니다`);
 		if (!main.includes('/privacy/"')) errors.push(`${path}: 처리방침 링크가 없습니다`);
-		for (const doc of product.legal)
-			if (!doc.legacyAnchor && !main.includes(`href="${doc.path[prefix ? 'en' : 'ko']}"`))
+		for (const doc of product.legal) {
+			const docPath = doc.path[prefix ? 'en' : 'ko'];
+			const anchor = doc.legacyAnchor?.id;
+			if (!main.includes(`href="${docPath}${anchor ? `#${anchor}` : ''}"`))
 				errors.push(`${path}: 제품 문서 링크가 없습니다 -> ${doc.kind}`);
+			if (
+				anchor &&
+				!readFileSync(join(buildDir, docPath, 'index.html'), 'utf8').includes(`id="${anchor}"`)
+			)
+				errors.push(`${path}: 제품 문서에 이동할 위치가 없습니다 -> ${docPath}#${anchor}`);
+		}
 
 		for (const [, , text] of main.matchAll(/<(p|span|dd|li)\b[^>]*>([^<]{30,})<\/\1>/g)) {
 			const other = seen.get(text);
