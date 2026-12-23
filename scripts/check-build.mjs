@@ -220,6 +220,88 @@ if (existsSync(sitemapPath)) {
 	}
 }
 
+// 2026-12-23-product-landings에서 추가한 제품 상세. 화면, 질문, 광고와 결제 안내를 갖추고
+// 제품끼리 같은 문단을 쓰지 않아야 한다.
+const LANDING_SLUGS = [
+	'baby-feeding-logger',
+	'match-picture',
+	'lucid-reversi',
+	'crossword-puzzle',
+	'bloomhand',
+	'malang',
+	'vernhald',
+	'odomark'
+];
+
+/** WebP 파일 머리에서 실제 가로와 세로를 읽는다. 손실 압축(VP8)만 쓴다. */
+function webpSize(file) {
+	const bytes = readFileSync(file);
+	if (bytes.toString('latin1', 12, 16) !== 'VP8 ') return null;
+	return [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
+}
+
+const sitemapText = existsSync(sitemapPath) ? readFileSync(sitemapPath, 'utf8') : '';
+for (const prefix of ['', '/en']) {
+	const seen = new Map();
+	for (const slug of LANDING_SLUGS) {
+		const path = `${prefix}/apps/${slug}/`;
+		const file = join(buildDir, path, 'index.html');
+		if (!existsSync(file)) {
+			errors.push(`${path}: 제품 상세가 없습니다`);
+			continue;
+		}
+		const html = readFileSync(file, 'utf8');
+		const main = mainOf(html);
+		if (!sitemapText.includes(`<loc>${SITE}${path}</loc>`))
+			errors.push(`${path}: sitemap에 없습니다`);
+		for (const [lang, href] of [
+			['ko-KR', `/apps/${slug}/`],
+			['en', `/en/apps/${slug}/`]
+		])
+			if (!new RegExp(`hreflang="${lang}"[^>]*href="${SITE}${href}"`).test(html))
+				errors.push(`${path}: ${lang} 언어 연결이 없습니다`);
+		const product = products.find((item) => item.slug === slug);
+		const catalog = readFileSync(
+			join(buildDir, prefix, `${product.category}s`, 'index.html'),
+			'utf8'
+		);
+		if (!catalog.includes(`href="${path}"`)) errors.push(`${path}: 제품 카드에서 열 수 없습니다`);
+
+		const shots = [...main.matchAll(/<img[^>]*src="(\/products\/[^"]*\/shots\/[^"]*)"[^>]*>/g)];
+		if (shots.length < 3) errors.push(`${path}: 제품 화면이 ${shots.length}장입니다`);
+		for (const [tag, src] of shots) {
+			const alt = /alt="([^"]*)"/.exec(tag)?.[1] ?? '';
+			const size = ['width', 'height'].map((name) =>
+				Number(new RegExp(` ${name}="(\\d+)"`).exec(tag)?.[1])
+			);
+			if (alt.length < 10) errors.push(`${path}: 대체 글이 부족합니다 -> ${src}`);
+			if (!existsSync(join(buildDir, src))) errors.push(`${path}: 화면 파일이 없습니다 -> ${src}`);
+			else if (webpSize(join(buildDir, src))?.join() !== size.join())
+				errors.push(`${path}: 화면 크기가 파일과 다릅니다 -> ${src}`);
+		}
+		if ((main.match(/<dt\b/g) ?? []).length < 3) errors.push(`${path}: 질문이 3개보다 적습니다`);
+		if (!main.includes('id="pricing"')) errors.push(`${path}: 광고와 결제 안내가 없습니다`);
+		if (!main.includes('/privacy/"')) errors.push(`${path}: 처리방침 링크가 없습니다`);
+		for (const doc of product.legal) {
+			const docPath = doc.path[prefix ? 'en' : 'ko'];
+			const anchor = doc.legacyAnchor?.id;
+			if (!main.includes(`href="${docPath}${anchor ? `#${anchor}` : ''}"`))
+				errors.push(`${path}: 제품 문서 링크가 없습니다 -> ${doc.kind}`);
+			if (
+				anchor &&
+				!readFileSync(join(buildDir, docPath, 'index.html'), 'utf8').includes(`id="${anchor}"`)
+			)
+				errors.push(`${path}: 제품 문서에 이동할 위치가 없습니다 -> ${docPath}#${anchor}`);
+		}
+
+		for (const [, , text] of main.matchAll(/<(p|span|dd|li)\b[^>]*>([^<]{30,})<\/\1>/g)) {
+			const other = seen.get(text);
+			if (other && other !== slug) errors.push(`${path}: ${other}와 같은 문단입니다 -> ${text}`);
+			seen.set(text, slug);
+		}
+	}
+}
+
 // 특정 마켓 전용 방침과 지원 문서는 제품 카드에 나오지 않아 법적 고지 목록이 유일한 진입 경로다.
 // 원장에서 빠지면 sitemap 검사만으로는 이유를 알기 어려우므로 주소를 그대로 적어 확인한다.
 for (const indexPath of ['/legal/', '/en/legal/']) {

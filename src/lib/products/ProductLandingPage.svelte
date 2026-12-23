@@ -2,6 +2,7 @@
 	import { ArrowLeft, Mail } from '@lucide/svelte';
 	import { trackContactClick } from '$lib/analytics';
 	import { site, type Locale } from '$lib/content';
+	import { LEGAL_DOC_KIND_LABEL } from '$lib/legal/docs';
 	import { appLandings } from '$lib/products/landings';
 	import { channelUrl } from '$lib/products/storeLinks';
 	import type { Product } from '$lib/products/types';
@@ -22,6 +23,7 @@
 	const catalog = $derived(catalogLink(locale, product.category));
 	const supportHref = $derived(`${prefix}/support/`);
 	const privacyDoc = $derived(product.legal.find((doc) => doc.kind === 'privacy'));
+	const otherDocs = $derived(product.legal.filter((doc) => doc.kind !== 'privacy'));
 
 	const installUrls = $derived(
 		product.channels
@@ -66,7 +68,11 @@
 		{ hreflang: 'en', path: `/en/apps/${product.slug}/` }
 	]}
 	xDefaultPath={`/apps/${product.slug}/`}
-	image={product.media.ogImage ? ogImage(product.media.ogImage[locale], c.title) : undefined}
+	image={ogImage(
+		product.media.ogImage?.[locale] ??
+			`/og/${product.category}s${locale === 'ko' ? '' : '-en'}-1200x630.png`,
+		c.title
+	)}
 	jsonLd={[
 		breadcrumbSchema([
 			{ name: site.name, path: homeHref(locale) },
@@ -78,7 +84,7 @@
 	]}
 />
 
-<div class="page">
+<div class="page" class:pixel-art={c.pixelArt}>
 	<SiteHeader {locale} otherLocalePath={otherPath} currentPath={catalog.path} />
 
 	<main>
@@ -186,9 +192,19 @@
 		<section class="support" aria-labelledby="support-title">
 			<h2 id="support-title">{c.support.title}</h2>
 			<ul>
-				{#if privacyDoc}
-					<li><a href={privacyDoc.path[locale]}>{c.support.privacyLabel}</a></li>
-				{/if}
+				<li>
+					<a href={privacyDoc?.path[locale] ?? `${prefix}/privacy/`}>{c.support.privacyLabel}</a>
+				</li>
+				{#each otherDocs as doc (doc.kind)}
+					<li>
+						<a href={doc.path[locale] + (doc.legacyAnchor ? `#${doc.legacyAnchor.id}` : '')}
+							>{LEGAL_DOC_KIND_LABEL[doc.kind][locale]}</a
+						>
+					</li>
+				{/each}
+				{#each product.scopedDocs ?? [] as doc (doc.path[locale])}
+					<li><a href={doc.path[locale]}>{doc.label[locale]}</a></li>
+				{/each}
 				<li><a href={supportHref}>{c.support.supportLabel}</a></li>
 				<li>
 					<a href={`mailto:${site.email}`} onclick={() => trackContactClick('product_support')}>
@@ -229,16 +245,23 @@
 
 	.hero-head {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: 18px;
 		margin-top: 26px;
+	}
+
+	/* 글자를 크게 키워도 제품 이름이 화면 밖으로 잘리지 않게 한다. */
+	.hero-head > div {
+		flex: 1 1 min-content;
+		min-width: 0;
+		overflow-wrap: break-word;
 	}
 
 	.app-icon {
 		width: 88px;
 		height: 88px;
 		border-radius: 20px;
-		image-rendering: pixelated;
 	}
 
 	.kicker {
@@ -368,6 +391,10 @@
 		border: 1px solid rgba(19, 32, 39, 0.1);
 		border-radius: var(--r-sm);
 		background: #fff;
+	}
+
+	.pixel-art .app-icon,
+	.pixel-art .shots img {
 		image-rendering: pixelated;
 	}
 
@@ -422,8 +449,8 @@
 	.support ul {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 20px;
-		margin: 16px 0 0;
+		gap: 4px 20px;
+		margin: 10px 0 0;
 		padding: 0;
 		list-style: none;
 	}
@@ -432,6 +459,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
+		min-height: 36px;
 		color: var(--c-accent);
 		font-weight: 700;
 	}

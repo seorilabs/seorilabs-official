@@ -58,6 +58,24 @@ export type AppLanding = {
 	applicationCategory: string;
 	operatingSystem: string;
 	contentRating: string;
+	/** 도트 그림 게임만 켠다. 일반 화면에 쓰면 축소할 때 글자와 선이 거칠어진다. */
+	pixelArt?: boolean;
 };
 
 export type AppLandingSet = Record<Locale, AppLanding>;
+
+/** 지원 영역 표시는 제품과 무관하게 같다. */
+export const landingSupport: Record<Locale, AppLanding['support']> = {
+	ko: {
+		title: '지원과 정책',
+		privacyLabel: '개인정보 처리방침',
+		supportLabel: '고객지원 안내',
+		contactLabel: '문의'
+	},
+	en: {
+		title: 'Support and policies',
+		privacyLabel: 'Privacy policy',
+		supportLabel: 'Support',
+		contactLabel: 'Contact'
+	}
+};

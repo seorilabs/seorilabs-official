@@ -180,12 +180,16 @@ export const products: Product[] = [
 		order: 6,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-10-27',
+		hasLanding: true,
+		updatedOn: '2026-12-23',
 		name: { ko: '가로세로 낱말 퍼즐', en: 'Daily Word Play' },
 		tagline: {
-			ko: '글자 타일로 푸는 가로세로 퍼즐. App Store 1.3.1부터 한국어와 영어로 하루 다섯 판씩.',
-			en: 'Crosswords with letter tiles. App Store version 1.3.1 adds five daily puzzles each in English and Korean.'
+			ko: '글자 타일로 푸는 가로세로 퍼즐. 한국어와 영어로 하루 다섯 판씩.',
+			en: 'Crosswords with letter tiles. Five daily puzzles each in English and Korean.'
+		},
+		description: {
+			ko: '글자 타일을 골라 푸는 십자말풀이. 한국어와 쉬운 영어 퍼즐이 날마다 다섯 판씩 나옵니다.',
+			en: 'Crosswords you solve by tapping letter tiles, with five new puzzles a day in easy English and five in Korean.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -294,12 +298,16 @@ export const products: Product[] = [
 		order: 10,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-11-21',
+		hasLanding: true,
+		updatedOn: '2026-12-23',
 		name: { ko: '루시드 리버시', en: 'Lucid Reversi' },
 		tagline: {
 			ko: '선명한 보드와 큼직한 흑백 돌로 다음 수가 잘 보이는, AI와 한 판 붙는 모바일 리버시',
 			en: 'A mobile reversi game for quick matches against AI, with a clear board and instant move feedback.'
+		},
+		description: {
+			ko: '네 단계 AI와 두거나 한 기기로 둘이 두는 리버시. 세 가지 보드 크기와 역 규칙, 퍼즐을 오프라인으로 즐깁니다.',
+			en: 'Reversi against four AI levels or a friend on the same phone, with three board sizes, anti-reversi, and puzzles. Plays offline.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		// 네이티브 식별자는 구 네임스페이스(com.etlegame.reversi)를 유지한다.
@@ -375,13 +383,17 @@ export const products: Product[] = [
 		order: 13,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-10-17',
+		hasLanding: true,
+		updatedOn: '2026-12-23',
 		// Google Play 등록명이다. App Store에는 '같은 그림 찾아보기 / Match Symbols'로 등록돼 있다.
 		name: { ko: '같은 그림 찾기', en: 'Match Picture' },
 		tagline: {
 			ko: '두 카드에서 똑같은 그림 하나를 가장 빨리 찾는 스피드 퍼즐!',
 			en: 'Spot the one matching picture between two cards — beat the clock!'
+		},
+		description: {
+			ko: '그림이 8개씩 있는 카드 두 장에서 공통 그림 하나를 찾아 열 번을 가장 빨리 끝내는 순발력 게임입니다.',
+			en: 'Find the one picture two cards share and finish ten matches as fast as you can.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		// 네이티브 스토어 식별자는 기존 출시 앱의 네임스페이스를 유지한다.
@@ -405,13 +417,17 @@ export const products: Product[] = [
 		order: 14,
 		status: 'live',
 		category: 'app',
-		hasLanding: false,
-		updatedOn: '2026-11-21',
+		hasLanding: true,
+		updatedOn: '2026-12-23',
 		name: { ko: '수유로그', en: 'Baby Feeding Logger' },
-		// App Store에 부제와 짧은 설명이 없어 스토어 설명문의 문장을 그대로 옮겼다.
+		// 기록은 기기에만 저장하지만 광고와 통계 도구가 있어 "모든 데이터"라고 쓰지 않는다.
 		tagline: {
-			ko: '아기 키우는데 필요한 핵심 기능만 담았습니다. 모든 데이터는 폰에만 저장됩니다.',
-			en: 'Only essential features. All data is stored only on the phone.'
+			ko: '수유, 유축, 기저귀, 수면을 큰 버튼으로 기록하세요. 육아 기록은 휴대폰에 저장됩니다.',
+			en: 'Log feeding, pumping, diapers, and sleep with large buttons. Baby records stay on your phone.'
+		},
+		description: {
+			ko: '모유수유, 젖병, 유축, 이유식, 기저귀, 수면을 큰 버튼으로 남기는 수유 기록 앱. 가입 없이 쓰고 육아 기록은 휴대폰에 저장합니다. 배너 광고가 있습니다.',
+			en: 'Log breastfeeding, bottles, pumping, solids, diapers, and sleep with large buttons. No sign-up, and baby records stay on your phone. Includes banner ads.'
 		},
 		badges: { ko: ['생활 앱'], en: ['App'] },
 		// Google Play 패키지는 com.github.magicsih.babycareapp, App Store 번들 ID는 com.github.magicsih.BabyCareApp이다.
@@ -489,13 +505,17 @@ export const products: Product[] = [
 		order: 105,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-10-09',
-		updatedOn: '2026-10-24',
+		updatedOn: '2026-12-23',
 		name: { ko: '블룸핸드: 정원 카드 로그라이크', en: 'Bloomhand' },
 		tagline: {
 			ko: '카드로 꽃을 피우는 한 손 정원 로그라이크. 10분이면 한 철',
 			en: 'Bloom poker hands into a garden — a one-handed 10-minute roguelike'
+		},
+		description: {
+			ko: '포커 족보로 꽃을 피우는 한 손 카드 로그라이크. 정원 친구 60종의 순서로 점수를 키워 열흘을 버팁니다. 확률형 상품을 포함합니다.',
+			en: 'A one-handed roguelike where poker hands bloom into flowers. Order 60 garden friends to grow your score over ten days. Contains random items.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -642,12 +662,16 @@ export const products: Product[] = [
 		order: 107,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-11-10',
+		hasLanding: true,
+		updatedOn: '2026-12-23',
 		name: { ko: '베른할드 연대기', en: 'Vernhald Chronicles' },
 		tagline: {
 			ko: '장난감 말을 합쳐 도전·무한모드와 정기 리그를 즐기는 오토체스',
 			en: 'Merge toy pieces for 20-round challenges, endless runs and a scheduled league.'
+		},
+		description: {
+			ko: '말을 사고 합쳐 20라운드를 버티는 싱글 오토체스. 도전과 무한모드는 오프라인으로, 정기 리그는 온라인으로 즐깁니다.',
+			en: 'Single-player auto chess: buy, merge, and place pieces to survive 20 rounds. Challenge and Endless play offline, with an online scheduled league.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -779,15 +803,19 @@ export const products: Product[] = [
 	},
 	{
 		slug: 'malang',
-		searchAliases: ['Squish Nook: ASMR Toys'],
+		searchAliases: ['Malang: Squishy ASMR Toys'],
 		order: 113,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-11-21',
-		updatedOn: '2026-12-16',
-		name: { ko: '말랑: 말랑이 ASMR', en: 'Malang: Squishy ASMR Toys' },
+		updatedOn: '2026-12-23',
+		name: { ko: '말랑: 말랑이 ASMR', en: 'Squish Nook: ASMR Toys' },
 		tagline: { ko: '꾹 누르고 쭉 늘리는 손맛 장난감', en: 'Squeeze, stretch and pop' },
+		description: {
+			ko: '말랑이 장난감 24종을 누르고 늘리고 튕기는 ASMR 게임. 광고와 회원가입이 없고 오프라인에서도 됩니다.',
+			en: 'Press, stretch, and flick 24 squishy toys with their own sounds. No ads, no sign-up, and it works offline.'
+		},
 		badges: { ko: ['게임', '광고 없음'], en: ['Game', 'No ads'] },
 		channels: [
 			{ kind: 'google-play', packageName: 'com.seorilabs.malang' },
@@ -1050,12 +1078,16 @@ export const products: Product[] = [
 		order: 124,
 		status: 'live',
 		category: 'app',
-		hasLanding: false,
-		updatedOn: '2026-12-16',
+		hasLanding: true,
+		updatedOn: '2026-12-23',
 		name: { ko: '오도마크: 차량 정비·주유 기록', en: 'Odomark: Car Maintenance Log' },
 		tagline: {
 			ko: '다음 정비 시기를 알려 드려요. 주유와 비용을 오프라인으로 기록하고, 계정은 필요 없어요.',
 			en: 'Know when service is due. Log fuel and costs offline, no account needed.'
+		},
+		description: {
+			ko: '거리와 기간 중 먼저 오는 정비를 알려 주는 차계부. 주유와 비용을 계정 없이 휴대폰에 기록합니다. Android 전용입니다.',
+			en: 'A car log that counts down to the next service by distance or time. Fuel and costs stay on your phone with no account. Android only.'
 		},
 		badges: { ko: ['앱'], en: ['App'] },
 		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.odomark' }],

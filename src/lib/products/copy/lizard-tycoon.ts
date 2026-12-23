@@ -39,6 +39,7 @@ export const lizardTycoonLanding: AppLandingSet = {
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
 		contentRating: '전체이용가',
+		pixelArt: true,
 		sections: [
 			{
 				kind: 'prose',
@@ -243,6 +244,7 @@ export const lizardTycoonLanding: AppLandingSet = {
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
 		contentRating: 'Rated 3+',
+		pixelArt: true,
 		sections: [
 			{
 				kind: 'prose',
