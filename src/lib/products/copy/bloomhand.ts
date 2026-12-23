@@ -83,10 +83,10 @@ export const bloomhandLanding: AppLandingSet = {
 				id: 'pricing',
 				title: '광고, 결제, 확률형 상품',
 				bullets: [
-					'게임은 무료입니다. 광고는 정산 씨앗을 두 배로 받거나 한 번 더 기회를 얻으려고 직접 고를 때만 나오며, 전면 광고는 없습니다.',
+					'게임은 무료입니다. 판이 끝나면 카드와 정원 외형을 꾸미는 데 쓰는 씨앗을 받습니다. 광고는 이 씨앗을 두 배로 받거나 목표에 조금 모자랄 때 물을 더 받으려고 직접 고를 때만 나오며, 전면 광고는 없습니다.',
 					'친구 상자는 무엇이 나올지 정해지지 않은 확률형 상품입니다. 상자 친구 20종과 강화는 연습을 뺀 모든 판에 나와 점수에 영향을 줄 수 있습니다.',
-					'상자의 확률은 게임 안 상자 화면과 www.seorilabs.com/apps/bloomhand/odds/ 에서 구매 전에 볼 수 있습니다.',
-					'외형 상품과 후원 상품은 점수에 영향을 주지 않습니다. "광고 없는 정원"을 사면 정산 씨앗 두 배와 판마다 한 번 받을 수 있는 물 추가를 광고 없이 씁니다.',
+					'상자의 확률은 게임 안 상자 화면과 이 페이지 아래의 "확률 정보"에서 구매 전에 볼 수 있습니다.',
+					'외형 상품과 후원 상품은 점수에 영향을 주지 않습니다. "광고 없는 정원"을 사면 씨앗 두 배와 판마다 한 번 받을 수 있는 물을 광고 없이 받습니다. 물을 더 받으면 점수를 더 낼 수 있습니다.',
 					'진행 중인 판과 도감, 업적은 기기에만 저장합니다. Google이나 Apple 계정을 연결하면 새 기기에서 산 상자와 상자 친구를 되찾을 수 있습니다.'
 				]
 			}
@@ -194,10 +194,10 @@ export const bloomhandLanding: AppLandingSet = {
 				id: 'pricing',
 				title: 'Ads, purchases, and random items',
 				bullets: [
-					'The game is free. Ads play only when you choose one, for example to double the seeds you earn or to get another chance. There are no full-screen ads between turns.',
+					'The game is free. Each run earns seeds to spend on how your cards and garden look. Ads play only when you choose one, either to double those seeds or to get extra water when you fall just short of a goal. There are no full-screen ads between turns.',
 					'Friend Boxes are random items. The 20 box friends and their upgrades appear in every mode except practice and can affect your score.',
-					'Odds are shown on the box screen in the game and at www.seorilabs.com/en/apps/bloomhand/odds/ before you buy.',
-					'Cosmetics and supporter items do not affect scores. The ad-free garden gives you double seeds and the once-per-run extra water without watching an ad.',
+					'Before you buy, you can see the odds on the box screen in the game and under "Odds Disclosure" at the bottom of this page.',
+					'Cosmetics and supporter items do not affect scores. The ad-free garden gives you double seeds and the once-per-run extra water without watching an ad, and extra water can mean extra points.',
 					'Runs, collection, and achievements are saved only on your device. Linking a Google or Apple account lets you recover purchased boxes and box friends on a new device.'
 				]
 			}

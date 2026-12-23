@@ -2,6 +2,7 @@
 	import { ArrowLeft, Mail } from '@lucide/svelte';
 	import { trackContactClick } from '$lib/analytics';
 	import { site, type Locale } from '$lib/content';
+	import { LEGAL_DOC_KIND_LABEL } from '$lib/legal/docs';
 	import { appLandings } from '$lib/products/landings';
 	import { channelUrl } from '$lib/products/storeLinks';
 	import type { Product } from '$lib/products/types';
@@ -22,6 +23,7 @@
 	const catalog = $derived(catalogLink(locale, product.category));
 	const supportHref = $derived(`${prefix}/support/`);
 	const privacyDoc = $derived(product.legal.find((doc) => doc.kind === 'privacy'));
+	const otherDocs = $derived(product.legal.filter((doc) => doc.kind !== 'privacy'));
 
 	const installUrls = $derived(
 		product.channels
@@ -66,7 +68,11 @@
 		{ hreflang: 'en', path: `/en/apps/${product.slug}/` }
 	]}
 	xDefaultPath={`/apps/${product.slug}/`}
-	image={product.media.ogImage ? ogImage(product.media.ogImage[locale], c.title) : undefined}
+	image={ogImage(
+		product.media.ogImage?.[locale] ??
+			`/og/${product.category}s${locale === 'ko' ? '' : '-en'}-1200x630.png`,
+		c.title
+	)}
 	jsonLd={[
 		breadcrumbSchema([
 			{ name: site.name, path: homeHref(locale) },
@@ -189,6 +195,13 @@
 				<li>
 					<a href={privacyDoc?.path[locale] ?? `${prefix}/privacy/`}>{c.support.privacyLabel}</a>
 				</li>
+				{#each otherDocs as doc (doc.kind)}
+					<li>
+						<a href={doc.path[locale] + (doc.legacyAnchor ? `#${doc.legacyAnchor.id}` : '')}
+							>{LEGAL_DOC_KIND_LABEL[doc.kind][locale]}</a
+						>
+					</li>
+				{/each}
 				{#each product.scopedDocs ?? [] as doc (doc.path[locale])}
 					<li><a href={doc.path[locale]}>{doc.label[locale]}</a></li>
 				{/each}

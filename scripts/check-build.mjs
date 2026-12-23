@@ -260,8 +260,11 @@ for (const prefix of ['', '/en']) {
 		])
 			if (!new RegExp(`hreflang="${lang}"[^>]*href="${SITE}${href}"`).test(html))
 				errors.push(`${path}: ${lang} 언어 연결이 없습니다`);
-		const { category } = products.find((product) => product.slug === slug);
-		const catalog = readFileSync(join(buildDir, prefix, `${category}s`, 'index.html'), 'utf8');
+		const product = products.find((item) => item.slug === slug);
+		const catalog = readFileSync(
+			join(buildDir, prefix, `${product.category}s`, 'index.html'),
+			'utf8'
+		);
 		if (!catalog.includes(`href="${path}"`)) errors.push(`${path}: 제품 카드에서 열 수 없습니다`);
 
 		const shots = [...main.matchAll(/<img[^>]*src="(\/products\/[^"]*\/shots\/[^"]*)"[^>]*>/g)];
@@ -279,6 +282,9 @@ for (const prefix of ['', '/en']) {
 		if ((main.match(/<dt\b/g) ?? []).length < 3) errors.push(`${path}: 질문이 3개보다 적습니다`);
 		if (!main.includes('id="pricing"')) errors.push(`${path}: 광고와 결제 안내가 없습니다`);
 		if (!main.includes('/privacy/"')) errors.push(`${path}: 처리방침 링크가 없습니다`);
+		for (const doc of product.legal)
+			if (!doc.legacyAnchor && !main.includes(`href="${doc.path[prefix ? 'en' : 'ko']}"`))
+				errors.push(`${path}: 제품 문서 링크가 없습니다 -> ${doc.kind}`);
 
 		for (const [, , text] of main.matchAll(/<(p|span|dd|li)\b[^>]*>([^<]{30,})<\/\1>/g)) {
 			const other = seen.get(text);

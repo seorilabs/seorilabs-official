@@ -16,7 +16,12 @@ export const vernhaldLanding: AppLandingSet = {
 		kicker: '혼자 두는 중세 판타지 오토체스',
 		title: '베른할드 연대기',
 		lead: '오토체스를 하고 싶지만 여덟 명이 모이기를 기다리거나 남의 속도에 맞추기 싫은 사람을 위한 게임입니다. 상점에서 말을 사고 판을 짜는 시간에 제한 없이, 혼자 20라운드를 버팁니다.',
-		quickFacts: ['무료, 선택형 광고', '한 판 15~20분', '도전은 오프라인', '판 밖 전투력 없음'],
+		quickFacts: [
+			'무료, 선택형 광고와 구매',
+			'한 판 15~20분',
+			'도전은 오프라인',
+			'판 밖 전투력 없음'
+		],
 		installCtaTitle: '첫 판 시작하기',
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
@@ -123,7 +128,7 @@ export const vernhaldLanding: AppLandingSet = {
 		title: 'Vernhald Chronicles',
 		lead: 'For anyone who likes auto chess but not the lobby. No waiting for seven other players, and no shop timer. Take as long as you want to build a team, then see whether it lasts 20 rounds.',
 		quickFacts: [
-			'Free, optional ads',
+			'Free, optional ads and purchases',
 			'15-20 minutes a run',
 			'Challenge plays offline',
 			'No power carried between runs'

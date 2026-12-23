@@ -100,7 +100,7 @@ export const odomarkLanding: AppLandingSet = {
 				title: '광고와 데이터',
 				bullets: [
 					'무료 앱이며 유료 결제가 없습니다.',
-					'기록 목록과 통계에 배너가 나오고, 기록을 저장한 뒤나 앱으로 돌아올 때 횟수를 제한한 전면 광고가 나올 수 있습니다. 정비 이력 PDF를 만들 때는 짧은 광고를 봅니다.',
+					'기록 목록과 통계에 배너가 나오고, 기록을 저장한 뒤나 앱으로 돌아올 때 횟수를 제한한 전면 광고가 나올 수 있습니다. 정비 이력 PDF는 짧은 광고를 본 뒤에 만들어지므로 인터넷 연결이 필요합니다.',
 					'차량 기록은 휴대폰에 저장하고 서리랩스 서버로 보내지 않으며, 앱 이용 통계도 모으지 않습니다. Android 기기 백업을 켜 두었다면 기록이 Google 계정의 백업에 담길 수 있습니다. 광고를 위해 Google이 기기와 광고 식별자 등을 처리할 수 있습니다.',
 					'설정에서 모든 데이터를 한 번에 지울 수 있습니다. Fuelio와 Drivvo는 각 회사의 상표이며 오도마크와 제휴 관계가 없습니다.'
 				]
@@ -217,7 +217,7 @@ export const odomarkLanding: AppLandingSet = {
 				title: 'Ads and your data',
 				bullets: [
 					'The app is free and has no paid upgrade.',
-					'Banners appear in History and Stats, and a limited number of full-screen ads may show after you save a record or return to the app. Creating a service history PDF plays a short ad.',
+					'Banners appear in History and Stats, and a limited number of full-screen ads may show after you save a record or return to the app. A service history PDF is created after a short ad, so it needs an internet connection.',
 					'Vehicle records are stored on your phone and are not sent to Seori Labs. The app collects no usage statistics. If Android device backup is on, records may be included in your Google account backup. Google may process device and advertising identifiers to serve ads.',
 					'Settings has one button that erases everything. Fuelio and Drivvo are trademarks of their owners and are not affiliated with Odomark.'
 				]

@@ -15,7 +15,7 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 	ko: {
 		metaTitle: '가로세로 낱말 퍼즐 - 매일 다섯 판, 글자 타일 십자말풀이',
 		metaDescription:
-			'단서를 읽고 글자 타일을 눌러 푸는 십자말풀이입니다. 한국어와 쉬운 영어 퍼즐이 날마다 다섯 판씩 나오고, 다 풀면 자유 풀기로 이어집니다. 내려받은 앱은 오프라인에서도 됩니다.',
+			'단서를 읽고 글자 타일을 눌러 푸는 십자말풀이입니다. 한국어와 쉬운 영어 퍼즐이 날마다 다섯 판씩 나오고, 자유 풀기로 새 퍼즐을 계속 풉니다. 내려받은 앱은 오프라인에서도 됩니다.',
 		kicker: '하루 다섯 판 십자말풀이',
 		title: '가로세로 낱말 퍼즐',
 		lead: '자판을 두드리는 대신 아래에 놓인 글자 타일을 골라 칸을 채우는 십자말풀이입니다. 한국어 퍼즐 다섯 판이 한국 시간 자정마다 새로 열리고, 설정에서 영어 퍼즐로 바꿀 수도 있습니다.',
@@ -51,8 +51,8 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 						body: '시작 버튼을 누르면 끝내지 못한 판을 먼저 엽니다. 어디까지 했는지 찾을 필요가 없습니다.'
 					},
 					{
-						title: '다섯 판을 마치면 자유 풀기',
-						body: '오늘 다섯 판을 마치면 새 퍼즐이 계속 이어지는 자유 풀기로 넘어갑니다. 최근 30일의 판은 날짜를 골라 엽니다.'
+						title: '언제든 자유 풀기',
+						body: '자유 풀기는 새 퍼즐이 계속 이어지는 방식입니다. 첫 화면에서 바로 시작할 수 있고, 오늘 다섯 판을 마친 뒤에도 이어집니다. 최근 30일의 판은 날짜를 골라 엽니다.'
 					},
 					{
 						title: '한국어와 영어',
@@ -105,7 +105,7 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 	en: {
 		metaTitle: 'Daily Word Play - five easy crosswords a day with letter tiles',
 		metaDescription:
-			'Read a clue and tap letter tiles to fill the grid. Five new crosswords a day in easy American English, plus five in Korean. Free play keeps going after that, even offline.',
+			'Read a clue and tap letter tiles to fill the grid. Five new crosswords a day in easy American English, plus five in Korean. Free play adds more anytime, even offline.',
 		kicker: 'Five small crosswords a day',
 		title: 'Daily Word Play',
 		lead: 'A crossword without a keyboard. Each clue comes with a handful of letter tiles, and you tap them into place. Five new English puzzles arrive with each new day on your phone, and you can switch to Korean puzzles in Settings.',
@@ -147,8 +147,8 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 						body: 'The play button reopens whatever you left halfway, so you do not have to hunt for it.'
 					},
 					{
-						title: 'Free play after the daily five',
-						body: "Once today's five are done, Free play keeps bringing new puzzles. Pick a date to open any daily puzzle from the last 30 days."
+						title: 'Free play anytime',
+						body: "Free play keeps bringing new puzzles. Start it from the first screen, or carry on with it after today's five. Pick a date to open any daily puzzle from the last 30 days."
 					},
 					{
 						title: 'English and Korean',

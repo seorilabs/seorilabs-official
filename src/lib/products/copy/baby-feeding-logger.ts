@@ -130,7 +130,13 @@ export const babyFeedingLoggerLanding: AppLandingSet = {
 		kicker: 'Feeding and baby care log',
 		title: 'Baby Feeding Logger',
 		lead: 'A feeding log with buttons big enough to hit one-handed while you hold a baby. Pick breastfeeding, bottle, pumping, solids, diaper, or sleep from the first screen, then look back month by month.',
-		quickFacts: ['Free with banner ads', 'No sign-up', 'More than one child', 'English / Korean'],
+		quickFacts: [
+			'Free with banner ads',
+			'No sign-up',
+			'More than one child',
+			'English / Korean',
+			'Google Play: South Korea only'
+		],
 		installCtaTitle: 'Get Baby Feeding Logger',
 		applicationCategory: 'LifestyleApplication',
 		operatingSystem: 'Android, iOS',

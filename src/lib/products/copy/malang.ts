@@ -16,7 +16,13 @@ export const malangLanding: AppLandingSet = {
 		kicker: '휴대폰 속 말랑이 상자',
 		title: '말랑: 말랑이 ASMR',
 		lead: '이겨야 할 상대도 시간 제한도 없는 장난감 게임입니다. 손가락으로 꾹 누르면 자국이 남고, 쭉 늘였다가 놓으면 출렁이며 돌아옵니다. 장난감마다 재질에 맞는 소리와 진동이 따라옵니다.',
-		quickFacts: ['광고 없음', '회원가입 없음', '오프라인 가능', '한국어 / English / 日本語'],
+		quickFacts: [
+			'무료, 선택 구매',
+			'광고 없음',
+			'회원가입 없음',
+			'오프라인 가능',
+			'한국어 / English / 日本語'
+		],
 		installCtaTitle: '말랑이 만져 보기',
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
@@ -103,7 +109,13 @@ export const malangLanding: AppLandingSet = {
 		kicker: 'A toy box for your thumbs',
 		title: 'Squish Nook: ASMR Toys',
 		lead: 'There is no opponent and no timer here, only toys. Press one and it dents. Pull it and it wobbles back into shape. The sound and vibration change with whatever the toy is made of.',
-		quickFacts: ['No ads', 'No sign-up', 'Works offline', 'English / Korean / Japanese'],
+		quickFacts: [
+			'Free, optional purchases',
+			'No ads',
+			'No sign-up',
+			'Works offline',
+			'English / Korean / Japanese'
+		],
 		installCtaTitle: 'Give it a squish',
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
