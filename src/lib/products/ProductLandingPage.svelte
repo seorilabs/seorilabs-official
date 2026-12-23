@@ -245,9 +245,17 @@
 
 	.hero-head {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: 18px;
 		margin-top: 26px;
+	}
+
+	/* 글자를 크게 키워도 제품 이름이 화면 밖으로 잘리지 않게 한다. */
+	.hero-head > div {
+		flex: 1 1 min-content;
+		min-width: 0;
+		overflow-wrap: break-word;
 	}
 
 	.app-icon {
@@ -441,8 +449,8 @@
 	.support ul {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 20px;
-		margin: 16px 0 0;
+		gap: 4px 20px;
+		margin: 10px 0 0;
 		padding: 0;
 		list-style: none;
 	}
@@ -451,6 +459,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
+		min-height: 36px;
 		color: var(--c-accent);
 		font-weight: 700;
 	}
