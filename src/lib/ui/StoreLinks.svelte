@@ -35,6 +35,8 @@
 				return 'google_play';
 			case 'app-store':
 				return 'app_store';
+			case 'web':
+				return 'web';
 			case 'apps-in-toss':
 				return null;
 		}
@@ -56,7 +58,7 @@
 				target="_blank"
 				onclick={() => trackClick(channel)}
 			>
-				<span>{CHANNEL_LABEL[channel.kind]}</span>
+				<span>{CHANNEL_LABEL[channel.kind][locale]}</span>
 				<ArrowUpRight size={size === 'large' ? 18 : 15} aria-hidden="true" />
 			</a>
 		{/each}
@@ -65,7 +67,7 @@
 
 {#if appsInTossChannel}
 	<p class="toss-note">
-		<span class="chip">{CHANNEL_LABEL['apps-in-toss']}</span>
+		<span class="chip">{CHANNEL_LABEL['apps-in-toss'][locale]}</span>
 		{locale === 'ko'
 			? `토스 앱에서 '${appsInTossChannel.searchName}'${josa(appsInTossChannel.searchName, '을', '를')} 검색하면 설치 없이 바로 플레이할 수 있습니다.`
 			: `Search for "${appsInTossChannel.searchName}" inside the Toss app to play without installing.`}

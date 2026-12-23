@@ -14,7 +14,7 @@ export type AnalyticsPlacement =
 	| 'legal_support'
 	| 'footer';
 
-export type StoreChannel = 'google_play' | 'app_store';
+export type StoreChannel = 'google_play' | 'app_store' | 'web';
 
 declare global {
 	interface Window {
