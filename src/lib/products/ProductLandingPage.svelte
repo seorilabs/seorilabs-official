@@ -78,7 +78,7 @@
 	]}
 />
 
-<div class="page">
+<div class="page" class:pixel-art={c.pixelArt}>
 	<SiteHeader {locale} otherLocalePath={otherPath} currentPath={catalog.path} />
 
 	<main>
@@ -186,9 +186,12 @@
 		<section class="support" aria-labelledby="support-title">
 			<h2 id="support-title">{c.support.title}</h2>
 			<ul>
-				{#if privacyDoc}
-					<li><a href={privacyDoc.path[locale]}>{c.support.privacyLabel}</a></li>
-				{/if}
+				<li>
+					<a href={privacyDoc?.path[locale] ?? `${prefix}/privacy/`}>{c.support.privacyLabel}</a>
+				</li>
+				{#each product.scopedDocs ?? [] as doc (doc.path[locale])}
+					<li><a href={doc.path[locale]}>{doc.label[locale]}</a></li>
+				{/each}
 				<li><a href={supportHref}>{c.support.supportLabel}</a></li>
 				<li>
 					<a href={`mailto:${site.email}`} onclick={() => trackContactClick('product_support')}>
@@ -238,7 +241,6 @@
 		width: 88px;
 		height: 88px;
 		border-radius: 20px;
-		image-rendering: pixelated;
 	}
 
 	.kicker {
@@ -368,6 +370,10 @@
 		border: 1px solid rgba(19, 32, 39, 0.1);
 		border-radius: var(--r-sm);
 		background: #fff;
+	}
+
+	.pixel-art .app-icon,
+	.pixel-art .shots img {
 		image-rendering: pixelated;
 	}
 

@@ -1,6 +1,6 @@
 # 제품 상세 페이지 8개 추가
 
-2026-12-23 · 승인 대기. 기준 main ef8d29a. 승인 대상은 이 설계와 같은 커밋의 테스트 계획이다. 아파트 사이트의 색인 조정과 AdSense 재신청 기준은 `magicsih/apt-trading-view`의 `docs/design/index-scope`에서 따로 다룬다.
+2026-12-23 승인. 기준 main ef8d29a. 승인 대상은 이 설계와 같은 커밋의 테스트 계획이다. 아파트 사이트의 색인 조정과 AdSense 재신청 기준은 `magicsih/apt-trading-view`의 `docs/design/index-scope`에서 따로 다룬다.
 
 ## 배경과 근거
 
