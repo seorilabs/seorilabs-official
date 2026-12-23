@@ -124,7 +124,7 @@ export const bloomhandLanding: AppLandingSet = {
 		title: 'Bloomhand: Poker Roguelike',
 		lead: 'If you know a pair from a flush, you can start right away. Spend eight drops of water a day on swapping cards and scoring hands, and clear a rising goal for ten days.',
 		quickFacts: [
-			'Free, optional ads and purchases',
+			'Free, ads and purchases optional',
 			'Ten days per run',
 			'Contains random items',
 			'No real-money play'
