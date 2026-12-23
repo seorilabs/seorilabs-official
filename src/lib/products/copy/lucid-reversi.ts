@@ -107,7 +107,7 @@ export const lucidReversiLanding: AppLandingSet = {
 			},
 			{
 				q: '비행기 모드에서도 둘 수 있나요?',
-				a: '네. AI 대국, 둘이 두기, 퍼즐 모두 인터넷 없이 됩니다. 연결이 없으면 광고도 나오지 않습니다.'
+				a: '내려받은 앱에서는 AI 대국, 둘이 두기, 퍼즐 모두 인터넷 없이 됩니다. 토스 앱에서 할 때는 연결이 필요합니다. 연결이 없으면 광고도 나오지 않습니다.'
 			},
 			{
 				q: '다른 사람과 온라인으로 둘 수 있나요?',
@@ -232,7 +232,7 @@ export const lucidReversiLanding: AppLandingSet = {
 			},
 			{
 				q: 'Can I play in airplane mode?',
-				a: 'Yes. AI games, two-player games, and puzzles all run without a connection. Ads do not load offline.'
+				a: 'Yes, in the installed app. AI games, two-player games, and puzzles all run without a connection. Ads do not load offline.'
 			},
 			{
 				q: 'Is there online multiplayer?',

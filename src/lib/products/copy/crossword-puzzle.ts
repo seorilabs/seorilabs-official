@@ -15,7 +15,7 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 	ko: {
 		metaTitle: '가로세로 낱말 퍼즐 - 매일 다섯 판, 글자 타일 십자말풀이',
 		metaDescription:
-			'단서를 읽고 글자 타일을 눌러 푸는 십자말풀이입니다. 한국어와 쉬운 영어 퍼즐이 날마다 다섯 판씩 나오고, 놓친 날의 판도 이어서 풉니다. 받아 둔 판은 오프라인에서도 됩니다.',
+			'단서를 읽고 글자 타일을 눌러 푸는 십자말풀이입니다. 한국어와 쉬운 영어 퍼즐이 날마다 다섯 판씩 나오고, 다 풀면 자유 풀기로 이어집니다. 내려받은 앱은 오프라인에서도 됩니다.',
 		kicker: '하루 다섯 판 십자말풀이',
 		title: '가로세로 낱말 퍼즐',
 		lead: '자판을 두드리는 대신 아래에 놓인 글자 타일을 골라 칸을 채우는 십자말풀이입니다. 한국어 퍼즐 다섯 판이 한국 시간 자정마다 새로 열리고, 설정에서 영어 퍼즐로 바꿀 수도 있습니다.',
@@ -51,8 +51,8 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 						body: '시작 버튼을 누르면 끝내지 못한 판을 먼저 엽니다. 어디까지 했는지 찾을 필요가 없습니다.'
 					},
 					{
-						title: '지난 판도 남아 있음',
-						body: '오늘 다섯 판을 마치면 아직 완성하지 않은 예전 판으로 넘어갑니다. 날짜를 골라 직접 열 수도 있습니다.'
+						title: '다섯 판을 마치면 자유 풀기',
+						body: '오늘 다섯 판을 마치면 새 퍼즐이 계속 이어지는 자유 풀기로 넘어갑니다. 최근 30일의 판은 날짜를 골라 엽니다.'
 					},
 					{
 						title: '한국어와 영어',
@@ -76,9 +76,9 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 				title: '광고와 기록 저장',
 				bullets: [
 					'모든 퍼즐이 무료이고, 힌트를 팔거나 광고를 봐야 열리는 판은 없습니다.',
-					'한 판을 90초 넘게 풀고 완성하면 결과 화면에서 전면 광고가 나올 수 있습니다. 준비된 광고가 없으면 기다리지 않고 넘어갑니다.',
+					'푸는 시간이 모두 합쳐 90초를 넘긴 뒤 판을 완성하면 결과 화면에서 전면 광고가 나올 수 있습니다. 준비된 광고가 없으면 기다리지 않고 넘어갑니다.',
 					'풀이와 완료 기록은 언어별로 기기에 저장합니다. 다른 기기와 맞춰지지 않고, 앱을 지우면 사라질 수 있습니다.',
-					'이용 통계는 설정의 "사용 통계 보내기"에서 끌 수 있습니다.'
+					'이용 통계는 설정의 "사용 통계"에서 끌 수 있습니다.'
 				]
 			}
 		],
@@ -89,7 +89,7 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 			},
 			{
 				q: '하루를 건너뛰면 그날 퍼즐은 못 푸나요?',
-				a: '풀 수 있습니다. 완성하지 않은 지난 판은 남아 있고, 원래 날짜의 기록으로 저장됩니다.'
+				a: '최근 30일의 판은 날짜를 골라 풀 수 있고, 원래 날짜의 기록으로 저장됩니다.'
 			},
 			{
 				q: '막히면 힌트를 볼 수 있나요?',
@@ -97,7 +97,7 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 			},
 			{
 				q: '지하철처럼 연결이 끊기는 곳에서도 되나요?',
-				a: '이미 받아 둔 판은 인터넷 없이 풀 수 있습니다. 새 퍼즐을 받을 때는 연결이 필요합니다.'
+				a: '내려받은 앱은 인터넷 없이도 새 퍼즐을 시작하고 풀던 판을 이어 갑니다. 토스 앱에서 할 때는 처음 열 때 연결이 필요합니다.'
 			}
 		],
 		support: landingSupport.ko
@@ -105,7 +105,7 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 	en: {
 		metaTitle: 'Daily Word Play - five easy crosswords a day with letter tiles',
 		metaDescription:
-			'Read a clue and tap letter tiles to fill the grid. Five new crosswords a day in easy American English, plus five in Korean. Missed days stay open, with no hints to buy.',
+			'Read a clue and tap letter tiles to fill the grid. Five new crosswords a day in easy American English, plus five in Korean. Free play keeps going after that, even offline.',
 		kicker: 'Five small crosswords a day',
 		title: 'Daily Word Play',
 		lead: 'A crossword without a keyboard. Each clue comes with a handful of letter tiles, and you tap them into place. Five new English puzzles arrive with each new day on your phone, and you can switch to Korean puzzles in Settings.',
@@ -147,8 +147,8 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 						body: 'The play button reopens whatever you left halfway, so you do not have to hunt for it.'
 					},
 					{
-						title: 'Older puzzles stay',
-						body: "Once today's five are done, the game moves on to earlier ones you have not completed. You can also pick a date yourself."
+						title: 'Free play after the daily five',
+						body: "Once today's five are done, Free play keeps bringing new puzzles. Pick a date to open any daily puzzle from the last 30 days."
 					},
 					{
 						title: 'English and Korean',
@@ -173,7 +173,7 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 				title: 'Ads and saved progress',
 				bullets: [
 					'Every puzzle is free. Hints are not sold, and no puzzle is locked behind an ad.',
-					'If you spend more than 90 seconds on a puzzle, a full-screen ad may appear on the result screen. When none is ready, the game moves straight on.',
+					'After 90 seconds of total solving time, a full-screen ad may appear when you finish a puzzle. When none is ready, the game moves straight on.',
 					'Progress is saved on the device for each language. It does not sync to other devices and may be lost if you delete the app.',
 					'You can turn off usage statistics in Settings.'
 				]
@@ -186,7 +186,7 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 			},
 			{
 				q: 'Can I play a day I missed?',
-				a: 'Yes. Unfinished puzzles stay available and are saved under their original date.'
+				a: 'Yes, for the last 30 days. Pick the date, and the result is saved under that day.'
 			},
 			{
 				q: 'Are there hints?',
@@ -194,7 +194,7 @@ export const crosswordPuzzleLanding: AppLandingSet = {
 			},
 			{
 				q: 'Does it work on a plane?',
-				a: 'Puzzles that were already downloaded work offline. You need a connection to receive new ones.'
+				a: 'Yes. The installed app can start new puzzles and resume saved ones without a connection.'
 			}
 		],
 		support: landingSupport.en

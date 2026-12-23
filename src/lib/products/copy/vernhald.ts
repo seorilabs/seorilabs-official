@@ -20,7 +20,7 @@ export const vernhaldLanding: AppLandingSet = {
 		installCtaTitle: '첫 판 시작하기',
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
-		contentRating: '전체이용가',
+		contentRating: 'Google Play 전체이용가, App Store 12+',
 		sections: [
 			{
 				kind: 'prose',
@@ -46,7 +46,7 @@ export const vernhaldLanding: AppLandingSet = {
 					},
 					{
 						title: '시너지',
-						body: '출신이나 역할이 같은 말을 둘, 넷, 여섯 모을 때마다 효과가 커집니다. 왕국 말은 모일수록 받는 피해가 줄어드는 식입니다.'
+						body: '출신이 같은 말은 둘, 넷, 여섯, 역할이 같은 말은 둘, 넷을 모을 때마다 효과가 커집니다. 왕국 말은 모일수록 받는 피해가 줄어드는 식입니다.'
 					},
 					{
 						title: '강화 카드',
@@ -54,7 +54,7 @@ export const vernhaldLanding: AppLandingSet = {
 					},
 					{
 						title: '골드',
-						body: '가진 골드 10마다 이자 1이 붙습니다. 지금 말을 살지, 한 라운드 참고 이자를 받을지 정해야 합니다.'
+						body: '가진 골드 10마다 이자 1이 붙고, 한 번에 5까지 받습니다. 지금 말을 살지, 한 라운드 참고 이자를 받을지 정해야 합니다.'
 					}
 				],
 				media: [
@@ -71,10 +71,13 @@ export const vernhaldLanding: AppLandingSet = {
 						title: '도전',
 						body: '20라운드 생존이 목표입니다. 한 단계를 깨면 더 어려운 단계와 새 강화 카드가 열립니다.'
 					},
-					{ title: '무한모드', body: '체력이 남아 있는 한 20라운드 뒤로도 계속 갑니다.' },
+					{
+						title: '무한모드',
+						body: '첫 판을 마치면 열립니다. 체력이 남아 있는 한 20라운드 뒤로도 계속 갑니다.'
+					},
 					{
 						title: '정기 리그',
-						body: '준비판에서 완성한 덱을 등록하면 하루 세 번 자동으로 경기가 열립니다. 결과와 월간 순위를 보고, 전투를 다시 재생합니다.'
+						body: '준비판에서 완성한 덱을 등록하면 7일 동안 하루 세 번 자동으로 경기가 열립니다. 결과와 월간 순위를 보고, 전투를 다시 재생합니다.'
 					}
 				],
 				media: [shot('05-title', '새 판, 리그, 말 도감, 상점 버튼이 있는 베른할드 연대기 첫 화면')]
@@ -118,7 +121,7 @@ export const vernhaldLanding: AppLandingSet = {
 			'Buy, merge, and place knights, archers, and mages, then watch them fight. Solo auto chess with 15-20 minute runs, offline Challenge and Endless modes, and optional ads only.',
 		kicker: 'Fantasy auto chess for one',
 		title: 'Vernhald Chronicles',
-		lead: 'For anyone who likes auto chess but not the lobby. There is no seven-player wait and no shop timer. Take as long as you want to build a team, then see whether it lasts 20 rounds.',
+		lead: 'For anyone who likes auto chess but not the lobby. No waiting for seven other players, and no shop timer. Take as long as you want to build a team, then see whether it lasts 20 rounds.',
 		quickFacts: [
 			'Free, optional ads',
 			'15-20 minutes a run',
@@ -158,7 +161,7 @@ export const vernhaldLanding: AppLandingSet = {
 					},
 					{
 						title: 'Synergies',
-						body: 'Collect two, four, or six pieces of one origin and the bonus grows. Crownlands pieces, for example, take less damage together.'
+						body: 'Collect two, four, or six pieces of one origin, or two or four of one role, and the bonus grows. Crownlands pieces, for example, take less damage together.'
 					},
 					{
 						title: 'Upgrade cards',
@@ -166,7 +169,7 @@ export const vernhaldLanding: AppLandingSet = {
 					},
 					{
 						title: 'Gold',
-						body: 'Every 10 gold you hold earns 1 in interest. Buy now, or wait a round and collect?'
+						body: 'Every 10 gold you hold earns 1 in interest, up to 5. Buy now, or wait a round and collect?'
 					}
 				],
 				media: [
@@ -187,10 +190,13 @@ export const vernhaldLanding: AppLandingSet = {
 						title: 'Challenge',
 						body: 'Survive 20 rounds. Each clear opens a harder step and new upgrade cards.'
 					},
-					{ title: 'Endless', body: 'Keep going past round 20 for as long as your health holds.' },
+					{
+						title: 'Endless',
+						body: 'Opens after your first run. Keep going past round 20 for as long as your health holds.'
+					},
 					{
 						title: 'Scheduled league',
-						body: 'Submit a finished deck and it plays automatic matches three times a day. Check results and the monthly ranking, or replay a fight.'
+						body: 'Submit a finished deck and it plays automatic matches three times a day for seven days. Check results and the monthly ranking, or replay a fight.'
 					}
 				],
 				media: [

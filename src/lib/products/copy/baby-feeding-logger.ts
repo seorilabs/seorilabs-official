@@ -52,13 +52,13 @@ export const babyFeedingLoggerLanding: AppLandingSet = {
 				items: [
 					{
 						title: '모유수유',
-						body: '왼쪽과 오른쪽을 고르고 타이머로 시간을 잽니다. 타이머를 켜지 못했다면 시간을 직접 넣습니다.'
+						body: '왼쪽과 오른쪽을 고르고 타이머로 시간을 잽니다. 저장한 뒤에도 왼쪽과 오른쪽 시간을 따로 고칠 수 있습니다.'
 					},
 					{
 						title: '젖병수유',
 						body: '모유인지 분유인지 고르고 양을 ml로 맞춥니다. 슬라이더로 대략 옮긴 뒤 10ml와 50ml 버튼으로 다듬습니다.'
 					},
-					{ title: '유축', body: '좌우를 나눠 유축한 시간과 양을 함께 적습니다.' },
+					{ title: '유축', body: '유축한 시각과 양을 왼쪽, 오른쪽으로 나눠 남깁니다.' },
 					{ title: '이유식', body: '먹은 양을 ml로 남기고, 재료는 메모에 적어 둘 수 있습니다.' },
 					{
 						title: '기저귀와 수면',
@@ -97,7 +97,7 @@ export const babyFeedingLoggerLanding: AppLandingSet = {
 				title: '광고, 요금, 기록 저장',
 				bullets: [
 					'모든 기록 기능을 무료로 쓸 수 있고 유료 상품은 없습니다.',
-					'첫 화면과 기록 목록 같은 화면의 아래쪽에 배너 광고가 나옵니다. 화면을 덮는 전면 광고는 넣지 않았습니다.',
+					'첫 화면, 기록 입력 화면, 기록 목록의 아래쪽에 배너 광고가 나옵니다. 화면을 덮는 전면 광고는 넣지 않았습니다.',
 					'아이 정보와 육아 기록은 휴대폰 안에 저장하며 서버로 올리지 않습니다. 그래서 앱을 지우면 기록도 함께 사라집니다.',
 					'광고 표시와 오류 확인, 화면 이용 통계를 위해 Google의 광고, 분석, 오류 보고 도구가 기기 정보와 이용 정보를 처리할 수 있습니다.'
 				]
@@ -114,7 +114,7 @@ export const babyFeedingLoggerLanding: AppLandingSet = {
 			},
 			{
 				q: '타이머를 깜빡했을 때는 어떻게 하나요?',
-				a: '모유수유 화면에서 시간을 직접 넣으면 됩니다. 이미 저장한 기록은 타임라인에서 왼쪽과 오른쪽 시간을 고칠 수 있습니다.'
+				a: '타이머를 잠깐 켰다가 저장한 뒤, 타임라인에서 그 기록을 열어 왼쪽과 오른쪽 시간을 고치면 됩니다.'
 			},
 			{
 				q: '적정 수유량을 알려 주나요?',
@@ -163,7 +163,7 @@ export const babyFeedingLoggerLanding: AppLandingSet = {
 				items: [
 					{
 						title: 'Breastfeeding',
-						body: 'Choose left or right and run the timer. If you forgot to start it, type the time in yourself.'
+						body: 'Choose left or right and run the timer. You can still correct the time for each side after saving.'
 					},
 					{
 						title: 'Bottles',
@@ -171,7 +171,7 @@ export const babyFeedingLoggerLanding: AppLandingSet = {
 					},
 					{
 						title: 'Pumping',
-						body: 'Keep the time and the amount together, separately for each side.'
+						body: 'Save when you pumped and how much, separately for each side.'
 					},
 					{
 						title: 'Solids',
@@ -226,7 +226,7 @@ export const babyFeedingLoggerLanding: AppLandingSet = {
 				title: 'Ads, price, and where records live',
 				bullets: [
 					'Every logging feature is free and nothing is sold inside the app.',
-					'Banner ads appear at the bottom of screens such as the first screen and the record list. There are no full-screen ads.',
+					'Banner ads appear at the bottom of the first screen, the entry screens, and the record list. There are no full-screen ads.',
 					"Your child's details and records are saved on your phone and are not uploaded to a server. Deleting the app deletes them.",
 					'Google advertising, analytics, and crash reporting tools in the app may process device and usage information.',
 					'The Google Play version is currently offered in South Korea. In other countries, look for it on the App Store.'
@@ -244,7 +244,7 @@ export const babyFeedingLoggerLanding: AppLandingSet = {
 			},
 			{
 				q: 'What if I forget to start the timer?',
-				a: 'Enter the time by hand on the breastfeeding screen. For an entry you already saved, change the left and right times in the timeline.'
+				a: 'Start it briefly and save, then open that entry in the timeline and correct the left and right times.'
 			},
 			{
 				q: 'Does it tell me how much my baby should eat?',

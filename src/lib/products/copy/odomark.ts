@@ -101,7 +101,7 @@ export const odomarkLanding: AppLandingSet = {
 				bullets: [
 					'무료 앱이며 유료 결제가 없습니다.',
 					'기록 목록과 통계에 배너가 나오고, 기록을 저장한 뒤나 앱으로 돌아올 때 횟수를 제한한 전면 광고가 나올 수 있습니다. 정비 이력 PDF를 만들 때는 짧은 광고를 봅니다.',
-					'차량 기록은 휴대폰에만 저장하고 서리랩스 서버로 보내지 않으며, 앱 이용 통계도 모으지 않습니다. 광고를 위해 Google이 기기와 광고 식별자 등을 처리할 수 있습니다.',
+					'차량 기록은 휴대폰에 저장하고 서리랩스 서버로 보내지 않으며, 앱 이용 통계도 모으지 않습니다. Android 기기 백업을 켜 두었다면 기록이 Google 계정의 백업에 담길 수 있습니다. 광고를 위해 Google이 기기와 광고 식별자 등을 처리할 수 있습니다.',
 					'설정에서 모든 데이터를 한 번에 지울 수 있습니다. Fuelio와 Drivvo는 각 회사의 상표이며 오도마크와 제휴 관계가 없습니다.'
 				]
 			}
@@ -113,7 +113,7 @@ export const odomarkLanding: AppLandingSet = {
 			},
 			{
 				q: '휴대폰을 바꾸면 기록은 어떻게 옮기나요?',
-				a: '설정에서 전체 백업 파일을 만들고 새 휴대폰에서 복원합니다. 계정이나 서버가 없으므로 파일을 직접 옮겨야 합니다.'
+				a: '설정에서 전체 백업 파일을 만들고 새 휴대폰에서 복원합니다. 서리랩스 계정이나 서버를 거치지 않으므로 파일을 직접 옮기면 됩니다.'
 			},
 			{
 				q: '아이폰에서도 쓸 수 있나요?',
@@ -218,7 +218,7 @@ export const odomarkLanding: AppLandingSet = {
 				bullets: [
 					'The app is free and has no paid upgrade.',
 					'Banners appear in History and Stats, and a limited number of full-screen ads may show after you save a record or return to the app. Creating a service history PDF plays a short ad.',
-					'Vehicle records stay on your phone. They are not sent to Seori Labs, and the app collects no usage statistics. Google may process device and advertising identifiers to serve ads.',
+					'Vehicle records are stored on your phone and are not sent to Seori Labs. The app collects no usage statistics. If Android device backup is on, records may be included in your Google account backup. Google may process device and advertising identifiers to serve ads.',
 					'Settings has one button that erases everything. Fuelio and Drivvo are trademarks of their owners and are not affiliated with Odomark.'
 				]
 			}
@@ -230,7 +230,7 @@ export const odomarkLanding: AppLandingSet = {
 			},
 			{
 				q: 'How do I move to a new phone?',
-				a: 'Save a full backup from Settings and restore it on the new phone. There is no account or server, so you carry the file yourself.'
+				a: 'Save a full backup from Settings and restore it on the new phone. Nothing passes through a Seori Labs account or server, so you move the file yourself.'
 			},
 			{
 				q: 'Is there an iPhone version?',

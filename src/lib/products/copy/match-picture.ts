@@ -18,10 +18,10 @@ export const matchPictureLanding: AppLandingSet = {
 	ko: {
 		metaTitle: '같은 그림 찾기 - 카드 두 장에서 짝을 찾는 순발력 게임',
 		metaDescription:
-			'그림이 8개씩 있는 카드 두 장에서 공통 그림 하나를 찾습니다. 열 번 맞히는 데 걸린 시간이 기록입니다. 한 판이 짧고 규칙이 하나뿐인 무료 게임입니다.',
+			'그림이 8개씩 있는 카드 두 장에서 공통 그림 하나를 찾습니다. 열 번을 얼마나 빨리 맞히는지 겨룹니다. 한 판이 짧고 규칙이 하나뿐인 무료 게임입니다.',
 		kicker: '열 번 맞히는 시간 기록 게임',
 		title: '같은 그림 찾기',
-		lead: '위아래 카드에는 그림이 8개씩 있고, 양쪽에 모두 있는 그림은 언제나 하나입니다. 그 하나를 찾아 누르면 다음 카드로 넘어갑니다. 열 번을 가장 빨리 끝내는 것이 목표입니다.',
+		lead: '위아래 카드에는 그림이 8개씩 있고, 양쪽에 모두 있는 그림은 언제나 하나입니다. 아래 카드에서 그 그림을 누르면 다음 카드로 넘어갑니다. 열 번을 가장 빨리 끝내는 것이 목표입니다.',
 		quickFacts: ['무료, 전면 광고', '한 판에 열 문제', '레벨과 상점 없음', '한국어 / English'],
 		installCtaTitle: '첫 기록을 재 보세요',
 		applicationCategory: 'GameApplication',
@@ -59,11 +59,11 @@ export const matchPictureLanding: AppLandingSet = {
 					},
 					{
 						title: '구간별 막대',
-						body: '결과 화면에서 열 문제에 각각 걸린 시간을 막대로 비교합니다. 어느 문제에서 시간을 썼는지 바로 보입니다.'
+						body: '초시계는 첫 정답을 맞힌 뒤부터 갑니다. 결과 화면에서 그 뒤 아홉 구간에 걸린 시간을 막대로 비교하면 어디서 막혔는지 바로 보입니다.'
 					}
 				],
 				media: [
-					shot('03-result', '완료 시간 19초와 문제별 막대, 최고 기록 갱신 표시가 있는 결과 화면')
+					shot('03-result', '완료 시간 19초와 구간별 막대, 최고 기록 갱신 표시가 있는 결과 화면')
 				]
 			},
 			{
@@ -73,7 +73,7 @@ export const matchPictureLanding: AppLandingSet = {
 				bullets: [
 					'게임은 무료이고 사야 하는 아이템이 없습니다.',
 					'결과 화면에서 다시하기를 누를 때 전면 광고가 나올 수 있습니다. 문제를 푸는 동안에는 나오지 않습니다.',
-					'최고 기록과 설정은 기기에 저장합니다. iPhone에서는 Game Center 순위표에 기록을 올릴 수 있습니다.',
+					'최고 기록과 설정은 기기에 저장합니다. 순위표는 Android에서는 Google Play 게임즈, iPhone에서는 Game Center를 씁니다.',
 					'iPhone 버전의 데이터 처리는 전용 처리방침에, Android 버전은 서리랩스 공통 처리방침에 적어 두었습니다.'
 				]
 			}
@@ -89,7 +89,7 @@ export const matchPictureLanding: AppLandingSet = {
 			},
 			{
 				q: '예전에 있던 정원과 코인은 어디로 갔나요?',
-				a: '2026년 9월 업데이트에서 정원, 코인, 상점과 미션을 없애고 처음의 단순한 게임으로 돌아갔습니다.'
+				a: '2026년 가을 업데이트에서 정원, 코인, 상점과 미션을 없애고 처음의 단순한 게임으로 돌아갔습니다.'
 			},
 			{
 				q: '아이폰에서는 이름이 다른가요?',
@@ -101,10 +101,10 @@ export const matchPictureLanding: AppLandingSet = {
 	en: {
 		metaTitle: 'Match Picture - spot the one symbol two cards share',
 		metaDescription:
-			'Two cards, eight pictures each, and exactly one in common. Find it ten times and your time is your score. A free reaction game with one rule and very short rounds.',
+			'Two cards, eight pictures each, and exactly one in common. Find it ten times as fast as you can. A free reaction game with one rule and very short rounds.',
 		kicker: 'Ten matches against the clock',
 		title: 'Match Picture',
-		lead: 'There are eight pictures on the top card and eight on the bottom one, and exactly one appears on both. Tap it to move on. Finish ten as fast as you can.',
+		lead: 'There are eight pictures on the top card and eight on the bottom one, and exactly one appears on both. Tap it on the bottom card to move on. Finish ten as fast as you can.',
 		quickFacts: [
 			'Free with full-screen ads',
 			'Ten matches per game',
@@ -147,14 +147,14 @@ export const matchPictureLanding: AppLandingSet = {
 						body: 'Spend more than ten seconds on one pair and the right picture gives a small shake. You never have to abandon a game.'
 					},
 					{
-						title: 'A bar for every match',
-						body: 'The result screen shows how long each of the ten took, so you can see where the time went.'
+						title: 'Nine splits at a glance',
+						body: 'The clock starts after your first match. Nine bars on the result screen show the time between matches from there, so you can see where you got stuck.'
 					}
 				],
 				media: [
 					shot(
 						'03-result',
-						'Result screen with a 19-second finish, a bar per match, and a new best label',
+						'Result screen with a 19-second finish, nine split bars, and a new best label',
 						true
 					)
 				]
@@ -166,7 +166,7 @@ export const matchPictureLanding: AppLandingSet = {
 				bullets: [
 					'The game is free and there are no items to buy.',
 					'A full-screen ad may appear when you press Retry on the result screen. Ads never interrupt a round.',
-					'Your best time and settings are saved on your device. On iPhone you can also post times to a Game Center leaderboard.',
+					'Your best time and settings are saved on your device. Leaderboards use Google Play Games on Android and Game Center on iPhone.',
 					'The iPhone version has its own privacy policy. The Android version is covered by the general Seori Labs policy.'
 				]
 			}
@@ -182,7 +182,7 @@ export const matchPictureLanding: AppLandingSet = {
 			},
 			{
 				q: 'What happened to the garden and coins?',
-				a: 'The September 2026 update removed the garden, coins, shop, and missions and went back to the original simple game.'
+				a: 'An update in fall 2026 removed the garden, coins, shop, and missions and went back to the original simple game.'
 			},
 			{
 				q: 'Is it called something else on iPhone?',

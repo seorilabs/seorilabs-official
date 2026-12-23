@@ -26,7 +26,7 @@ export const bloomhandLanding: AppLandingSet = {
 		installCtaTitle: '첫 꽃을 피워 보세요',
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
-		contentRating: '전체이용가',
+		contentRating: 'Google Play 전체이용가, App Store 12+',
 		sections: [
 			{
 				kind: 'prose',
@@ -57,7 +57,10 @@ export const bloomhandLanding: AppLandingSet = {
 						title: '3일, 6일, 9일의 날씨',
 						body: '날씨마다 벌칙과 선물이 짝을 이룹니다. 서리가 내리면 초롱꽃 카드 점수가 사라지는 대신 하루 끝에 코인을 더 받습니다.'
 					},
-					{ title: '도감과 정원', body: '정원 친구 60종을 만날수록 첫 화면의 정원이 자랍니다.' }
+					{
+						title: '도감과 정원',
+						body: '화단에 들인 정원 친구가 늘수록 첫 화면의 정원이 자랍니다. 친구는 모두 60종입니다.'
+					}
 				],
 				media: [
 					shot('02-market', '도롱뇽과 반딧불이, 도구를 코인으로 사는 시장 화면'),
@@ -83,7 +86,7 @@ export const bloomhandLanding: AppLandingSet = {
 					'게임은 무료입니다. 광고는 정산 씨앗을 두 배로 받거나 한 번 더 기회를 얻으려고 직접 고를 때만 나오며, 전면 광고는 없습니다.',
 					'친구 상자는 무엇이 나올지 정해지지 않은 확률형 상품입니다. 상자 친구 20종과 강화는 연습을 뺀 모든 판에 나와 점수에 영향을 줄 수 있습니다.',
 					'상자의 확률은 게임 안 상자 화면과 www.seorilabs.com/apps/bloomhand/odds/ 에서 구매 전에 볼 수 있습니다.',
-					'외형 상품, 광고 없는 정원, 후원 상품은 점수에 영향을 주지 않습니다.',
+					'외형 상품과 후원 상품은 점수에 영향을 주지 않습니다. "광고 없는 정원"을 사면 정산 씨앗 두 배와 판마다 한 번 받을 수 있는 물 추가를 광고 없이 씁니다.',
 					'진행 중인 판과 도감, 업적은 기기에만 저장합니다. Google이나 Apple 계정을 연결하면 새 기기에서 산 상자와 상자 친구를 되찾을 수 있습니다.'
 				]
 			}
@@ -91,7 +94,7 @@ export const bloomhandLanding: AppLandingSet = {
 		faq: [
 			{
 				q: '포커를 몰라도 할 수 있나요?',
-				a: '할 수 있습니다. 게임 안에서 카드 조합 목록을 볼 수 있고, 추천 버튼이 지금 패에서 낼 만한 조합을 골라 줍니다.'
+				a: '할 수 있습니다. 게임 안에서 카드 조합 목록을 볼 수 있고, 연습과 열흘 판에서는 추천 버튼이 지금 패에서 낼 만한 조합을 골라 줍니다.'
 			},
 			{
 				q: '도박 게임인가요?',
@@ -161,7 +164,7 @@ export const bloomhandLanding: AppLandingSet = {
 					},
 					{
 						title: 'Garden Book',
-						body: 'The garden on the first screen fills in as you meet more of the 60 friends.'
+						body: 'The garden on the first screen fills in as more of the 60 friends join your bed.'
 					}
 				],
 				media: [
@@ -194,7 +197,7 @@ export const bloomhandLanding: AppLandingSet = {
 					'The game is free. Ads play only when you choose one, for example to double the seeds you earn or to get another chance. There are no full-screen ads between turns.',
 					'Friend Boxes are random items. The 20 box friends and their upgrades appear in every mode except practice and can affect your score.',
 					'Odds are shown on the box screen in the game and at www.seorilabs.com/en/apps/bloomhand/odds/ before you buy.',
-					'Cosmetics, the ad-free garden, and supporter items do not affect scores.',
+					'Cosmetics and supporter items do not affect scores. The ad-free garden gives you double seeds and the once-per-run extra water without watching an ad.',
 					'Runs, collection, and achievements are saved only on your device. Linking a Google or Apple account lets you recover purchased boxes and box friends on a new device.'
 				]
 			}
@@ -202,7 +205,7 @@ export const bloomhandLanding: AppLandingSet = {
 		faq: [
 			{
 				q: 'Do I need to know poker?',
-				a: 'No. A list of card combos is one tap away, and the Suggest button picks a playable combo from your hand.'
+				a: 'No. A list of card combos is one tap away, and in practice and ten-day runs the Suggest button picks a playable combo from your hand.'
 			},
 			{
 				q: 'Is this gambling?',
