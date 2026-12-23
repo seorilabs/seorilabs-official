@@ -1,3 +1,4 @@
+import type { Locale } from '$lib/content';
 import type { StoreChannel } from '$lib/products/types';
 
 export const playUrl = (packageName: string, country?: string) =>
@@ -15,11 +16,14 @@ export function channelUrl(channel: StoreChannel): string | null {
 			return appStoreUrl(channel.appId, channel.country);
 		case 'apps-in-toss':
 			return null;
+		case 'web':
+			return channel.url;
 	}
 }
 
-export const CHANNEL_LABEL: Record<StoreChannel['kind'], string> = {
-	'google-play': 'Google Play',
-	'app-store': 'App Store',
-	'apps-in-toss': '앱인토스'
+export const CHANNEL_LABEL: Record<StoreChannel['kind'], Record<Locale, string>> = {
+	'google-play': { ko: 'Google Play', en: 'Google Play' },
+	'app-store': { ko: 'App Store', en: 'App Store' },
+	'apps-in-toss': { ko: '앱인토스', en: '앱인토스' },
+	web: { ko: '웹에서 열기', en: 'Open on the web' }
 };

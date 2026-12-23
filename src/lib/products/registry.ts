@@ -115,6 +115,7 @@ export const products: Product[] = [
 		},
 		badges: { ko: ['생활 앱'], en: ['App'] },
 		channels: [
+			{ kind: 'web', url: 'https://ungeul.com/' },
 			{ kind: 'google-play', packageName: 'com.seorilabs.ungeul' },
 			{ kind: 'apps-in-toss', searchName: '운글' }
 		],
