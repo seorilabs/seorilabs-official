@@ -11,7 +11,9 @@ export type ProductCategory = 'game' | 'app';
 export type StoreChannel =
 	| { kind: 'google-play'; packageName: string; country?: string }
 	| { kind: 'app-store'; appId: string; country?: string }
-	| { kind: 'apps-in-toss'; searchName: string };
+	| { kind: 'apps-in-toss'; searchName: string }
+	/** 설치 없이 브라우저에서 쓰는 공개 서비스. 제품 정식 주소를 그대로 적는다. */
+	| { kind: 'web'; url: string };
 
 /** odds: 확률형 아이템 확률 정보(게임산업법 표시 의무, 검색 가능한 텍스트 페이지). */
 export type LegalDocKind = 'privacy' | 'terms' | 'account-deletion' | 'odds';
