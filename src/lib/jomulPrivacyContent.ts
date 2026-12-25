@@ -72,19 +72,20 @@ export const jomulPrivacyContent: Record<'ko' | 'en' | 'ja', PrivacyContent> = {
 		footerNote: '보호자 문의: cs@seorilabs.com'
 	},
 	en: {
-		title: 'Jomul Privacy Policy',
-		description: 'Data practices for the child-directed Jomul puzzle game.',
-		kicker: 'Jomul Privacy Policy',
+		title: 'Little Wonders: Merge Puzzle Privacy Policy',
+		description: 'Data practices for the child-directed game Little Wonders: Merge Puzzle.',
+		kicker: 'Privacy Policy',
 		lastUpdated: '2026-09-27',
 		lastUpdatedLabel: 'Last updated',
 		backLabel: 'Back home',
 		languageLabel: 'Language',
-		intro: 'This notice covers Seori Labs Jomul (com.seorilabs.jomul) on Android and iOS.',
+		intro:
+			'This notice covers Little Wonders: Merge Puzzle (com.seorilabs.jomul) by Seori Labs on Android and iOS.',
 		sections: [
 			{
 				title: 'A game for children and information we do not collect',
 				body: [
-					'Jomul is a puzzle game used by children. The general service policy excluding children under 13 does not apply to this game. This app-specific notice takes precedence.',
+					'Little Wonders: Merge Puzzle is a puzzle game used by children. The general service policy excluding children under 13 does not apply to this game. This app-specific notice takes precedence.',
 					'The app does not request or collect a child’s name, date of birth, email, phone number, photos, contacts or precise location. It has no registration form, chat, user posts or in-app purchases.',
 					'Online features do process the random identifiers and technical information described below. Not requesting a name does not mean that no data is collected.'
 				]
