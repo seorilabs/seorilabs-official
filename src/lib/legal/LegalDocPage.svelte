@@ -223,6 +223,12 @@
 	.legal-note {
 		width: min(860px, calc(100% - 40px));
 		margin: 0 auto;
+		overflow-wrap: break-word;
+	}
+
+	/* 띄어쓰기가 없는 언어의 본문에 keep-all을 쓰면 문장이 좁은 화면 밖으로 나가 잘린다. */
+	.legal-page:is(:lang(ja), :lang(zh)) p {
+		word-break: normal;
 	}
 
 	.legal-hero {

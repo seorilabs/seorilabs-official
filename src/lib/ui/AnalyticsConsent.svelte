@@ -7,11 +7,40 @@
 		onAnalyticsSettingsRequest,
 		saveAnalyticsConsent
 	} from '$lib/analytics';
+	import { privacyLocales, privacyPath } from '$lib/content';
 
-	const locale = $derived(
-		page.url.pathname === '/en/' || page.url.pathname.startsWith('/en/') ? 'en' : 'ko'
+	const COPY = {
+		ko: {
+			title: '웹사이트 분석',
+			body: '방문 페이지와 스토어 링크 선택을 익명 통계로 살펴 서비스 안내를 개선합니다. 광고 개인화에는 사용하지 않습니다.',
+			privacy: '개인정보 처리방침',
+			decline: '거부',
+			allow: '분석 허용'
+		},
+		en: {
+			title: 'Website analytics',
+			body: 'We use aggregate page and store-link activity to improve our site. It is never used for advertising personalisation.',
+			privacy: 'Privacy Policy',
+			decline: 'Decline',
+			allow: 'Allow analytics'
+		},
+		ja: {
+			title: 'ウェブサイトの分析',
+			body: 'サイトの案内を改善するため、閲覧ページとストアリンクの選択を匿名の統計として利用します。広告のパーソナライズには使用しません。',
+			privacy: 'プライバシーポリシー',
+			decline: '許可しない',
+			allow: '分析を許可'
+		}
+	};
+
+	const localeMeta = $derived(
+		privacyLocales.find(
+			(locale) => locale.urlPrefix && locale.urlPrefix === page.url.pathname.split('/')[1]
+		) ?? privacyLocales[0]
 	);
-	const privacyHref = $derived(locale === 'ko' ? '/privacy/' : '/en/privacy/');
+	/** 동의 문구가 없는 언어는 영어로 보여준다. */
+	const copy = $derived(COPY[localeMeta.key as keyof typeof COPY] ?? COPY.en);
+	const privacyHref = $derived(privacyPath(localeMeta.urlPrefix));
 
 	let open = $state(false);
 
@@ -38,21 +67,17 @@
 	<div class="consent" aria-labelledby="analytics-consent-title" role="dialog">
 		<div>
 			<strong id="analytics-consent-title">
-				{locale === 'ko' ? '웹사이트 분석' : 'Website analytics'}
+				{copy.title}
 			</strong>
-			<p>
-				{locale === 'ko'
-					? '방문 페이지와 스토어 링크 선택을 익명 통계로 살펴 서비스 안내를 개선합니다. 광고 개인화에는 사용하지 않습니다.'
-					: 'We use aggregate page and store-link activity to improve our site. It is never used for advertising personalisation.'}
-			</p>
-			<a href={privacyHref}>{locale === 'ko' ? '개인정보 처리방침' : 'Privacy Policy'}</a>
+			<p>{copy.body}</p>
+			<a href={privacyHref}>{copy.privacy}</a>
 		</div>
 		<div class="actions">
 			<button class="deny" type="button" onclick={() => choose(false)}>
-				{locale === 'ko' ? '거부' : 'Decline'}
+				{copy.decline}
 			</button>
 			<button class="allow" type="button" onclick={() => choose(true)}>
-				{locale === 'ko' ? '분석 허용' : 'Allow analytics'}
+				{copy.allow}
 			</button>
 		</div>
 	</div>
@@ -87,6 +112,10 @@
 		font-size: 0.88rem;
 		line-height: 1.6;
 		word-break: keep-all;
+	}
+
+	p:lang(ja) {
+		word-break: normal;
 	}
 
 	a {
