@@ -1,5 +1,5 @@
 import { content, privacyLocales, site, type Locale } from '$lib/content';
-import { jomulPrivacyPaths } from '$lib/jomulPrivacyContent';
+import { jomulPrivacyContent, jomulPrivacyPaths } from '$lib/jomulPrivacyContent';
 import { globalLegalDocs } from '$lib/legal/docs';
 import { mergeLizardAccountDeletionPaths } from '$lib/mergeLizardAccountDeletionContent';
 import { mergeLizardOddsPaths } from '$lib/mergeLizardOddsContent';
@@ -57,7 +57,7 @@ const groups: SitemapGroup[] = [
 	// 제품 원장은 ko/en 경로만 담는다. 일본어까지 한 그룹으로 묶으려고 먼저 넣는다.
 	{
 		priority: '0.5',
-		lastmod: '2026-12-25',
+		lastmod: jomulPrivacyContent.ko.lastUpdated,
 		pages: jomulPrivacyPaths.map(({ key, path }) => ({
 			path,
 			hreflang: privacyLocales.find((locale) => locale.key === key)!.hreflang
