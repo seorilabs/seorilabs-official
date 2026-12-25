@@ -214,12 +214,13 @@ export const products: Product[] = [
 	},
 	{
 		slug: 'jomul',
+		searchAliases: ['조물조물 만물 합치기', 'Little Wonders: Merge & Make'],
 		order: 7,
 		status: 'live',
 		category: 'game',
 		hasLanding: false,
-		updatedOn: '2026-10-17',
-		name: { ko: '조물조물 만물 합치기', en: 'Little Wonders: Merge & Make' },
+		updatedOn: '2026-12-25',
+		name: { ko: '조물조물: 만물 합치기 퍼즐', en: 'Little Wonders: Merge Puzzle' },
 		tagline: {
 			ko: '두 개를 겹치면 새로운 게 나와요. 한국의 자연과 사계절을 조물조물 만들어요.',
 			en: 'Mix, discover, and collect little wonders from Korean nature and everyday life.'
