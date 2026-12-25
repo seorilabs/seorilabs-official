@@ -222,8 +222,8 @@ export const products: Product[] = [
 		updatedOn: '2026-12-25',
 		name: { ko: '조물조물: 만물 합치기 퍼즐', en: 'Little Wonders: Merge Puzzle' },
 		tagline: {
-			ko: '두 개를 겹치면 새로운 게 나와요. 한국의 자연과 사계절을 조물조물 만들어요.',
-			en: 'Mix, discover, and collect little wonders from Korean nature and everyday life.'
+			ko: '밀가루에 물을 더하면 반죽이 돼요. 여기에 불을 더하면? 800가지 조합으로 섬을 채워 보세요.',
+			en: 'Mix flour and water to make dough. What comes next? Try 800 combinations.'
 		},
 		badges: { ko: ['게임', '아동 대상'], en: ['Game', 'For kids'] },
 		channels: [
