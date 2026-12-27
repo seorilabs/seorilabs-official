@@ -6,7 +6,7 @@ export const malangPrivacyContent: Record<'ko' | 'en', LegalDocContent> = {
 		description:
 			'말랑의 기기 저장, 나이 확인, 익명 플레이 통계, 반짝 컬렉션 구매와 삭제에 관한 안내입니다.',
 		kicker: 'Malang Privacy Policy',
-		lastUpdated: '2026년 12월 19일',
+		lastUpdated: '2026년 12월 28일',
 		intro:
 			'이 방침은 Seori Labs가 Google Play와 App Store에 배포하는 말랑(Malang: Squishy ASMR Toys, 패키지와 번들 ID com.seorilabs.malang) Android와 iOS 앱에 적용되며, 이 게임의 처리에는 공통 방침보다 우선합니다. 말랑에는 광고, 추적, 회원가입과 로그인, 클라우드 저장이 없습니다.',
 		sections: [
@@ -27,7 +27,7 @@ export const malangPrivacyContent: Record<'ko' | 'en', LegalDocContent> = {
 			{
 				title: '익명 플레이 통계',
 				body: [
-					'게임을 개선하기 위해 Android와 iOS 출시 버전은 일반 나이대이고 설정의 “데이터 분석 허용”이 켜져 있을 때만 플레이 통계를 보냅니다. 이 설정은 처음에 켜져 있습니다. 보내는 이벤트는 첫 시작, 첫 안내의 단계 완료와 완료 또는 건너뛰기, 앱 실행과 30분 이상 쉬었다가 돌아온 때, 선물 받기, 장난감 해금, 프롤로그와 엔딩을 본 것 또는 건너뛴 것, 숨은 반응 도감 처음 열기, 공방 저장, 반짝 컬렉션 창 열기(연 곳), 구매 시작과 결과(완료, 취소, 승인 대기, 실패), 반짝 컬렉션 구매입니다. 이벤트마다 무작위 이벤트 ID, 발생 시각, 첫 안내 버전과 앱을 켠 시각으로 만든 세션 번호가 들어가고, 앱 버전, 언어, SDK 버전, 실행 플랫폼(Android 또는 iOS)과 기기에서 만든 무작위 설치 식별자를 함께 보냅니다.',
+					'게임을 개선하기 위해 Android와 iOS 출시 버전은 일반 나이대이고 설정의 “데이터 분석 허용”이 켜져 있을 때만 플레이 통계를 보냅니다. 이 설정은 처음에 켜져 있습니다. 보내는 이벤트는 첫 시작, 첫 안내의 단계 완료와 완료 또는 건너뛰기, 앱 실행과 30분 이상 쉬었다가 돌아온 때, 선물 받기, 장난감 해금, 프롤로그와 엔딩을 본 것 또는 건너뛴 것, 숨은 반응 도감 처음 열기, 공방 저장, 오늘의 반짝 장난감을 처음 만진 것(장난감 종류와 만진 곳), 반짝 컬렉션 창 열기(연 곳), 구매 시작과 결과(완료, 취소, 승인 대기, 실패), 반짝 컬렉션 구매입니다. 이벤트마다 무작위 이벤트 ID, 발생 시각, 첫 안내 버전과 앱을 켠 시각으로 만든 세션 번호가 들어가고, 앱 버전, 언어, SDK 버전, 실행 플랫폼(Android 또는 iOS)과 기기에서 만든 무작위 설치 식별자를 함께 보냅니다.',
 					'이름, 이메일, 계정, 광고 식별자, 기기 위치, 태어난 해, 공방에서 붙인 이름, 주문 번호와 구매 토큰은 보내지 않습니다. 통계는 Seori Labs가 Google Cloud 서울 리전(asia-northeast3)에서 운영하는 Seori Platform 수집 서버가 받아 Seori Labs가 관리하는 Google BigQuery에 저장합니다. 수집 서버는 같은 통계를 Seori Labs의 Google Analytics 4 속성으로 전달해 집계 화면을 만들며, Google은 서비스 제공자로서 이를 처리합니다. 통신 과정에서 IP 주소 같은 접속 정보가 처리될 수 있지만, 수집 서버는 이를 통계 기록에 넣지 않고 Google Analytics에도 전달하지 않습니다. Google 신호와 광고 기능은 쓰지 않으며, 통계를 다른 회사에 판매하거나 공유하지 않고 광고나 추적에 쓰지 않습니다.',
 					'설정에서 “데이터 분석 허용”을 끄면 아직 보내지 않은 이벤트를 지우고 이후 전송을 멈춥니다. 나이 질문에 답하기 전에도 보내지 않습니다.'
 				]
@@ -75,7 +75,7 @@ export const malangPrivacyContent: Record<'ko' | 'en', LegalDocContent> = {
 		description:
 			'On-device storage, the age check, anonymous play statistics, the Sparkle Collection purchase and deletion in Malang.',
 		kicker: 'Malang Privacy Policy',
-		lastUpdated: 'December 19, 2026',
+		lastUpdated: 'December 28, 2026',
 		intro:
 			'This policy applies to the Malang: Squishy ASMR Toys apps for Android and iOS (package and bundle ID com.seorilabs.malang), published by Seori Labs on Google Play and the App Store, and takes precedence over our general policy for this game. Malang has no ads, no tracking, no sign-up or login and no cloud saves.',
 		sections: [
@@ -96,7 +96,7 @@ export const malangPrivacyContent: Record<'ko' | 'en', LegalDocContent> = {
 			{
 				title: 'Anonymous play statistics',
 				body: [
-					'To improve the game, release versions for Android and iOS send play statistics only for the general age group and only while “Allow analytics” is on in Settings. This setting is on by default. The events are first start, tutorial step completion, completion or skip, app launches and returns after 30 minutes or more away, gift claims, toy unlocks, watching or skipping the prologue and ending, first opening of Hidden reactions, Maker saves, opening the Sparkle Collection window (and where it was opened), starting a purchase and its result (completed, cancelled, pending or failed), and the Sparkle Collection purchase. Each event carries a random event ID, its time, the tutorial version and a session number made from the time the app was opened, and is sent with the app version, language, SDK version, platform (Android or iOS) and a random installation identifier created on your device.',
+					'To improve the game, release versions for Android and iOS send play statistics only for the general age group and only while “Allow analytics” is on in Settings. This setting is on by default. The events are first start, tutorial step completion, completion or skip, app launches and returns after 30 minutes or more away, gift claims, toy unlocks, watching or skipping the prologue and ending, first opening of Hidden reactions, Maker saves, first touching the Sparkle toy of the day (which toy and where), opening the Sparkle Collection window (and where it was opened), starting a purchase and its result (completed, cancelled, pending or failed), and the Sparkle Collection purchase. Each event carries a random event ID, its time, the tutorial version and a session number made from the time the app was opened, and is sent with the app version, language, SDK version, platform (Android or iOS) and a random installation identifier created on your device.',
 					'We do not send your name, email, any account, advertising identifiers, device location, birth year, names you give in the Maker, order numbers or purchase tokens. Statistics are received by the Seori Platform ingest server that Seori Labs runs on Google Cloud in the Seoul region (asia-northeast3) and stored in Google BigQuery managed by Seori Labs. The ingest server forwards the same statistics to Seori Labs’ Google Analytics 4 property to build reports, and Google processes them as a service provider. Network information such as your IP address may be processed in transit, but the ingest server does not put it in the statistics records or forward it to Google Analytics. We do not use Google signals or advertising features, do not sell or share the statistics with other companies, and do not use them for advertising or tracking.',
 					'Turning off “Allow analytics” in Settings deletes events not yet sent and stops further sending. Nothing is sent before you answer the age question.'
 				]
