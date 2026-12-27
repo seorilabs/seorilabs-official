@@ -508,7 +508,7 @@ export const products: Product[] = [
 		category: 'game',
 		hasLanding: true,
 		releasedOn: '2026-10-09',
-		updatedOn: '2026-12-23',
+		updatedOn: '2026-12-27',
 		name: { ko: '블룸핸드: 정원 카드 로그라이크', en: 'Bloomhand' },
 		tagline: {
 			ko: '카드로 꽃을 피우는 한 손 정원 로그라이크. 10분이면 한 철',
