@@ -15,6 +15,7 @@ const shot = (file: string, alt: string, en = false): LandingMedia => ({
  * - 화면은 App Store 등록 화면이다.
  */
 export const bloomhandLanding: AppLandingSet = {
+	defaultLocale: 'en',
 	ko: {
 		metaTitle: '블룸핸드 - 카드 족보로 꽃을 피우는 정원 로그라이크',
 		metaDescription:
@@ -28,6 +29,15 @@ export const bloomhandLanding: AppLandingSet = {
 			'확률형 상품 포함',
 			'실제 돈을 거는 요소 없음'
 		],
+		video: {
+			youtubeId: '-MKDD26G_fw',
+			sectionTitle: '실제 플레이 화면',
+			title: '블룸핸드: 정원 카드 로그라이크 – 포커 족보로 꽃을 피우는 플레이 영상',
+			description:
+				'카드 조합으로 꽃을 피우고, 시장에서 정원 친구를 데려오고, 날씨를 넘기는 과정을 실제 게임 화면으로 보여 줍니다.',
+			uploadedOn: '2026-12-27',
+			seconds: 26
+		},
 		installCtaTitle: '첫 꽃을 피워 보세요',
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
@@ -129,6 +139,15 @@ export const bloomhandLanding: AppLandingSet = {
 			'Contains random items',
 			'No real-money play'
 		],
+		video: {
+			youtubeId: 'fzommge0FvY',
+			sectionTitle: 'See it in play',
+			title: 'Bloomhand: Poker Roguelike – Garden Card Game Gameplay',
+			description:
+				'Bloom flowers with card combos, invite garden friends from the market and clear the weather, all recorded from the actual game.',
+			uploadedOn: '2026-12-27',
+			seconds: 26
+		},
 		installCtaTitle: 'Grow your first flower',
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',

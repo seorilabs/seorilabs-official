@@ -47,6 +47,21 @@
 		offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }
 	});
 
+	const videoSchema = $derived(
+		c.video && {
+			'@context': 'https://schema.org',
+			'@type': 'VideoObject',
+			name: c.video.title,
+			description: c.video.description,
+			thumbnailUrl: `https://i.ytimg.com/vi/${c.video.youtubeId}/maxresdefault.jpg`,
+			uploadDate: `${c.video.uploadedOn}T00:00:00+09:00`,
+			duration: `PT${c.video.seconds}S`,
+			embedUrl: `https://www.youtube-nocookie.com/embed/${c.video.youtubeId}`,
+			inLanguage: locale,
+			publisher: { '@id': ORGANIZATION_ID }
+		}
+	);
+
 	const faqSchema = $derived({
 		'@context': 'https://schema.org',
 		'@type': 'FAQPage',
@@ -67,7 +82,7 @@
 		{ hreflang: 'ko-KR', path: `/apps/${product.slug}/` },
 		{ hreflang: 'en', path: `/en/apps/${product.slug}/` }
 	]}
-	xDefaultPath={`/apps/${product.slug}/`}
+	xDefaultPath={`${appLandings[product.slug].defaultLocale === 'en' ? '/en' : ''}/apps/${product.slug}/`}
 	image={ogImage(
 		product.media.ogImage?.[locale] ??
 			`/og/${product.category}s${locale === 'ko' ? '' : '-en'}-1200x630.png`,
@@ -80,7 +95,8 @@
 			{ name: product.name[locale], path }
 		]),
 		appSchema,
-		faqSchema
+		faqSchema,
+		...(videoSchema ? [videoSchema] : [])
 	]}
 />
 
@@ -120,6 +136,22 @@
 				{/each}
 			</ul>
 		</section>
+
+		{#if c.video}
+			<section class="section" id="video" aria-labelledby="video-title">
+				<h2 id="video-title">{c.video.sectionTitle}</h2>
+				<iframe
+					class="video"
+					src={`https://www.youtube-nocookie.com/embed/${c.video.youtubeId}?rel=0`}
+					title={c.video.title}
+					width="270"
+					height="480"
+					loading="lazy"
+					allow="encrypted-media; picture-in-picture; fullscreen"
+					referrerpolicy="strict-origin-when-cross-origin"
+				></iframe>
+			</section>
+		{/if}
 
 		{#each c.sections as section (section.id)}
 			<section class="section" id={section.id} aria-labelledby={`${section.id}-title`}>
@@ -391,6 +423,18 @@
 		border: 1px solid rgba(19, 32, 39, 0.1);
 		border-radius: var(--r-sm);
 		background: #fff;
+	}
+
+	.video {
+		display: block;
+		width: 100%;
+		max-width: 300px;
+		height: auto;
+		aspect-ratio: 9 / 16;
+		margin-top: 24px;
+		border: 0;
+		border-radius: var(--r-sm);
+		background: #10191e;
 	}
 
 	.pixel-art .app-icon,
