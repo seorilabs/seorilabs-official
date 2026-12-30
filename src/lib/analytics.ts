@@ -23,19 +23,46 @@ declare global {
 	}
 }
 
+/** 시간대 이름이 Europe으로 시작하지 않지만 유럽 개인정보 규정이 적용되는 곳. */
+const EUROPEAN_ZONES = new Set([
+	'Africa/Ceuta',
+	'America/Cayenne',
+	'America/Guadeloupe',
+	'America/Marigot',
+	'America/Martinique',
+	'Asia/Famagusta',
+	'Asia/Nicosia',
+	'Atlantic/Azores',
+	'Atlantic/Canary',
+	'Atlantic/Faroe',
+	'Atlantic/Madeira',
+	'Atlantic/Reykjavik',
+	'Indian/Mayotte',
+	'Indian/Reunion'
+]);
+const OTHER_REGIONS = /^(Africa|America|Antarctica|Asia|Atlantic|Australia|Indian|Pacific)\//;
+
 let tagRequested = false;
 
 function isProductionHost(): boolean {
 	return typeof window !== 'undefined' && window.location.hostname === 'www.seorilabs.com';
 }
 
+/** 유럽이거나 지역을 알 수 없는 방문자에게는 수집하기 전에 묻는다. */
+function mustAskFirst(): boolean {
+	const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
+	return !OTHER_REGIONS.test(zone) || EUROPEAN_ZONES.has(zone);
+}
+
 function readConsent(): ConsentDecision | null {
 	try {
 		const value = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-		return value === 'granted' || value === 'denied' ? value : null;
+		if (value === 'granted' || value === 'denied') return value;
 	} catch {
+		// 거부를 저장할 수 없는 브라우저에서는 지역과 관계없이 매번 묻는다.
 		return null;
 	}
+	return mustAskFirst() ? null : 'granted';
 }
 
 function queueGtag(): void {
@@ -80,6 +107,7 @@ function loadGoogleTag(): void {
 	document.head.append(script);
 }
 
+/** 저장된 선택을 따르고, 없으면 지역에 따라 묻거나(null) 바로 수집한다(granted). */
 export function getAnalyticsConsent(): ConsentDecision | null {
 	return typeof window === 'undefined' ? null : readConsent();
 }

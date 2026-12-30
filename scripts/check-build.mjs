@@ -5,6 +5,7 @@
  * 따라서 canonical, hreflang, og:image가 404를 가리켜도 빌드는 조용히 통과한다.
  * 이 스크립트가 그 사각지대를 메운다.
  */
+import './check-analytics.mjs';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { arcadeGames } from '../src/lib/arcade.ts';
 import { products } from '../src/lib/products/registry.ts';
