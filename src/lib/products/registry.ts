@@ -779,6 +779,7 @@ export const products: Product[] = [
 		status: 'live',
 		category: 'game',
 		hasLanding: false,
+		releasedOn: '2026-12-01',
 		updatedOn: '2026-12-16',
 		name: { ko: '타이탄스트라이드: 코어 디펜스', en: 'Titanstride: Core Defense' },
 		tagline: {
@@ -802,6 +803,7 @@ export const products: Product[] = [
 		status: 'live',
 		category: 'game',
 		hasLanding: false,
+		releasedOn: '2026-11-25',
 		updatedOn: '2026-12-16',
 		name: { ko: 'Titanstride', en: 'Titanstride' },
 		tagline: {
@@ -1238,6 +1240,7 @@ export const products: Product[] = [
 		status: 'live',
 		category: 'game',
 		hasLanding: false,
+		releasedOn: '2026-11-22',
 		updatedOn: '2026-12-16',
 		name: { ko: '모먼트 아틀라스: 시대의 우체국', en: 'Moment Atlas: Timeline Puzzle' },
 		tagline: {
@@ -1353,6 +1356,7 @@ export const products: Product[] = [
 		status: 'live',
 		category: 'game',
 		hasLanding: false,
+		releasedOn: '2026-11-25',
 		updatedOn: '2026-12-16',
 		name: { ko: '위 무어', en: 'We Moor' },
 		tagline: {
@@ -1393,6 +1397,7 @@ export const products: Product[] = [
 		status: 'live',
 		category: 'game',
 		hasLanding: false,
+		releasedOn: '2026-12-03',
 		updatedOn: '2026-12-16',
 		name: { ko: '스타갭: 별자리 논리 퍼즐', en: 'Stargap: Star Battle Puzzle' },
 		tagline: {

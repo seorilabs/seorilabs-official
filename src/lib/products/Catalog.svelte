@@ -608,13 +608,15 @@
 		height: auto;
 	}
 	.arcade-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 5px;
+		display: inline-block;
 		margin-top: 12px;
 		padding: 10px 0;
 		color: var(--c-accent-strong);
 		font-weight: 650;
+	}
+	/* 두 줄이 되어도 화살표가 마지막 글자 옆에 붙는다. */
+	.arcade-link :global(svg) {
+		vertical-align: -3px;
 	}
 	.arcade-link:hover,
 	.web-game:hover strong {

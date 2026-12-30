@@ -18,8 +18,8 @@
 	const c = $derived(content[locale].rail);
 
 	let list: HTMLUListElement;
-	/** 옆으로 밀 것이 없으면 화살표를 감춘다. 검색으로 칸이 줄어들 때도 다시 잰다. */
-	let fits = $state(false);
+	/** 옆으로 밀 것이 없거나 자바스크립트가 없으면 화살표를 감춘다. 칸이 줄어들 때도 다시 잰다. */
+	let fits = $state(true);
 	onMount(() => {
 		const measure = () => (fits = list.scrollWidth <= list.clientWidth);
 		const resized = new ResizeObserver(measure);
