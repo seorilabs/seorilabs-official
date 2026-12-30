@@ -30,6 +30,8 @@ const EUROPEAN_ZONES = new Set([
 	'America/Guadeloupe',
 	'America/Marigot',
 	'America/Martinique',
+	'America/Miquelon',
+	'America/St_Barthelemy',
 	'Asia/Famagusta',
 	'Asia/Nicosia',
 	'Atlantic/Azores',

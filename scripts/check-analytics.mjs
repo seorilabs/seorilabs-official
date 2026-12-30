@@ -45,6 +45,8 @@ const ASK = [
 	'America/Guadeloupe',
 	'America/Martinique',
 	'America/Marigot',
+	'America/St_Barthelemy',
+	'America/Miquelon',
 	'Indian/Reunion',
 	'Indian/Mayotte',
 	'UTC',
