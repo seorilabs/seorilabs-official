@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ChevronLeft, ChevronRight } from '@lucide/svelte';
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import { content, type Locale } from '$lib/content';
 
 	let {
@@ -18,6 +18,19 @@
 	const c = $derived(content[locale].rail);
 
 	let list: HTMLUListElement;
+	/** 옆으로 밀 것이 없으면 화살표를 감춘다. 검색으로 칸이 줄어들 때도 다시 잰다. */
+	let fits = $state(false);
+	onMount(() => {
+		const measure = () => (fits = list.scrollWidth <= list.clientWidth);
+		const resized = new ResizeObserver(measure);
+		const changed = new MutationObserver(measure);
+		resized.observe(list);
+		changed.observe(list, { childList: true });
+		return () => {
+			resized.disconnect();
+			changed.disconnect();
+		};
+	});
 
 	/** 키보드로 옮겨 온 칸이 일부만 보이면 밀어 준다. 줄이 붙는 자리와 같은 시작점에 맞춘다. */
 	function reveal({ target }: FocusEvent) {
@@ -37,7 +50,7 @@
 <div class="heading">
 	<h2>{title}</h2>
 	{#if link}<a href={link.href}>{link.label} →</a>{/if}
-	<div class="arrows">
+	<div class="arrows" class:fits>
 		<button type="button" onclick={() => move(-1)} aria-label={`${title} ${c.previous}`}>
 			<ChevronLeft size={20} aria-hidden="true" />
 		</button>
@@ -73,6 +86,9 @@
 	.arrows {
 		display: flex;
 		gap: 6px;
+	}
+	.fits {
+		visibility: hidden;
 	}
 	button {
 		display: grid;

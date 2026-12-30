@@ -96,7 +96,12 @@
 	.content {
 		padding: 10px 18px 18px;
 	}
+	/* 낮은 화면에서 안쪽을 밀어도 닫기 단추가 남는다. */
 	.bar {
+		position: sticky;
+		z-index: 1;
+		top: 0;
+		background: #fff;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;

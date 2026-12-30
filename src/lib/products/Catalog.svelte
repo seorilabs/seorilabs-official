@@ -52,17 +52,28 @@
 						)
 				)
 	);
-	// '웹게임'이나 '아케이드'처럼 묶음을 찾는 말에는 전부 보여 준다.
+	/** 묶음을 찾는 말. 한 글자나 낱말 중간과 맞아 전부 나오는 일이 없게 앞부분만 견준다. */
+	const matchesWord = (words: string[]) =>
+		term.length > 1 && words.some((word) => normalize(word).startsWith(term));
 	const arcadeWords = [
-		content.ko.arcade.title,
-		content.en.arcade.title,
+		'웹게임',
+		'web games',
+		'아케이드',
+		'arcade',
 		'Seori Arcade',
-		'아케이드'
+		'무료 게임',
+		'무료 웹게임',
+		'free games',
+		'free web games'
 	];
+	const priceWords = {
+		app: { free: ['무료 앱', 'free apps'], paid: ['유료 앱', 'paid apps'] },
+		game: { free: ['무료 게임', 'free games'], paid: ['유료 게임', 'paid games'] }
+	};
 	const webGames = $derived(
 		category
 			? []
-			: arcadeWords.some((text) => normalize(text).includes(term))
+			: matchesWord(arcadeWords)
 				? arcadeGames
 				: arcadeGames.filter(({ name, description }) =>
 						[...Object.values(name), ...Object.values(description)].some((text) =>
@@ -78,15 +89,15 @@
 				const items = liveProducts.filter(
 					(p) =>
 						p.category === kind &&
-						[
-							...(p.searchAliases ?? []),
-							p.name.ko,
-							p.name.en,
-							p.tagline.ko,
-							p.tagline.en,
-							p.paid ? '유료 paid' : '',
-							p.description?.[locale] ?? ''
-						].some((v) => normalize(v).includes(term))
+						(matchesWord(priceWords[kind][p.paid ? 'paid' : 'free']) ||
+							[
+								...(p.searchAliases ?? []),
+								p.name.ko,
+								p.name.en,
+								p.tagline.ko,
+								p.tagline.en,
+								p.description?.[locale] ?? ''
+							].some((v) => normalize(v).includes(term)))
 				);
 				return {
 					kind,
@@ -706,20 +717,25 @@
 		}
 		.service {
 			padding: 14px;
-			min-height: 118px;
+			min-height: 0;
 			border-radius: 16px;
 		}
 		.service strong {
 			font-size: 1.05rem;
 			line-height: 1.3;
 		}
-		/* 두 열에서는 설명 자리가 없다. 이름과 행동만 남긴다. */
 		.service p {
-			display: none;
+			width: auto;
+			margin: 5px 0 6px;
+			font-size: 0.82rem;
+			line-height: 1.45;
 		}
+		/* 그림이 설명을 가리지 않게 그림 높이만큼 자리를 둔다. */
 		.service span {
-			max-width: 66%;
-			padding-top: 18px;
+			max-width: 64%;
+			min-height: 50px;
+			align-items: flex-end;
+			align-content: flex-end;
 			font-size: 0.84rem;
 		}
 		.service span > :global(svg) {
@@ -758,12 +774,12 @@
 			margin-top: 14px;
 		}
 		.service > svg {
-			width: 38%;
+			width: min(38%, 72px);
 		}
 		.service > img {
 			right: 6px;
 			bottom: 6px;
-			width: 34%;
+			width: min(34%, 56px);
 		}
 		.heading {
 			margin-bottom: 8px;
