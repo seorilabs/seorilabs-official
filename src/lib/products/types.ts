@@ -41,6 +41,21 @@ export type ScopedDocRef = {
 	updated: string;
 };
 
+export type ProductVideo = {
+	orientation: 'portrait' | 'landscape';
+	/** 언어마다 자막이 다른 영상을 따로 올린다. */
+	youtube: Record<Locale, { id: string; details?: VideoDetails }>;
+};
+
+/** 유튜브에 올린 제목과 설명. 상세 페이지가 있는 제품만 채워 구조화 데이터에 쓴다. */
+export type VideoDetails = {
+	title: string;
+	description: string;
+	/** 한국 시각 기준 ISO 날짜. */
+	uploadedOn: string;
+	seconds: number;
+};
+
 export type Product = {
 	slug: string;
 	/** 목록 노출 순서. 대표작이 밀리지 않도록 자동 정렬하지 않는다. */
@@ -62,8 +77,12 @@ export type Product = {
 	description?: Record<Locale, string>;
 	/** 제품별 특성 배지. 광고 정책은 앱마다 다르므로 공통 기본값을 두지 않는다. */
 	badges: Record<Locale, string[]>;
+	/** 스토어에서 돈을 내고 받는 앱. 가격은 바뀌므로 적지 않는다. */
+	paid?: boolean;
 	channels: StoreChannel[];
 	media: { icon?: string; ogImage?: Record<Locale, string> };
+	/** 짧은 영상과 정지 그림은 static/products/{slug}/video/{언어}.mp4, .webp에 둔다. */
+	video?: ProductVideo;
 	legal: LegalDocRef[];
 	scopedDocs?: ScopedDocRef[];
 };

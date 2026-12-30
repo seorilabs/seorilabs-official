@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { ArrowLeft, Mail } from '@lucide/svelte';
+	import { tick } from 'svelte';
 	import { trackContactClick } from '$lib/analytics';
-	import { site, type Locale } from '$lib/content';
+	import { content, site, type Locale } from '$lib/content';
 	import { LEGAL_DOC_KIND_LABEL } from '$lib/legal/docs';
 	import { appLandings } from '$lib/products/landings';
 	import { channelUrl } from '$lib/products/storeLinks';
@@ -12,7 +13,10 @@
 	import SiteFooter from '$lib/ui/SiteFooter.svelte';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
 	import StoreLinks from '$lib/ui/StoreLinks.svelte';
+	import VideoTile from '$lib/ui/VideoTile.svelte';
+	import YouTubeFrame from '$lib/ui/YouTubeFrame.svelte';
 	import { catalogLink, homeHref } from '$lib/ui/nav';
+	import { videoProducts } from './derive';
 
 	let { product, locale }: { product: Product; locale: Locale } = $props();
 
@@ -47,16 +51,26 @@
 		offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }
 	});
 
+	const videoProduct = $derived(videoProducts.find(({ slug }) => slug === product.slug));
+	const video = $derived(videoProduct?.video.youtube[locale]);
+	let playing = $state(false);
+	let player = $state<HTMLDivElement>();
+	async function play() {
+		playing = true;
+		await tick();
+		player?.querySelector('iframe')?.focus();
+	}
+
 	const videoSchema = $derived(
-		c.video && {
+		video?.details && {
 			'@context': 'https://schema.org',
 			'@type': 'VideoObject',
-			name: c.video.title,
-			description: c.video.description,
-			thumbnailUrl: `https://i.ytimg.com/vi/${c.video.youtubeId}/maxresdefault.jpg`,
-			uploadDate: `${c.video.uploadedOn}T00:00:00+09:00`,
-			duration: `PT${c.video.seconds}S`,
-			embedUrl: `https://www.youtube-nocookie.com/embed/${c.video.youtubeId}`,
+			name: video.details.title,
+			description: video.details.description,
+			thumbnailUrl: `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`,
+			uploadDate: `${video.details.uploadedOn}T00:00:00+09:00`,
+			duration: `PT${video.details.seconds}S`,
+			embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
 			inLanguage: locale,
 			publisher: { '@id': ORGANIZATION_ID }
 		}
@@ -137,19 +151,25 @@
 			</ul>
 		</section>
 
-		{#if c.video}
+		{#if videoProduct && video}
 			<section class="section" id="video" aria-labelledby="video-title">
-				<h2 id="video-title">{c.video.sectionTitle}</h2>
-				<iframe
+				<h2 id="video-title">{content[locale].videos.single}</h2>
+				<div
+					bind:this={player}
 					class="video"
-					src={`https://www.youtube-nocookie.com/embed/${c.video.youtubeId}?rel=0`}
-					title={c.video.title}
-					width="270"
-					height="480"
-					loading="lazy"
-					allow="encrypted-media; picture-in-picture; fullscreen"
-					referrerpolicy="strict-origin-when-cross-origin"
-				></iframe>
+					class:portrait={videoProduct.video.orientation === 'portrait'}
+				>
+					{#if playing}
+						<YouTubeFrame id={video.id} title={video.details?.title ?? product.name[locale]} />
+					{:else}
+						<VideoTile
+							product={videoProduct}
+							{locale}
+							label={content[locale].videos.watch}
+							onplay={play}
+						/>
+					{/if}
+				</div>
 			</section>
 		{/if}
 
@@ -426,15 +446,16 @@
 	}
 
 	.video {
-		display: block;
-		width: 100%;
-		max-width: 300px;
-		height: auto;
-		aspect-ratio: 9 / 16;
+		max-width: 640px;
+		aspect-ratio: 16 / 9;
 		margin-top: 24px;
-		border: 0;
-		border-radius: var(--r-sm);
-		background: #10191e;
+		overflow: hidden;
+		border-radius: 18px;
+	}
+
+	.video.portrait {
+		max-width: 300px;
+		aspect-ratio: 9 / 16;
 	}
 
 	.pixel-art .app-icon,

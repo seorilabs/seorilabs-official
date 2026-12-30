@@ -6,6 +6,7 @@
  * 이 스크립트가 그 사각지대를 메운다.
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { arcadeGames } from '../src/lib/arcade.ts';
 import { products } from '../src/lib/products/registry.ts';
 import { join, relative } from 'node:path';
 
@@ -56,6 +57,15 @@ const BOOKS_LINK = 'href="https://seoritales.com/"';
 /** 푸터에도 같은 링크가 있으므로 본문만 떼어 검사한다. */
 const mainOf = (html) => /<main\b[\s\S]*<\/main>/.exec(html)?.[0] ?? '';
 
+const WEB_SERVICES = [
+	'https://apt.seorilabs.com/',
+	'https://firmdex.seorilabs.com/',
+	'https://franchise.seorilabs.com/',
+	'https://ungeul.com/',
+	'https://www.txtwizard.net/',
+	'https://game.seorilabs.com/'
+];
+
 const errors = [];
 for (const prefix of ['', '/en']) {
 	const home = readFileSync(join(buildDir, prefix, 'index.html'), 'utf8');
@@ -66,17 +76,57 @@ for (const prefix of ['', '/en']) {
 		home.indexOf('id="web"') > home.indexOf('id="apps"')
 	)
 		errors.push('Portal navigation or search missing ' + prefix);
-	const web = /<section\b[^>]*id="web"[^>]*>([\s\S]*?)<\/section>/.exec(home)?.[1] ?? '';
-	const links = Array.from(
-		web.matchAll(/href="(https:\/\/(?:apt|firmdex|franchise)\.seorilabs\.com\/)"/g),
+	const homeMain = mainOf(home);
+	const section = (id) =>
+		new RegExp(`<section\\b[^>]*id="${id}"[^>]*>([\\s\\S]*?)</section>`).exec(homeMain)?.[1] ?? '';
+	const count = (html, pattern) => (html.match(pattern) ?? []).length;
+	const web = section('web');
+	const links = Array.from(web.matchAll(/<a\b[^>]*href="([^"]+)"/g), (m) => m[1]);
+	if (links.join() !== WEB_SERVICES.join())
+		errors.push(`${prefix}/: 웹 서비스 링크가 다릅니다 -> ${links.join(' ')}`);
+	// 영어 화면에서는 한국어만 제공하는 서비스에만 안내를 붙인다.
+	if (count(web, /Korean only/g) !== (prefix ? 4 : 0))
+		errors.push(`${prefix}/: 웹 서비스의 언어 안내가 다릅니다`);
+
+	// 자바스크립트 없이도 진열장 기본 조합에 웹게임, 사주, 영상이 모두 있어야 한다.
+	const showcase = section('showcase');
+	for (const [kind, expected] of [
+		['video', 3],
+		['web-game', 3],
+		['saju', 1]
+	])
+		if (count(showcase, new RegExp(`data-kind="${kind}"`, 'g')) !== expected)
+			errors.push(`${prefix}/: 진열장의 ${kind} 칸이 ${expected}개가 아닙니다`);
+
+	const lang = prefix ? 'en' : 'ko';
+	const videos = Array.from(section('videos').matchAll(/data-youtube="([\w-]{11})"/g), (m) => m[1]);
+	const expectedVideos = products
+		.filter((p) => p.status === 'live' && p.video)
+		.map((p) => p.video.youtube[lang].id);
+	if (!videos.length || [...videos].sort().join() !== [...expectedVideos].sort().join())
+		errors.push(`${prefix}/: 플레이 영상이 원장과 다릅니다 -> ${videos.length}편`);
+	// 영상은 누른 뒤에만 불러온다. 정적 HTML에 유튜브 주소로 가는 요청이 있으면 안 된다.
+	if (/<(?:iframe|img|video|source|link)\b[^>]*(?:youtube|ytimg)/.test(home))
+		errors.push(`${prefix}/: 누르기 전에 유튜브를 불러옵니다`);
+
+	const play = `https://game.seorilabs.com${prefix ? '' : '/ko'}/play/`;
+	const webGames = Array.from(
+		section('arcade').matchAll(/href="([^"]+\/play\/[^"]+)"/g),
 		(m) => m[1]
 	);
-	const required = ['apt', 'firmdex', 'franchise'].map(
-		(subdomain) => 'https://' + subdomain + '.seorilabs.com/'
-	);
-	if (links.join() !== required.join() || !web.includes(prefix ? 'Franchise View' : '프랜차이즈뷰'))
-		errors.push('Missing or misplaced web service on ' + prefix + '/');
-	const homeMain = mainOf(home);
+	if (webGames.join() !== arcadeGames.map(({ id }) => `${play}${id}/`).join())
+		errors.push(`${prefix}/: 웹게임 링크가 목록과 다릅니다 -> ${webGames.length}개`);
+	for (const [, src] of homeMain.matchAll(/(?:src|poster)="(\/[^"]+)"/g))
+		if (!existsSync(join(buildDir, src))) errors.push(`${prefix}/: 파일이 없습니다 -> ${src}`);
+
+	const fresh = Array.from(section('new').matchAll(/data-product="([^"]+)"/g), (m) => m[1]);
+	const newest = products
+		.filter((p) => p.status === 'live' && p.category === 'game' && p.releasedOn)
+		.sort((a, b) => b.releasedOn.localeCompare(a.releasedOn) || a.order - b.order)
+		.slice(0, 9)
+		.map((p) => p.slug);
+	if (fresh.length !== 9 || fresh.join() !== newest.join())
+		errors.push(`${prefix}/: 새로 나온 게임이 출시일 순서와 다릅니다 -> ${fresh.join()}`);
 	const books = /<section\b[^>]*id="books"[^>]*>([\s\S]*?)<\/section>/.exec(homeMain)?.[1] ?? '';
 	if (
 		homeMain.split(BOOKS_LINK).length !== 2 ||
@@ -93,6 +143,8 @@ for (const prefix of ['', '/en']) {
 			continue;
 		}
 		const html = readFileSync(path, 'utf8');
+		if (mainOf(html).includes('href="https://game.seorilabs.com/') !== (category === 'game'))
+			errors.push(`Seori Arcade link is missing or misplaced in ${path}`);
 		if (mainOf(html).includes(BOOKS_LINK)) errors.push('Picture books leaked into ' + path);
 		const artwork = `/og/${category}s${prefix ? '-en' : ''}-1200x630.png`;
 		if (!html.includes('property="og:image" content="' + SITE + artwork + '"'))
@@ -104,6 +156,26 @@ for (const prefix of ['', '/en']) {
 		const actual = Array.from(html.matchAll(/data-product="([^"]+)"/g), (m) => m[1]);
 		if (actual.join() !== expected.join())
 			errors.push('Public products differ from registry ' + path);
+	}
+}
+// 짧은 영상은 정적 HTML에 나오지 않으므로 원장에서 경로를 만들어 확인한다.
+const CLIP_LIMIT = 300_000;
+for (const { slug, video, hasLanding } of products.filter((p) => p.video)) {
+	for (const lang of ['ko', 'en']) {
+		const base = join(buildDir, 'products', slug, 'video', lang);
+		if (!existsSync(`${base}.webp`)) errors.push(`영상 정지 그림이 없습니다 -> ${base}.webp`);
+		if (!existsSync(`${base}.mp4`)) errors.push(`짧은 영상이 없습니다 -> ${base}.mp4`);
+		else if (statSync(`${base}.mp4`).size > CLIP_LIMIT)
+			errors.push(`짧은 영상이 ${CLIP_LIMIT}바이트를 넘습니다 -> ${base}.mp4`);
+		if (!hasLanding) continue;
+		const page = join(buildDir, lang === 'en' ? 'en' : '', 'apps', slug, 'index.html');
+		const html = readFileSync(page, 'utf8');
+		if (
+			!html.includes(`data-youtube="${video.youtube[lang].id}"`) ||
+			!html.includes('"@type":"VideoObject"')
+		)
+			errors.push(`${page}: 영상이나 VideoObject 정보가 없습니다`);
+		if (/<iframe\b[^>]*youtube/.test(html)) errors.push(`${page}: 누르기 전에 유튜브를 불러옵니다`);
 	}
 }
 const pages = htmlFiles(buildDir);

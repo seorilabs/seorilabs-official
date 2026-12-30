@@ -46,7 +46,9 @@ export function privacyPath(prefix: string): string {
 
 type WebService = {
 	href: string;
-	art: 'chart' | 'company' | 'storefront';
+	art: 'chart' | 'company' | 'storefront' | 'saju' | 'wizard' | 'arcade';
+	/** 영어 화면에 한국어로만 제공한다고 안내한다. */
+	koreanOnly?: boolean;
 	copy: Record<Locale, { name: string; description: string; action: string }>;
 };
 
@@ -55,6 +57,7 @@ export const webServices: WebService[] = [
 	{
 		href: 'https://apt.seorilabs.com/',
 		art: 'chart',
+		koreanOnly: true,
 		copy: {
 			ko: {
 				name: '서울 아파트 차트',
@@ -71,6 +74,7 @@ export const webServices: WebService[] = [
 	{
 		href: 'https://firmdex.seorilabs.com/',
 		art: 'company',
+		koreanOnly: true,
 		copy: {
 			ko: {
 				name: '기업도감',
@@ -87,6 +91,7 @@ export const webServices: WebService[] = [
 	{
 		href: 'https://franchise.seorilabs.com/',
 		art: 'storefront',
+		koreanOnly: true,
 		copy: {
 			ko: {
 				name: '프랜차이즈뷰',
@@ -97,6 +102,55 @@ export const webServices: WebService[] = [
 				name: 'Franchise View',
 				description: 'Compare store counts and contract terminations by franchise brand in Korea.',
 				action: 'Compare brands'
+			}
+		}
+	},
+	{
+		href: 'https://ungeul.com/',
+		art: 'saju',
+		koreanOnly: true,
+		copy: {
+			ko: {
+				name: '운글',
+				description: '생년월일을 넣으면 사주를 쉬운 말로 읽어 드려요.',
+				action: '내 사주 읽기'
+			},
+			en: {
+				name: 'Ungeul',
+				description: 'Enter your birth date for a Korean saju reading in plain words.',
+				action: 'Read my saju'
+			}
+		}
+	},
+	{
+		href: 'https://www.txtwizard.net/',
+		art: 'wizard',
+		copy: {
+			ko: {
+				name: 'TxtWizard',
+				description: '개발, 이미지, PDF, 계산 도구를 브라우저에서 바로 쓰세요.',
+				action: '도구 찾기'
+			},
+			en: {
+				name: 'TxtWizard',
+				description: 'Use developer, image, PDF and calculator tools in your browser.',
+				action: 'Find a tool'
+			}
+		}
+	},
+	{
+		href: 'https://game.seorilabs.com/',
+		art: 'arcade',
+		copy: {
+			ko: {
+				name: 'Seori Arcade',
+				description: '매일 바뀌는 퍼즐과 미니게임을 설치 없이 즐기세요.',
+				action: '게임하러 가기'
+			},
+			en: {
+				name: 'Seori Arcade',
+				description: 'Play daily puzzles and mini games with nothing to install.',
+				action: 'Start playing'
 			}
 		}
 	}
@@ -139,6 +193,19 @@ type HomeContent = {
 	metaTitle: string;
 	metaDescription: string;
 	webTitle: string;
+	showcase: {
+		title: string;
+		mix: string;
+		stop: string;
+		start: string;
+		video: string;
+		webGame: string;
+		saju: { name: string; action: string };
+	};
+	videos: { title: string; single: string; watch: string; close: string; more: string };
+	arcade: { title: string; all: string; fromGames: string };
+	newGames: { title: string; all: string };
+	rail: { previous: string; next: string };
 	studio: {
 		title: string;
 		body: string;
@@ -155,8 +222,31 @@ export const content: Record<Locale, HomeContent> = {
 		hreflang: 'ko-KR',
 		metaTitle: '서리랩스 | 웹 서비스, 앱, 게임',
 		metaDescription:
-			'서울 아파트 차트, 기업도감, 프랜차이즈뷰에서 공공데이터를 찾아보세요. 서리랩스의 생활 앱과 게임도 한곳에서 검색하고 설치할 수 있습니다.',
+			'서울 아파트 실거래가, 기업 정보, 사주 풀이와 온라인 도구를 찾아보고 웹게임을 바로 즐기세요. 서리랩스의 생활 앱과 게임도 영상으로 보고 설치할 수 있습니다.',
 		webTitle: '웹 서비스',
+		showcase: {
+			title: '오늘의 진열장',
+			mix: '다시 섞기',
+			stop: '움직임 멈추기',
+			start: '움직이기',
+			video: '게임 앱 영상',
+			webGame: '웹게임',
+			saju: { name: '운글', action: '내 사주 읽기' }
+		},
+		videos: {
+			title: '플레이 영상',
+			single: '플레이 영상',
+			watch: '영상 보기',
+			close: '닫기',
+			more: '게임 자세히 보기'
+		},
+		arcade: {
+			title: '설치 없이 바로 하는 웹게임',
+			all: 'Seori Arcade 전체 보기',
+			fromGames: '설치 없이 하는 웹게임은 Seori Arcade에 있습니다'
+		},
+		newGames: { title: '새로 나온 게임', all: '게임 전체 보기' },
+		rail: { previous: '이전', next: '다음' },
 		studio: {
 			title: '두 사람의 성에서 시작한 이름',
 			body: "'서리'는 두 사람의 성 '서'와 '이'를 하나로 합쳐 만든 이름입니다. 작은 팀이라 만드는 사람과 답장하는 사람이 같습니다."
@@ -174,8 +264,31 @@ export const content: Record<Locale, HomeContent> = {
 		hreflang: 'en',
 		metaTitle: 'Seori Labs | Web services, apps and games',
 		metaDescription:
-			'Explore Seoul Apartment Chart, Firmdex and Franchise View. Find everyday tools and discover games from Seori Labs.',
+			'Play free web games, use online tools, and watch gameplay from Seori Labs. Browse our web services, everyday apps and mobile games in one place.',
 		webTitle: 'Web services',
+		showcase: {
+			title: "Today's showcase",
+			mix: 'Shuffle',
+			stop: 'Pause motion',
+			start: 'Play motion',
+			video: 'Game app video',
+			webGame: 'Web game',
+			saju: { name: 'Ungeul, Korean only', action: 'Read my saju' }
+		},
+		videos: {
+			title: 'Gameplay videos',
+			single: 'Gameplay video',
+			watch: 'Watch',
+			close: 'Close',
+			more: 'About this game'
+		},
+		arcade: {
+			title: 'Web games, nothing to install',
+			all: 'See all on Seori Arcade',
+			fromGames: 'Play web games with nothing to install on Seori Arcade'
+		},
+		newGames: { title: 'New games', all: 'All games' },
+		rail: { previous: 'Previous', next: 'Next' },
 		studio: {
 			title: 'A name made of two surnames',
 			body: 'Seori joins two family names, Seo and Lee, into one word. The team is small enough that the person who builds an app is the one who writes back.'

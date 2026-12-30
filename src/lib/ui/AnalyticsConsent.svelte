@@ -43,6 +43,19 @@
 	const privacyHref = $derived(privacyPath(localeMeta.urlPrefix));
 
 	let open = $state(false);
+	let height = $state(0);
+
+	// 배너가 떠 있는 동안 키보드로 옮긴 자리가 배너 뒤에 숨지 않게 그만큼 비운다.
+	$effect(() => {
+		if (!open) return;
+		const space = `${height + 32}px`;
+		document.documentElement.style.scrollPaddingBottom = space;
+		document.body.style.paddingBottom = space;
+		return () => {
+			document.documentElement.style.scrollPaddingBottom = '';
+			document.body.style.paddingBottom = '';
+		};
+	});
 
 	onMount(() => {
 		const consent = getAnalyticsConsent();
@@ -64,7 +77,12 @@
 </script>
 
 {#if open}
-	<div class="consent" aria-labelledby="analytics-consent-title" role="dialog">
+	<div
+		class="consent"
+		bind:offsetHeight={height}
+		aria-labelledby="analytics-consent-title"
+		role="dialog"
+	>
 		<div>
 			<strong id="analytics-consent-title">
 				{copy.title}

@@ -18,7 +18,7 @@ export const products: Product[] = [
 		category: 'game',
 		hasLanding: true,
 		releasedOn: '2026-08-06',
-		updatedOn: '2026-10-17',
+		updatedOn: '2026-12-30',
 		name: {
 			ko: '도마뱀 테라리움',
 			en: 'Lizard Terrarium'
@@ -45,6 +45,31 @@ export const products: Product[] = [
 			ogImage: {
 				ko: '/og/lizard-tycoon-1200x630.png',
 				en: '/og/lizard-tycoon-en-1200x630.png'
+			}
+		},
+		video: {
+			orientation: 'landscape',
+			youtube: {
+				ko: {
+					id: 'T0r1MXzekvs',
+					details: {
+						title: '안녕, 도마뱀: 나만의 픽셀 펫 키우기 | 게임 플레이',
+						description:
+							'작은 온실에서 도마뱀을 돌보고, 사육장을 꾸미고, 알에서 태어난 새 식구를 맞이하는 픽셀 육성 게임입니다.',
+						uploadedOn: '2026-12-27',
+						seconds: 28
+					}
+				},
+				en: {
+					id: 'Y8ES_qScs88',
+					details: {
+						title: 'Hello, Lizards: Pixel Pet Care | Gameplay',
+						description:
+							'Care for pixel lizards in a tiny greenhouse, decorate their home, and welcome new hatchlings to the family.',
+						uploadedOn: '2026-12-27',
+						seconds: 28
+					}
+				}
 			}
 		},
 		legal: [
@@ -232,6 +257,13 @@ export const products: Product[] = [
 			{ kind: 'apps-in-toss', searchName: '조물조물 만들기' }
 		],
 		media: { icon: '/products/jomul/icon-256.webp' },
+		video: {
+			orientation: 'portrait',
+			youtube: {
+				ko: { id: 'p7hBLsUHWGY' },
+				en: { id: 'L7Om2hhl2wI' }
+			}
+		},
 		legal: [
 			{
 				kind: 'privacy',
@@ -524,6 +556,31 @@ export const products: Product[] = [
 			{ kind: 'app-store', appId: '6815652277' }
 		],
 		media: { icon: '/products/bloomhand/icon-256.webp' },
+		video: {
+			orientation: 'portrait',
+			youtube: {
+				ko: {
+					id: '-MKDD26G_fw',
+					details: {
+						title: '블룸핸드: 정원 카드 로그라이크 – 포커 족보로 꽃을 피우는 플레이 영상',
+						description:
+							'카드 조합으로 꽃을 피우고, 시장에서 정원 친구를 데려오고, 날씨를 넘기는 과정을 실제 게임 화면으로 보여 줍니다.',
+						uploadedOn: '2026-12-27',
+						seconds: 26
+					}
+				},
+				en: {
+					id: 'fzommge0FvY',
+					details: {
+						title: 'Bloomhand: Poker Roguelike – Garden Card Game Gameplay',
+						description:
+							'Bloom flowers with card combos, invite garden friends from the market and clear the weather, all recorded from the actual game.',
+						uploadedOn: '2026-12-27',
+						seconds: 26
+					}
+				}
+			}
+		},
 		legal: [
 			{
 				kind: 'privacy',
@@ -722,6 +779,7 @@ export const products: Product[] = [
 		status: 'live',
 		category: 'game',
 		hasLanding: false,
+		releasedOn: '2026-12-01',
 		updatedOn: '2026-12-16',
 		name: { ko: '타이탄스트라이드: 코어 디펜스', en: 'Titanstride: Core Defense' },
 		tagline: {
@@ -745,6 +803,7 @@ export const products: Product[] = [
 		status: 'live',
 		category: 'game',
 		hasLanding: false,
+		releasedOn: '2026-11-25',
 		updatedOn: '2026-12-16',
 		name: { ko: 'Titanstride', en: 'Titanstride' },
 		tagline: {
@@ -810,7 +869,7 @@ export const products: Product[] = [
 		category: 'game',
 		hasLanding: true,
 		releasedOn: '2026-11-21',
-		updatedOn: '2026-12-23',
+		updatedOn: '2026-12-30',
 		name: { ko: '말랑: 말랑이 ASMR', en: 'Squish Nook: ASMR Toys' },
 		tagline: { ko: '꾹 누르고 쭉 늘리는 손맛 장난감', en: 'Squeeze, stretch and pop' },
 		description: {
@@ -823,6 +882,31 @@ export const products: Product[] = [
 			{ kind: 'app-store', appId: '6835785376' }
 		],
 		media: { icon: '/products/malang/icon-256.webp' },
+		video: {
+			orientation: 'portrait',
+			youtube: {
+				ko: {
+					id: '9-c-492Fk-U',
+					details: {
+						title: '말랑 | 와그작, 뽁뽁, 쭈욱! 매일 바뀌는 ASMR 장난감',
+						description:
+							'왁스볼은 와그작 깨고, 팝잇은 뽁뽁 누르고, 슬라임은 쭈욱 늘려 보세요. 말랑은 손맛과 소리를 즐기는 ASMR 장난감 게임이에요.',
+						uploadedOn: '2026-12-28',
+						seconds: 29
+					}
+				},
+				en: {
+					id: 'fY8fTwHLApk',
+					details: {
+						title: 'Squish Nook | Crack, pop and stretch ASMR toys',
+						description:
+							'Crack a wax ball, pop every bubble and stretch the slime. Squish Nook is a calm toy box of ASMR squishies with satisfying sounds.',
+						uploadedOn: '2026-12-28',
+						seconds: 29
+					}
+				}
+			}
+		},
 		legal: [
 			{
 				kind: 'privacy',
@@ -1156,6 +1240,7 @@ export const products: Product[] = [
 		status: 'live',
 		category: 'game',
 		hasLanding: false,
+		releasedOn: '2026-11-22',
 		updatedOn: '2026-12-16',
 		name: { ko: '모먼트 아틀라스: 시대의 우체국', en: 'Moment Atlas: Timeline Puzzle' },
 		tagline: {
@@ -1271,6 +1356,7 @@ export const products: Product[] = [
 		status: 'live',
 		category: 'game',
 		hasLanding: false,
+		releasedOn: '2026-11-25',
 		updatedOn: '2026-12-16',
 		name: { ko: '위 무어', en: 'We Moor' },
 		tagline: {
@@ -1311,6 +1397,7 @@ export const products: Product[] = [
 		status: 'live',
 		category: 'game',
 		hasLanding: false,
+		releasedOn: '2026-12-03',
 		updatedOn: '2026-12-16',
 		name: { ko: '스타갭: 별자리 논리 퍼즐', en: 'Stargap: Star Battle Puzzle' },
 		tagline: {
@@ -1338,5 +1425,234 @@ export const products: Product[] = [
 		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.tankdelta' }],
 		media: { icon: '/products/tankdelta/icon-256.webp' },
 		legal: []
+	},
+	{
+		slug: 'pepper-wars',
+		order: 136,
+		status: 'live',
+		category: 'game',
+		hasLanding: false,
+		releasedOn: '2026-12-27',
+		updatedOn: '2026-12-30',
+		name: { ko: '후추 전쟁: 항해 무역 게임', en: 'Pepper Wars: Sea Trading Game' },
+		tagline: {
+			ko: '싸게 사서 멀리 항해하고 비싸게 파세요. 턴제 해전이 있는 항해 무역 게임.',
+			en: 'Buy low, sail far, sell high. A turn-based sea trading game with naval battles.'
+		},
+		badges: { ko: ['게임'], en: ['Game'] },
+		paid: true,
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.pepperwars' }],
+		media: { icon: '/products/pepper-wars/icon-256.webp' },
+		video: {
+			orientation: 'landscape',
+			youtube: {
+				ko: { id: 'Ty6L6bVWs08' },
+				en: { id: 'wCed5ozna7o' }
+			}
+		},
+		legal: []
+	},
+	{
+		slug: 'cosmic-slime',
+		order: 137,
+		status: 'live',
+		category: 'game',
+		hasLanding: false,
+		releasedOn: '2026-12-23',
+		updatedOn: '2026-12-30',
+		name: { ko: '우주 먹보 슬라임', en: 'Cosmic Slime' },
+		tagline: {
+			ko: '먼지 뭉치부터 우주까지 먹어 치우는 슬라임 키우기. 한 번 구매, 광고 없음.',
+			en: 'Feed one hungry slime until it swallows the universe. Buy once, no ads.'
+		},
+		badges: { ko: ['게임'], en: ['Game'] },
+		paid: true,
+		channels: [
+			{ kind: 'google-play', packageName: 'com.seorilabs.cosmicslime' },
+			{ kind: 'app-store', appId: '6850949835' }
+		],
+		media: { icon: '/products/cosmic-slime/icon-256.webp' },
+		video: {
+			orientation: 'landscape',
+			youtube: {
+				ko: { id: 'SemZgqgFWB4' },
+				en: { id: 'SXdF9eFmQSM' }
+			}
+		},
+		legal: []
+	},
+	{
+		slug: 'dungeon-broker',
+		order: 138,
+		status: 'live',
+		category: 'game',
+		hasLanding: false,
+		releasedOn: '2026-12-23',
+		updatedOn: '2026-12-30',
+		name: { ko: '던전 암상인', en: 'Dungeon Broker' },
+		tagline: {
+			ko: '폭락에 사서 폭등에 팔고, 성기사단을 따돌려 30일 안에 1만 골드를 갚으세요.',
+			en: 'Buy low, sell high, dodge the paladins and repay 10,000 gold in 30 days.'
+		},
+		badges: { ko: ['게임'], en: ['Game'] },
+		paid: true,
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.dungeonbroker' }],
+		media: { icon: '/products/dungeon-broker/icon-256.webp' },
+		video: {
+			orientation: 'landscape',
+			youtube: {
+				ko: { id: 'zJyMF6yd7RI' },
+				en: { id: 'EC1GHUp43rw' }
+			}
+		},
+		legal: []
+	},
+	{
+		slug: 'plant-and-grow',
+		order: 139,
+		status: 'live',
+		category: 'game',
+		hasLanding: false,
+		releasedOn: '2026-12-15',
+		updatedOn: '2026-12-30',
+		name: { ko: '심고, 키워라!', en: 'Plant & Grow!' },
+		tagline: {
+			ko: '작은 화분에서 우주까지, 봉오리에 물을 주고 60종의 작물을 수확하세요.',
+			en: 'Water buds, harvest 60 crops and grow from a windowsill into the cosmos.'
+		},
+		badges: { ko: ['게임'], en: ['Game'] },
+		paid: true,
+		channels: [
+			{ kind: 'google-play', packageName: 'com.seorilabs.plantandgrow' },
+			{ kind: 'app-store', appId: '6846743471' }
+		],
+		media: { icon: '/products/plant-and-grow/icon-256.webp' },
+		video: {
+			orientation: 'landscape',
+			youtube: {
+				ko: { id: 'iHiZj8gC570' },
+				en: { id: 'nb9qAgRcolw' }
+			}
+		},
+		legal: []
+	},
+	{
+		slug: 'infect-everything',
+		order: 140,
+		status: 'live',
+		category: 'game',
+		hasLanding: false,
+		releasedOn: '2026-12-14',
+		updatedOn: '2026-12-30',
+		name: { ko: '모든 것을 감염시켜라', en: 'Infect Everything' },
+		tagline: {
+			ko: 'DNA를 모아 바이러스를 진화시키고 배양 접시에서 우주 끝까지 정복하세요.',
+			en: 'Collect DNA, evolve your virus and conquer the universe in short runs.'
+		},
+		badges: { ko: ['게임'], en: ['Game'] },
+		paid: true,
+		channels: [
+			{ kind: 'google-play', packageName: 'com.seorilabs.infecteverything' },
+			{ kind: 'app-store', appId: '6846707021' }
+		],
+		media: { icon: '/products/infect-everything/icon-256.webp' },
+		video: {
+			orientation: 'portrait',
+			youtube: {
+				ko: { id: '15bljlFVe5c' },
+				en: { id: 'oNBfdi9ZUMQ' }
+			}
+		},
+		legal: []
+	},
+	{
+		slug: 'bakehand',
+		order: 141,
+		status: 'live',
+		category: 'game',
+		hasLanding: false,
+		releasedOn: '2026-12-13',
+		updatedOn: '2026-12-30',
+		name: { ko: '베이크핸드: 디저트 카드 게임', en: 'Bakehand: Dessert Card Game' },
+		tagline: {
+			ko: '한 손으로 즐기는 디저트 카드 로그라이크. 동물 파티시에 60명과 맛 콤보를 구워요.',
+			en: 'A one-handed dessert card roguelike. Bake flavor combos with 60 animal chefs.'
+		},
+		badges: { ko: ['게임'], en: ['Game'] },
+		paid: true,
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.bakehandgame' }],
+		media: { icon: '/products/bakehand/icon-256.webp' },
+		video: {
+			orientation: 'portrait',
+			youtube: {
+				ko: { id: 'M263sK-S05k' },
+				en: { id: 'eSzHm__7fUo' }
+			}
+		},
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/bakehand/privacy/', en: '/en/apps/bakehand/privacy/' },
+				updated: '2026-11-14'
+			}
+		]
+	},
+	{
+		slug: 'betta-raising',
+		order: 142,
+		status: 'live',
+		category: 'game',
+		hasLanding: false,
+		releasedOn: '2026-12-13',
+		updatedOn: '2026-12-30',
+		name: { ko: '베타 아틀리에', en: 'Betta Atelier' },
+		tagline: {
+			ko: '다채로운 베타를 돌보고 번식시키며 나만의 수조를 꾸며 보세요.',
+			en: 'Care for colorful bettas, discover new varieties, and decorate your aquarium.'
+		},
+		badges: { ko: ['게임'], en: ['Game'] },
+		channels: [
+			// 스토어에 등록된 패키지 이름이 seroilabs다.
+			{ kind: 'google-play', packageName: 'com.seroilabs.betta' }
+		],
+		media: { icon: '/products/betta-raising/icon-256.webp' },
+		video: {
+			orientation: 'portrait',
+			youtube: {
+				ko: { id: 'SIHx1Jq7x1I' },
+				en: { id: 'aecDOl4s_xo' }
+			}
+		},
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/betta-raising/privacy/', en: '/en/apps/betta-raising/privacy/' },
+				updated: '2026-12-20'
+			}
+		]
+	},
+	{
+		slug: 'toybox-dispatch',
+		order: 143,
+		status: 'live',
+		category: 'game',
+		hasLanding: false,
+		releasedOn: '2026-12-10',
+		updatedOn: '2026-12-30',
+		name: { ko: '장난감 포장소', en: 'Toybox Dispatch' },
+		tagline: {
+			ko: '선반을 밀어 주문 순서대로 장난감을 포장하는 오프라인 퍼즐 20판.',
+			en: 'Slide the trays and pack the toys in order in 20 offline puzzles.'
+		},
+		badges: { ko: ['게임'], en: ['Game'] },
+		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.toyboxdispatch' }],
+		media: { icon: '/products/toybox-dispatch/icon-256.webp' },
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/toybox-dispatch/privacy/', en: '/en/apps/toybox-dispatch/privacy/' },
+				updated: '2026-12-09'
+			}
+		]
 	}
 ];

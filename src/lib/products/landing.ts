@@ -7,17 +7,6 @@ export type LandingMedia = {
 	height: number;
 };
 
-export type LandingVideo = {
-	youtubeId: string;
-	sectionTitle: string;
-	/** 유튜브에 올린 제목과 설명. */
-	title: string;
-	description: string;
-	/** ISO 날짜. */
-	uploadedOn: string;
-	seconds: number;
-};
-
 /**
  * 본문 섹션은 앱마다 설명 축이 다르다. 게임은 돌봄·교배·도감이고 생활 앱은
  * 기록·공유·알림이다. 구조를 고정하면 두 번째 앱에서 바로 깨지므로 판별 유니온으로 둔다.
@@ -57,8 +46,6 @@ export type AppLanding = {
 	/** 앱별로 반드시 직접 쓴다. 공통 기본값을 두지 않는다. */
 	quickFacts: string[];
 	sections: LandingSection[];
-	/** 유튜브에 전체 공개한 세로 플레이 영상. 영상 검색 결과에 쓰는 구조화 데이터도 여기서 만든다. */
-	video?: LandingVideo;
 	installCtaTitle: string;
 	faq: Array<{ q: string; a: string }>;
 	support: {
