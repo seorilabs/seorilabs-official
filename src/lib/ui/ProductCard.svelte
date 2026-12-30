@@ -8,8 +8,15 @@
 	let {
 		product,
 		locale,
-		placement
-	}: { product: Product; locale: Locale; placement: AnalyticsPlacement } = $props();
+		placement,
+		showFree = false
+	}: {
+		product: Product;
+		locale: Locale;
+		placement: AnalyticsPlacement;
+		/** 무료 게임에도 표시를 붙인다. 유료 표시는 항상 붙는다. */
+		showFree?: boolean;
+	} = $props();
 
 	// 출시 전 제품은 랜딩도 스토어 버튼도 만들지 않는다. 미공개 채널이 원장에 적혀 있어도
 	// 스토어 페이지가 없어 죽은 링크가 되기 때문이다.
@@ -18,6 +25,13 @@
 		isLive && product.hasLanding ? `${locale === 'ko' ? '' : '/en'}/apps/${product.slug}/` : null
 	);
 	const name = $derived(product.name[locale]);
+	const price = $derived(
+		product.paid
+			? { ko: '유료', en: 'Paid' }[locale]
+			: showFree
+				? { ko: '무료', en: 'Free' }[locale]
+				: null
+	);
 </script>
 
 <article data-product={isLive ? product.slug : undefined}>
@@ -25,7 +39,13 @@
 		{#if product.media.icon}
 			<img src={product.media.icon} alt="" width="64" height="64" loading="lazy" />
 		{/if}
-		<span><strong>{name}</strong><span class="tagline">{product.tagline[locale]}</span></span>
+		<span>
+			<strong>{name}</strong>
+			<span class="tagline">
+				{#if price}<span class="price">{price}</span>{/if}
+				{product.tagline[locale]}
+			</span>
+		</span>
 	{/snippet}
 	{#if isLive}
 		<details>
@@ -103,6 +123,15 @@
 		color: var(--c-muted);
 		line-height: 1.5;
 		margin-top: 5px;
+	}
+	.price {
+		margin-right: 3px;
+		padding: 1px 7px;
+		border-radius: 6px;
+		background: #e3f0f1;
+		color: var(--c-accent-strong);
+		font-size: 0.78rem;
+		font-weight: 700;
 	}
 	details[open] strong,
 	.preview strong {

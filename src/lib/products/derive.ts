@@ -1,5 +1,5 @@
 import { products } from '$lib/products/registry';
-import type { LegalDocRef, Product } from '$lib/products/types';
+import type { LegalDocRef, Product, ProductVideo } from '$lib/products/types';
 
 const byOrder = (a: Product, b: Product) => a.order - b.order;
 
@@ -19,6 +19,18 @@ export const upcomingProducts: Product[] = products
 export const landingProducts: Product[] = liveProducts.filter((product) => product.hasLanding);
 
 export const landingSlugs: Set<string> = new Set(landingProducts.map((product) => product.slug));
+
+/** 플레이 영상이 있는 제품. 홈의 진열장과 영상 줄이 함께 쓴다. */
+export type VideoProduct = Product & { video: ProductVideo };
+export const videoProducts: VideoProduct[] = liveProducts.filter(
+	(product): product is VideoProduct => product.video !== undefined
+);
+
+/** 최근에 출시한 게임. 같은 날 나온 게임은 목록 순서를 따른다. */
+export const newGames: Product[] = liveProducts
+	.filter((product) => product.category === 'game' && product.releasedOn)
+	.sort((a, b) => b.releasedOn!.localeCompare(a.releasedOn!))
+	.slice(0, 9);
 
 export function productBySlug(slug: string): Product | undefined {
 	return products.find((product) => product.slug === slug);
