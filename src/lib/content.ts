@@ -202,7 +202,7 @@ type HomeContent = {
 		webGame: string;
 		saju: { name: string; action: string };
 	};
-	videos: { title: string; watch: string; close: string; more: string };
+	videos: { title: string; single: string; watch: string; close: string; more: string };
 	arcade: { title: string; all: string; fromGames: string };
 	newGames: { title: string; all: string };
 	rail: { previous: string; next: string };
@@ -233,7 +233,13 @@ export const content: Record<Locale, HomeContent> = {
 			webGame: '웹게임',
 			saju: { name: '운글', action: '내 사주 읽기' }
 		},
-		videos: { title: '플레이 영상', watch: '영상 보기', close: '닫기', more: '게임 자세히 보기' },
+		videos: {
+			title: '플레이 영상',
+			single: '플레이 영상',
+			watch: '영상 보기',
+			close: '닫기',
+			more: '게임 자세히 보기'
+		},
 		arcade: {
 			title: '설치 없이 바로 하는 웹게임',
 			all: 'Seori Arcade 전체 보기',
@@ -269,7 +275,13 @@ export const content: Record<Locale, HomeContent> = {
 			webGame: 'Web game',
 			saju: { name: 'Ungeul, Korean only', action: 'Read my saju' }
 		},
-		videos: { title: 'Gameplay videos', watch: 'Watch', close: 'Close', more: 'About this game' },
+		videos: {
+			title: 'Gameplay videos',
+			single: 'Gameplay video',
+			watch: 'Watch',
+			close: 'Close',
+			more: 'About this game'
+		},
 		arcade: {
 			title: 'Web games, nothing to install',
 			all: 'See all on Seori Arcade',

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { ArrowLeft, Mail } from '@lucide/svelte';
+	import { tick } from 'svelte';
 	import { trackContactClick } from '$lib/analytics';
 	import { content, site, type Locale } from '$lib/content';
 	import { LEGAL_DOC_KIND_LABEL } from '$lib/legal/docs';
@@ -53,6 +54,12 @@
 	const videoProduct = $derived(videoProducts.find(({ slug }) => slug === product.slug));
 	const video = $derived(videoProduct?.video.youtube[locale]);
 	let playing = $state(false);
+	let player = $state<HTMLDivElement>();
+	async function play() {
+		playing = true;
+		await tick();
+		player?.querySelector('iframe')?.focus();
+	}
 
 	const videoSchema = $derived(
 		video?.details && {
@@ -146,8 +153,12 @@
 
 		{#if videoProduct && video}
 			<section class="section" id="video" aria-labelledby="video-title">
-				<h2 id="video-title">{content[locale].videos.title}</h2>
-				<div class="video" class:portrait={videoProduct.video.orientation === 'portrait'}>
+				<h2 id="video-title">{content[locale].videos.single}</h2>
+				<div
+					bind:this={player}
+					class="video"
+					class:portrait={videoProduct.video.orientation === 'portrait'}
+				>
 					{#if playing}
 						<YouTubeFrame id={video.id} title={video.details?.title ?? product.name[locale]} />
 					{:else}
@@ -155,7 +166,7 @@
 							product={videoProduct}
 							{locale}
 							label={content[locale].videos.watch}
-							onplay={() => (playing = true)}
+							onplay={play}
 						/>
 					{/if}
 				</div>

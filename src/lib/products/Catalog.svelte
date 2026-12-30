@@ -52,14 +52,23 @@
 						)
 				)
 	);
+	// '웹게임'이나 '아케이드'처럼 묶음을 찾는 말에는 전부 보여 준다.
+	const arcadeWords = [
+		content.ko.arcade.title,
+		content.en.arcade.title,
+		'Seori Arcade',
+		'아케이드'
+	];
 	const webGames = $derived(
 		category
 			? []
-			: arcadeGames.filter(({ name, description }) =>
-					[...Object.values(name), ...Object.values(description)].some((text) =>
-						normalize(text).includes(term)
+			: arcadeWords.some((text) => normalize(text).includes(term))
+				? arcadeGames
+				: arcadeGames.filter(({ name, description }) =>
+						[...Object.values(name), ...Object.values(description)].some((text) =>
+							normalize(text).includes(term)
+						)
 					)
-				)
 	);
 	const categories: ProductCategory[] = ['app', 'game'];
 	const groups = $derived(
@@ -75,6 +84,7 @@
 							p.name.en,
 							p.tagline.ko,
 							p.tagline.en,
+							p.paid ? '유료 paid' : '',
 							p.description?.[locale] ?? ''
 						].some((v) => normalize(v).includes(term))
 				);
@@ -393,6 +403,11 @@
 		outline: none;
 		color: inherit;
 	}
+	/* WebKit 기본색은 흰 바탕에서 읽기 어렵다. */
+	input::placeholder {
+		color: var(--c-muted);
+		opacity: 1;
+	}
 	input::-webkit-search-cancel-button {
 		display: none;
 	}
@@ -661,9 +676,13 @@
 		#new .grid > :global(:nth-child(n + 5)) {
 			display: none;
 		}
-		/* 가로 영상 옆에 다음 영상이 조금 보이는 높이. */
+		/* 세로 칸은 이름이 끊기지 않는 폭을 지키고, 가로 칸은 다음 영상이 조금 보이게 줄인다. */
 		.clip {
-			--h: min(190px, 46vw);
+			--h: 190px;
+		}
+		.clip.landscape {
+			width: min(84vw, 338px);
+			aspect-ratio: auto;
 		}
 		/* 좁은 세로 칸은 이름이 먼저다. 영상이라는 안내는 이름 위에 있다. */
 		.clip.portrait :global(.caption svg) {

@@ -18,6 +18,12 @@
 	const c = $derived(content[locale].rail);
 
 	let list: HTMLUListElement;
+
+	/** 키보드로 옮겨 온 칸이 일부만 보이면 전부 보이게 민다. */
+	function reveal({ target }: FocusEvent) {
+		if (target instanceof HTMLElement && target.matches(':focus-visible'))
+			target.closest('li')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+	}
 	const move = (direction: number) =>
 		list.scrollBy({
 			left: direction * list.clientWidth * 0.8,
@@ -37,7 +43,7 @@
 		</button>
 	</div>
 </div>
-<ul bind:this={list}>{@render children()}</ul>
+<ul bind:this={list} onfocusin={reveal}>{@render children()}</ul>
 
 <style>
 	.heading {

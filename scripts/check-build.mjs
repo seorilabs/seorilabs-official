@@ -6,6 +6,7 @@
  * 이 스크립트가 그 사각지대를 메운다.
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { arcadeGames } from '../src/lib/arcade.ts';
 import { products } from '../src/lib/products/registry.ts';
 import { join, relative } from 'node:path';
 
@@ -102,16 +103,19 @@ for (const prefix of ['', '/en']) {
 	const expectedVideos = products
 		.filter((p) => p.status === 'live' && p.video)
 		.map((p) => p.video.youtube[lang].id);
-	if (videos.length !== 11 || [...videos].sort().join() !== [...expectedVideos].sort().join())
+	if (!videos.length || [...videos].sort().join() !== [...expectedVideos].sort().join())
 		errors.push(`${prefix}/: 플레이 영상이 원장과 다릅니다 -> ${videos.length}편`);
 	// 영상은 누른 뒤에만 불러온다. 정적 HTML에 유튜브 주소로 가는 요청이 있으면 안 된다.
 	if (/<(?:iframe|img|video|source|link)\b[^>]*(?:youtube|ytimg)/.test(home))
 		errors.push(`${prefix}/: 누르기 전에 유튜브를 불러옵니다`);
 
-	const arcade = section('arcade');
 	const play = `https://game.seorilabs.com${prefix ? '' : '/ko'}/play/`;
-	if (count(arcade, new RegExp(`href="${play}[a-z-]+/"`, 'g')) !== 10)
-		errors.push(`${prefix}/: 웹게임 링크가 10개가 아닙니다`);
+	const webGames = Array.from(
+		section('arcade').matchAll(/href="([^"]+\/play\/[^"]+)"/g),
+		(m) => m[1]
+	);
+	if (webGames.join() !== arcadeGames.map(({ id }) => `${play}${id}/`).join())
+		errors.push(`${prefix}/: 웹게임 링크가 목록과 다릅니다 -> ${webGames.length}개`);
 	for (const [, src] of homeMain.matchAll(/(?:src|poster)="(\/[^"]+)"/g))
 		if (!existsSync(join(buildDir, src))) errors.push(`${prefix}/: 파일이 없습니다 -> ${src}`);
 

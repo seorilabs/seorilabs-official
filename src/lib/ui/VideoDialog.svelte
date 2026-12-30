@@ -85,6 +85,11 @@
 	.portrait {
 		width: min(94vw, max(300px, calc(66svh * 9 / 16 + 36px)));
 	}
+	/* 뒤 화면이 함께 움직이지 않게 한다. 스크롤바 자리는 남겨 배치가 밀리지 않는다. */
+	:global(html:has(dialog[open])) {
+		overflow: hidden;
+		scrollbar-gutter: stable;
+	}
 	dialog::backdrop {
 		background: rgba(8, 20, 26, 0.72);
 	}
