@@ -684,6 +684,10 @@
 			width: min(84vw, 338px);
 			aspect-ratio: auto;
 		}
+		/* 폭이 모자라면 제목이 있는 왼쪽을 남긴다. */
+		.clip.landscape :global(img) {
+			object-position: left;
+		}
 		/* 좁은 세로 칸은 이름이 먼저다. 영상이라는 안내는 이름 위에 있다. */
 		.clip.portrait :global(.caption svg) {
 			display: none;

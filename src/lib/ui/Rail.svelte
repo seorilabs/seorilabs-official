@@ -19,10 +19,13 @@
 
 	let list: HTMLUListElement;
 
-	/** 키보드로 옮겨 온 칸이 일부만 보이면 전부 보이게 민다. */
+	/** 키보드로 옮겨 온 칸이 일부만 보이면 밀어 준다. 줄이 붙는 자리와 같은 시작점에 맞춘다. */
 	function reveal({ target }: FocusEvent) {
-		if (target instanceof HTMLElement && target.matches(':focus-visible'))
-			target.closest('li')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+		if (!(target instanceof HTMLElement) || !target.matches(':focus-visible')) return;
+		const item = target.getBoundingClientRect();
+		const view = list.getBoundingClientRect();
+		if (item.left < view.left || item.right > view.right)
+			target.closest('li')?.scrollIntoView({ block: 'nearest', inline: 'start' });
 	}
 	const move = (direction: number) =>
 		list.scrollBy({
