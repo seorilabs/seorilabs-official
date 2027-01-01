@@ -163,12 +163,16 @@ export const products: Product[] = [
 		order: 4,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-10-17',
+		hasLanding: true,
+		updatedOn: '2027-01-01',
 		name: { ko: '행복 농장 타이쿤', en: 'Happy Farm Tycoon' },
 		tagline: {
 			ko: '작물을 심고 수확하며 농장을 확장하는 방치형 농장 게임',
 			en: 'Plant, harvest, research, and expand your idle farm.'
+		},
+		description: {
+			ko: '50골드로 시작해 구역과 연구, 요리, 졸업으로 이어지는 방치형 농장 게임. 작물 47종을 키우고 자리를 비운 동안에도 수익을 모읍니다.',
+			en: 'An idle farm that grows from 50 gold to a chain of farms, with 47 crops, research, cooking, and income while you are away.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -181,16 +185,25 @@ export const products: Product[] = [
 	},
 	{
 		slug: 'spiritgate-defenders',
-		searchAliases: ['혼문: 픽셀 디펜스 RPG', 'Spiritgate: Pixel Defense RPG'],
+		searchAliases: [
+			'혼문: 픽셀 디펜스 RPG',
+			'Spiritgate: Pixel Defense RPG',
+			'영혼의 문 디펜스',
+			'Spiritgate Defenders'
+		],
 		order: 5,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-09-11',
-		name: { ko: '영혼의 문 디펜스', en: 'Spiritgate Defenders' },
+		hasLanding: true,
+		updatedOn: '2027-01-01',
+		name: { ko: '혼문: 픽셀 디펜스 RPG', en: 'Spiritgate: Pixel Defense RPG' },
 		tagline: {
-			ko: '몰려오는 요괴에 맞서 마지막 산문을 지키는 영웅 성장 웨이브 디펜스 RPG',
-			en: 'Grow a hero build and defend the last gate through 23 relentless waves.'
+			ko: '다섯 영웅과 나만의 성장 빌드로 마지막 관문을 지키는 픽셀 디펜스 RPG',
+			en: 'Build one of five heroes and defend the last gate in a pixel defense RPG.'
+		},
+		description: {
+			ko: '영웅 한 명이 관문 하나를 지키는 픽셀 디펜스 RPG. 준비 시간에 장비를 조합하고 보스 공격을 피하며 23웨이브를 버팁니다.',
+			en: 'A pixel defense RPG with one hero and one gate. Craft gear between waves, dodge boss attacks, and last 23 waves.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -243,12 +256,16 @@ export const products: Product[] = [
 		order: 7,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-12-25',
+		hasLanding: true,
+		updatedOn: '2027-01-01',
 		name: { ko: '조물조물: 만물 합치기 퍼즐', en: 'Little Wonders: Merge Puzzle' },
 		tagline: {
-			ko: '밀가루에 물을 더하면 반죽이 돼요. 여기에 불을 더하면? 800가지 조합으로 섬을 채워 보세요.',
-			en: 'Mix flour and water to make dough. What comes next? Try 800 combinations.'
+			ko: '원소를 조합해 클레이 섬을 키우는 합치기 퍼즐. 220가지 원소와 800가지 조합법을 찾아보세요.',
+			en: 'Combine elements and craft 220 clay items. A merge puzzle with 800 recipes.'
+		},
+		description: {
+			ko: '물, 불, 흙, 바람, 씨앗을 겹쳐 원소 220종을 찾는 아이용 합치기 퍼즐. 찾은 것이 클레이 섬에 하나씩 나타납니다.',
+			en: 'A merge puzzle for children: combine water, fire, soil, wind, and a seed into 220 elements and watch a clay island fill up.'
 		},
 		badges: { ko: ['게임', '아동 대상'], en: ['Game', 'For kids'] },
 		channels: [
@@ -260,8 +277,26 @@ export const products: Product[] = [
 		video: {
 			orientation: 'portrait',
 			youtube: {
-				ko: { id: 'p7hBLsUHWGY' },
-				en: { id: 'L7Om2hhl2wI' }
+				ko: {
+					id: 'p7hBLsUHWGY',
+					details: {
+						title: '조물조물: 만물 합치기 퍼즐 – 두 재료로 키우는 클레이 섬',
+						description:
+							'밀가루에 물을 더하면 반죽, 반죽을 구우면 빵이 돼요. 두 재료를 겹쳐 클레이 원소 220종과 조합법 800가지를 찾아보세요. 발견할수록 섬의 풍경이 바뀝니다. 실제 게임 화면을 녹화한 소개 영상입니다.',
+						uploadedOn: '2026-12-25',
+						seconds: 30
+					}
+				},
+				en: {
+					id: 'L7Om2hhl2wI',
+					details: {
+						title: 'Little Wonders: Merge Puzzle – Build a clay island in pairs',
+						description:
+							'Mix flour and water to make dough, then bake it into bread. Drag two pieces together to find 220 clay elements and 800 recipes, and watch your island change as you discover more. Recorded from the actual game.',
+						uploadedOn: '2026-12-25',
+						seconds: 30
+					}
+				}
 			}
 		},
 		legal: [
@@ -280,15 +315,20 @@ export const products: Product[] = [
 	},
 	{
 		slug: 'foam-party',
+		searchAliases: ['버블버블 거품 세차', 'Foam Party'],
 		order: 8,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-10-17',
+		hasLanding: true,
+		updatedOn: '2027-01-01',
 		name: { ko: '버블 버블 거품 세차', en: 'Bubble Bubble Foam Party' },
 		tagline: {
 			ko: '물, 비누, 스펀지와 바람으로 자동차를 씻는 캐주얼 세차 게임',
 			en: 'Wash messy cars with water, soap, air, and sponge tools in quick casual levels.'
+		},
+		description: {
+			ko: '오물 8종에 맞는 도구와 순서를 골라 차를 씻는 세차 게임. 콤보를 이으면 별과 코인이 늘어납니다.',
+			en: 'A car wash game where each of 8 kinds of dirt needs the right tool in the right order, and quick combos earn more stars.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -301,15 +341,20 @@ export const products: Product[] = [
 	},
 	{
 		slug: 'lucid-chess',
+		searchAliases: ['루시드 체스', 'Lucid Chess'],
 		order: 9,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-10-24',
-		name: { ko: '루시드 체스', en: 'Lucid Chess' },
+		hasLanding: true,
+		updatedOn: '2027-01-01',
+		name: { ko: '루시드 체스: AI 대국과 복기', en: 'Lucid Chess: AI & Move Hints' },
 		tagline: {
-			ko: '루시드 렌즈로 후보 수를 보며 AI와 두는 체스',
-			en: 'Play chess against AI with Lucid Lens move hints.'
+			ko: '다섯 AI 라이벌과 대국하고, 일일 퍼즐을 풀고, 저장한 기보를 복기하세요.',
+			en: 'Play chess against five AI rivals, solve daily puzzles, and review your moves.'
+		},
+		description: {
+			ko: '다섯 단계 AI와 체스를 두고, 대국이 끝나면 수마다 평가를 보며 복기하는 게임입니다. 하루 한 문제 전술 퍼즐과 엔드게임 연습도 들어 있습니다.',
+			en: 'Play chess against five AI levels, then review every move after the game. It also has a daily tactic and simple endgame drills.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -363,13 +408,17 @@ export const products: Product[] = [
 		order: 11,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-09-25',
-		updatedOn: '2026-09-25',
+		updatedOn: '2027-01-01',
 		name: { ko: '삼국지 풍운록', en: 'Lord Ledger' },
 		tagline: {
-			ko: '46개 도시와 226명의 장수로 천하를 경영하는 정통 가로형 역사 전략 게임',
-			en: 'Rule 46 cities and 226 officers in a landscape Three Kingdoms strategy game.'
+			ko: '46개 도시와 226명의 장수. 내정·외교·전투로 완성하는 나만의 삼국지',
+			en: 'Command 226 officers. Govern, negotiate and conquer 46 cities.'
+		},
+		description: {
+			ko: '46개 도시와 장수 226명을 한 달에 한 번씩 움직이는 삼국지 전략 게임. 내정과 외교, 공성전과 일기토를 전체 무료로 즐깁니다.',
+			en: 'A turn-based Three Kingdoms strategy game played month by month, with 46 cities, 226 officers, sieges and duels. Free in full.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -500,16 +549,21 @@ export const products: Product[] = [
 	},
 	{
 		slug: 'reascend',
+		searchAliases: ['리어센드', 'Reascend'],
 		order: 100,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-10-01',
-		updatedOn: '2026-10-17',
-		name: { ko: '리어센드', en: 'Reascend' },
+		updatedOn: '2027-01-01',
+		name: { ko: '리어센드: 방치형 탑 등반 RPG', en: 'Reascend: Idle Tower RPG' },
 		tagline: {
 			ko: '방치형 탑 등반 RPG. 회귀할 때마다 한 헌터의 이야기가 한 장씩 쌓인다.',
-			en: 'Idle tower RPG. Every regression is a new chapter of one hunter\u2019s climb.'
+			en: "Idle tower RPG. Every regression opens another chapter of one hunter's climb."
+		},
+		description: {
+			ko: '1층으로 돌아갈 때마다 영구 강화가 쌓이는 성인용 방치형 탑 등반 RPG. 회귀할 때마다 제우스, 오딘, 라 가운데 성좌를 고릅니다.',
+			en: 'An idle tower RPG for adults in which every return to floor one buys permanent power. Choose Zeus, Odin, or Ra for each new climb.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -605,12 +659,16 @@ export const products: Product[] = [
 		order: 104,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-11-10',
+		hasLanding: true,
+		updatedOn: '2027-01-01',
 		name: { ko: '소금과 나침반: 항해 교역 모험', en: 'Salt & Compass: Sailing Trade' },
 		tagline: {
 			ko: '가챠 없는 항해 교역 모험. 바람을 읽고 항로를 골라 교역하며 손그림 세계지도를 채우세요',
 			en: 'A no-gacha age-of-sail trading adventure. Read the wind and fill the world map.'
+		},
+		description: {
+			ko: '교역, 발견, 해전으로 얻은 명성을 모아 갈 수 있는 바다를 넓히는 항해 교역 게임입니다. 같은 항로를 되풀이하면 이익이 줄어 새 길을 찾게 됩니다.',
+			en: 'A sailing trade game in which fame from commerce, discovery and battle opens the next sea. Repeating one route pays less each time, so you keep looking for new ones.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -699,12 +757,16 @@ export const products: Product[] = [
 		order: 106,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-10-17',
+		hasLanding: true,
+		updatedOn: '2027-01-01',
 		name: { ko: '마켓팝: 매치3 퍼즐', en: 'Market Pop: Match-3 Puzzle' },
 		tagline: {
 			ko: '재료를 맞춰 주문을 완성하고, 콤보로 골목상점을 되살리세요',
 			en: 'Match ingredients, fill orders, and bring the market back to life.'
+		},
+		description: {
+			ko: '재료를 맞춰 가게 주문서를 채우는 매치3 퍼즐. 스테이지 50개를 시간제한 없이 이동 횟수만으로 풉니다.',
+			en: 'A match-3 puzzle about filling market orders. 50 stages, a limited number of moves, and no timer.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -755,12 +817,16 @@ export const products: Product[] = [
 		order: 108,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-11-21',
+		hasLanding: true,
+		updatedOn: '2027-01-01',
 		name: { ko: 'Gather Puzzle', en: 'Gather Puzzle' },
 		tagline: {
 			ko: '흩어진 숲 친구들을 한 무리로 모으고 나만의 작은 숲을 꾸며요.',
 			en: 'Bring forest friends together and decorate your own little woodland.'
+		},
+		description: {
+			ko: '옆 칸끼리 자리를 바꿔 흩어진 숲 친구를 종류별로 한 무리로 잇는 퍼즐. 1,000판을 시간제한 없이 풉니다.',
+			en: 'A puzzle about swapping neighbours until every kind of forest friend is joined in one group, across 1,000 untimed stages.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.gatherpuzzle' }],
@@ -778,13 +844,17 @@ export const products: Product[] = [
 		order: 110,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-12-01',
-		updatedOn: '2026-12-16',
+		updatedOn: '2027-01-01',
 		name: { ko: '타이탄스트라이드: 코어 디펜스', en: 'Titanstride: Core Defense' },
 		tagline: {
 			ko: '릴을 돌려 영웅을 모으고, 배치와 합성으로 몰려오는 기계를 막아 도시를 지키세요.',
 			en: 'Spin for heroes, merge your squad and hold the line against the machines.'
+		},
+		description: {
+			ko: '릴을 돌려 나온 영웅을 길목과 고지대에 세워 기계 군단을 막는 3D 타워 디펜스. 캠페인 40단계와 일일 도전, 무한 방어가 있습니다.',
+			en: 'A 3D tower defense game where reels decide which heroes you get and you decide where they stand. Includes 40 stages, a daily challenge, and endless defense.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.slotdefense' }],
@@ -802,13 +872,17 @@ export const products: Product[] = [
 		order: 109,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-11-25',
-		updatedOn: '2026-12-16',
+		updatedOn: '2027-01-01',
 		name: { ko: 'Titanstride', en: 'Titanstride' },
 		tagline: {
 			ko: '게이트를 골라 부대를 키우세요. 120단계 캠페인과 무기 12종, 무한 방어에 도전합니다.',
 			en: 'Lead your squad through gates. Unlock 12 weapons across a 120-stage campaign.'
+		},
+		description: {
+			ko: '병사 분대를 좌우로 끌어 숫자 게이트를 지나며 기계 군단과 싸우는 3D 슈팅. 120단계 캠페인과 무한 방어를 결제 없이 플레이합니다.',
+			en: 'A 3D shooter about steering a squad through number gates and into machine hordes. It has 120 stages and endless defense, with nothing to buy.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.titanstride.android' }],
@@ -826,8 +900,8 @@ export const products: Product[] = [
 		order: 112,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-11-21',
+		hasLanding: true,
+		updatedOn: '2027-01-01',
 		name: {
 			ko: 'My Little Parasite',
 			en: 'My Little Parasite'
@@ -835,6 +909,10 @@ export const products: Product[] = [
 		tagline: {
 			ko: '화면 틈에 찾아온 작은 픽셀 친구와 교감하고, 떠난 뒤에도 다시 만나세요.',
 			en: 'Meet a pixel companion, share little moments, and welcome it back.'
+		},
+		description: {
+			ko: '화면 틈에 사는 픽셀 생물과 현실 시간으로 5일에서 7일을 함께 보내는 돌보기 게임입니다. 며칠 쉬어도 죽지 않고, 떠난 뒤에도 도감에서 다시 초대할 수 있습니다.',
+			en: 'A virtual pet game about sharing five to seven real days with a pixel creature in your screen. It never dies while you are away, and you can invite it back from the album after it leaves.'
 		},
 		badges: {
 			ko: ['게임'],
@@ -920,13 +998,17 @@ export const products: Product[] = [
 		order: 114,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-11-21',
-		updatedOn: '2026-11-21',
+		updatedOn: '2027-01-01',
 		name: { ko: 'Spiritgate: Riftfall', en: 'Spiritgate: Riftfall' },
 		tagline: {
 			ko: '밤의 관문에서 살아남고 무기를 진화시키세요. 혼문 봉인의 위험은 직접 선택합니다.',
 			en: 'Survive the night, evolve your weapons and choose the risk of sealing the rift.'
+		},
+		description: {
+			ko: '영웅을 한 손으로 끌어 움직이며 10분을 버티는 생존 액션. 무기와 보조 장비를 짝지어 진화시키고 9분에 나오는 보스를 잡습니다.',
+			en: 'A survival action game in ten-minute runs. Move with one thumb, pair weapons with supports to evolve them, and face a boss at nine minutes.'
 		},
 		badges: { ko: ['게임', '광고 없음'], en: ['Game', 'No ads'] },
 		channels: [
@@ -941,13 +1023,17 @@ export const products: Product[] = [
 		order: 115,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-11-13',
-		updatedOn: '2026-11-21',
+		updatedOn: '2027-01-01',
 		name: { ko: '오늘도 도전자', en: 'Today Challenger' },
 		tagline: {
 			ko: '자동 격투를 지켜보고, 6개 핵심 능력을 무료로 다시 배분해 라이벌에 도전하세요.',
 			en: 'Watch automatic fights, reshape 6 core stats, and challenge comic rivals.'
+		},
+		description: {
+			ko: '저절로 벌어지는 싸움을 보고 여섯 능력을 무료로 다시 나누는 격투 게임. 하루 열 번째에는 사연 있는 라이벌이 기다립니다.',
+			en: 'An auto-battling fighter about fixing your build. Watch the bout, move points between six stats for free and face a rival every tenth fight.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -962,12 +1048,16 @@ export const products: Product[] = [
 		order: 116,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-11-21',
+		hasLanding: true,
+		updatedOn: '2027-01-01',
 		name: { ko: '한 수 장기', en: 'Janggi: One Move' },
 		tagline: {
 			ko: '원목 장기판에서 AI와 한 수씩. 이동 안내, 힌트, 무르기와 기보 재생을 제공해요.',
 			en: 'Learn Janggi one move at a time, with offline computer play and game replays.'
+		},
+		description: {
+			ko: '광고 없이 컴퓨터와 일대일로 두는 장기입니다. 기물이 갈 수 있는 자리를 표시해 주고, 둔 판은 기보로 다시 넘겨 볼 수 있습니다.',
+			en: 'Play Janggi, or Korean chess, against the computer with no ads. Legal moves are marked on the board and every game can be replayed.'
 		},
 		badges: { ko: ['게임', '광고 없음'], en: ['Game', 'No ads'] },
 		channels: [{ kind: 'google-play', packageName: 'com.seoleeapps.jangi' }],
@@ -995,12 +1085,16 @@ export const products: Product[] = [
 		order: 117,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-11-21',
+		hasLanding: true,
+		updatedOn: '2027-01-01',
 		name: { ko: '몬스터 파티: 자동 전투 던전', en: 'Monster Party: Auto Battle RPG' },
 		tagline: {
 			ko: '인앱 결제 없음. 몬스터 파티를 꾸려 끝없는 던전을 자동 전투로 내려가는 수집 RPG',
 			en: 'No in-app purchases. Build a monster party and auto-battle down endless floors'
+		},
+		description: {
+			ko: '몬스터 셋의 순서와 작전을 정하면 스스로 싸우는 자동 전투 던전 RPG. 네 지역 120층을 내려가며 16종을 모읍니다.',
+			en: 'An auto battle dungeon RPG decided by the order and tactics of three monsters. Collect 16 of them across 120 floors in four zones.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [{ kind: 'google-play', packageName: 'com.seoleeapps.monsterparty' }],
@@ -1018,13 +1112,17 @@ export const products: Product[] = [
 		order: 118,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-11-21',
+		hasLanding: true,
+		updatedOn: '2027-01-01',
 		// Google Play는 한국어 등록명만 제공한다.
 		name: { ko: '내 새끼 대학 보내기', en: 'Keeum' },
 		tagline: {
 			ko: '아이의 속도를 살피며, 대학 입시까지 함께 자라는 그림책 육성 게임',
 			en: 'A picture book nurturing game that grows alongside your child all the way to college entrance exams while monitoring their pace'
+		},
+		description: {
+			ko: '네 살부터 입시까지 48개월을 한 달씩 계획하는 한국어 육성 게임. 기질에 맞는 공부법과 아이의 마음을 살피며 40가지 결말을 만납니다.',
+			en: 'A Korean-language parenting sim. Plan 48 months from age four to college applications and reach one of 40 endings.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.keeum' }],
@@ -1095,13 +1193,17 @@ export const products: Product[] = [
 		order: 121,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
-		updatedOn: '2026-11-21',
+		hasLanding: true,
+		updatedOn: '2027-01-01',
 		// Google Play는 한국어 등록명만 제공한다.
 		name: { ko: '왕립 아카데미: 수련생 육성', en: 'Royal Academy: Raising Trainees' },
 		tagline: {
 			ko: '수련생과 배우고 일하고 숲을 탐험하며, 익숙해지면 자동 진행으로 키우는 픽셀 육성 게임',
 			en: 'A pixel raising game where you study, work, and explore the forest with a trainee, then grow through auto-progress.'
+		},
+		description: {
+			ko: '처음에는 활동을 직접 고르고, 자동 진행을 켜면 수련생이 정해 준 방향에 맞춰 수업과 일, 원정을 스스로 고르는 도트 육성 게임. 광고와 결제 없이 오프라인으로 즐기며 한국어만 지원합니다.',
+			en: 'A Korean-language pixel raising sim. Run the first activities yourself, then switch on auto-run and the trainee picks lessons, jobs and expeditions. No ads, no purchases, offline.'
 		},
 		badges: { ko: ['게임', '광고 없음'], en: ['Game', 'No ads'] },
 		channels: [{ kind: 'google-play', packageName: 'com.seoleeapps.princesstycoon' }],
@@ -1113,13 +1215,17 @@ export const products: Product[] = [
 		order: 122,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-11-22',
-		updatedOn: '2026-11-22',
+		updatedOn: '2027-01-01',
 		name: { ko: '끼리끼리: 연상 카드 퍼즐', en: 'Four Alike: Card Group Puzzle' },
 		tagline: {
 			ko: '숨은 공통점으로 카드 네 장을 묶어 보세요. 뒤집힌 카드를 열어 판을 비우는 퍼즐',
 			en: 'Find four cards that belong together. Flip hidden cards and clear the table.'
+		},
+		description: {
+			ko: '그림 카드 열여섯 장에서 공통점이 있는 네 장씩을 찾아 묶는 퍼즐입니다. 스테이지 600개와 하루 한 판의 일일 도전이 있습니다.',
+			en: 'A puzzle about finding four picture cards that share a hidden category. It has 600 stages and one shared board each day.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -1239,13 +1345,17 @@ export const products: Product[] = [
 		order: 127,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-11-22',
-		updatedOn: '2026-12-16',
+		updatedOn: '2027-01-01',
 		name: { ko: '모먼트 아틀라스: 시대의 우체국', en: 'Moment Atlas: Timeline Puzzle' },
 		tagline: {
 			ko: '역사 속 사건을 시간순으로 배달하고, 매일 새 연표를 완성해 우표를 모으세요.',
 			en: 'Sort history into a timeline, play a daily puzzle and collect event stamps.'
+		},
+		description: {
+			ko: '역사 사건 카드를 연표의 알맞은 틈에 끼워 넣는 퍼즐입니다. 매일 모두가 같은 여덟 장을 풀고, 만난 사건은 우표 도감에 모읍니다.',
+			en: 'A puzzle about slotting historical events into a timeline. Everyone gets the same eight cards each day, and the events you meet fill a stamp album.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [{ kind: 'google-play', packageName: 'com.seoleeapps.momentatlas' }],
@@ -1355,13 +1465,17 @@ export const products: Product[] = [
 		order: 132,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-11-25',
-		updatedOn: '2026-12-16',
+		updatedOn: '2027-01-01',
 		name: { ko: '위 무어', en: 'We Moor' },
 		tagline: {
 			ko: '작업장을 짓고 배로 교역하며, 스물네 이웃과 항구 마을을 가꾸세요.',
 			en: 'Rebuild a harbor, trade by sea, and make room for your neighbors.'
+		},
+		description: {
+			ko: '재목장 하나로 시작해 물건을 만들고 배로 여섯 교역항과 거래하며 이웃 24명을 맞는 3D 항구 마을 게임. 이야기 여섯 장이 무료입니다.',
+			en: 'Rebuild a 3D harbor town from a single timber yard, trade with six ports and welcome 24 neighbors. All six story chapters are free.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.wemoor.android' }],
@@ -1396,13 +1510,17 @@ export const products: Product[] = [
 		order: 134,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-12-03',
-		updatedOn: '2026-12-16',
+		updatedOn: '2027-01-01',
 		name: { ko: '스타갭: 별자리 논리 퍼즐', en: 'Stargap: Star Battle Puzzle' },
 		tagline: {
 			ko: '계정·구독 없는 완전 오프라인 데일리 Star Battle·Two Not Touch 논리 퍼즐.',
 			en: 'Offline daily Star Battle & Two Not Touch logic puzzles with smart logic hints.'
+		},
+		description: {
+			ko: '가로줄과 세로줄, 구역마다 정해진 수의 별을 서로 닿지 않게 놓는 논리 퍼즐입니다. 매일 한 판이 나오고 연습 판은 원하는 만큼 만들 수 있습니다.',
+			en: 'A logic puzzle about placing stars in every row, column, and region without letting any touch. There is one daily grid plus unlimited practice.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.stargap' }],
@@ -1431,13 +1549,17 @@ export const products: Product[] = [
 		order: 136,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-12-27',
-		updatedOn: '2026-12-30',
+		updatedOn: '2027-01-01',
 		name: { ko: '후추 전쟁: 항해 무역 게임', en: 'Pepper Wars: Sea Trading Game' },
 		tagline: {
 			ko: '싸게 사서 멀리 항해하고 비싸게 파세요. 턴제 해전이 있는 항해 무역 게임.',
 			en: 'Buy low, sail far, sell high. A turn-based sea trading game with naval battles.'
+		},
+		description: {
+			ko: '빚을 안고 출항해 정해진 날짜 안에 목표를 채우는 턴제 무역 게임입니다. 목표가 다른 여섯 항해를 차례로 깨고 자유 항해를 엽니다.',
+			en: 'A turn-based trading game where each voyage starts in debt and ends on a fixed day. Six voyages with different goals lead to a free voyage.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		paid: true,
@@ -1446,8 +1568,26 @@ export const products: Product[] = [
 		video: {
 			orientation: 'landscape',
 			youtube: {
-				ko: { id: 'Ty6L6bVWs08' },
-				en: { id: 'wCed5ozna7o' }
+				ko: {
+					id: 'Ty6L6bVWs08',
+					details: {
+						title: '후추 전쟁 – 16세기 바다의 교역과 턴제 해전',
+						description:
+							'싸게 사서 멀리 항해하고 비싸게 파는 턴제 항해 무역 게임입니다. 항로를 직접 정하고, 해적과 싸우거나 협상하며, 향신료 항구를 손에 넣으세요. 한 번 사면 인터넷 없이 즐길 수 있고 광고가 없습니다.',
+						uploadedOn: '2026-12-28',
+						seconds: 28
+					}
+				},
+				en: {
+					id: 'wCed5ozna7o',
+					details: {
+						title: 'Pepper Wars – Sea trading and naval battles in the 16th century',
+						description:
+							'Buy low, sail far and sell high in a turn-based sea trading game. Plot your own routes, fight or bribe your way past pirates and take over the spice ports. Buy once, play offline, no ads.',
+						uploadedOn: '2026-12-28',
+						seconds: 28
+					}
+				}
 			}
 		},
 		legal: []
@@ -1457,13 +1597,17 @@ export const products: Product[] = [
 		order: 137,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-12-23',
-		updatedOn: '2026-12-30',
+		updatedOn: '2027-01-01',
 		name: { ko: '우주 먹보 슬라임', en: 'Cosmic Slime' },
 		tagline: {
 			ko: '먼지 뭉치부터 우주까지 먹어 치우는 슬라임 키우기. 한 번 구매, 광고 없음.',
 			en: 'Feed one hungry slime until it swallows the universe. Buy once, no ads.'
+		},
+		description: {
+			ko: '몸무게를 내고 설비를 사며 먼지 뭉치부터 우주까지 먹어 치우는 슬라임 키우기 게임입니다. 스스로 터져 처음으로 돌아가는 임계 분열과 규칙 하나를 지키는 특별 식단 6종이 있습니다.',
+			en: 'An incremental game in which a slime pays for gear with its own weight on the way from dust to the universe. Burst to start over stronger, or take on six diets with one strict rule each.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		paid: true,
@@ -1475,8 +1619,26 @@ export const products: Product[] = [
 		video: {
 			orientation: 'landscape',
 			youtube: {
-				ko: { id: 'SemZgqgFWB4' },
-				en: { id: 'SXdF9eFmQSM' }
+				ko: {
+					id: 'SemZgqgFWB4',
+					details: {
+						title: '우주 먹보 슬라임 – 부스러기부터 우주까지 먹는 클리커',
+						description:
+							'연구실 책상 위 먼지 뭉치에서 시작합니다. 배고픈 슬라임 한 마리를 먹이고 키워 도시와 행성, 마지막에는 우주까지 삼켜 보세요.',
+						uploadedOn: '2026-12-25',
+						seconds: 28
+					}
+				},
+				en: {
+					id: 'SXdF9eFmQSM',
+					details: {
+						title: 'Cosmic Slime – Eat crumbs, then the cosmos',
+						description:
+							'It starts with a dust bunny on a lab desk. Keep feeding one hungry slime until it swallows cities, planets and the whole universe.',
+						uploadedOn: '2026-12-25',
+						seconds: 28
+					}
+				}
 			}
 		},
 		legal: []
@@ -1486,13 +1648,17 @@ export const products: Product[] = [
 		order: 138,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-12-23',
-		updatedOn: '2026-12-30',
+		updatedOn: '2027-01-01',
 		name: { ko: '던전 암상인', en: 'Dungeon Broker' },
 		tagline: {
 			ko: '폭락에 사서 폭등에 팔고, 성기사단을 따돌려 30일 안에 1만 골드를 갚으세요.',
 			en: 'Buy low, sell high, dodge the paladins and repay 10,000 gold in 30 days.'
+		},
+		description: {
+			ko: '하루 10%씩 불어나는 빚을 30일 안에 갚는 판타지 암거래 게임입니다. 여섯 구역의 시세와 검문 확률을 보고 무엇을 들고 움직일지 정합니다.',
+			en: 'A fantasy smuggling game about clearing a debt that grows 10% a day within 30 days. Read six districts and the odds of an inspection, then decide what to carry.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		paid: true,
@@ -1501,8 +1667,26 @@ export const products: Product[] = [
 		video: {
 			orientation: 'landscape',
 			youtube: {
-				ko: { id: 'zJyMF6yd7RI' },
-				en: { id: 'EC1GHUp43rw' }
+				ko: {
+					id: 'zJyMF6yd7RI',
+					details: {
+						title: '던전 암상인 – 30일 안에 1만 골드를 갚아라',
+						description:
+							'폭락에 사서 폭등에 팔고 성기사단을 따돌리는 판타지 암시장 거래 게임. 한 번 구매하면 광고 없이 오프라인으로 즐깁니다.',
+						uploadedOn: '2026-12-25',
+						seconds: 28
+					}
+				},
+				en: {
+					id: 'EC1GHUp43rw',
+					details: {
+						title: 'Dungeon Broker – 30 days to repay 10,000 gold',
+						description:
+							'Buy low, sell high and dodge the paladins in a fantasy black market trading game. Buy once, play offline, no ads.',
+						uploadedOn: '2026-12-25',
+						seconds: 28
+					}
+				}
 			}
 		},
 		legal: []
@@ -1512,13 +1696,17 @@ export const products: Product[] = [
 		order: 139,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-12-15',
-		updatedOn: '2026-12-30',
+		updatedOn: '2027-01-01',
 		name: { ko: '심고, 키워라!', en: 'Plant & Grow!' },
 		tagline: {
 			ko: '작은 화분에서 우주까지, 봉오리에 물을 주고 60종의 작물을 수확하세요.',
 			en: 'Water buds, harvest 60 crops and grow from a windowsill into the cosmos.'
+		},
+		description: {
+			ko: '가로 화면에서 몇 초 동안 봉오리에 물을 주고, 모은 힘으로 낫을 한 번 휘둘러 작물 60종을 차례로 베는 키우기 게임입니다. 새싹 무에서 시작해 우주만 한 나무까지 도전합니다.',
+			en: 'A landscape farming game where you water buds for a few seconds and then cut through as many of 60 crops as one swing allows, from a radish to a tree the size of the universe.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		paid: true,
@@ -1530,8 +1718,24 @@ export const products: Product[] = [
 		video: {
 			orientation: 'landscape',
 			youtube: {
-				ko: { id: 'iHiZj8gC570' },
-				en: { id: 'nb9qAgRcolw' }
+				ko: {
+					id: 'iHiZj8gC570',
+					details: {
+						title: '심고, 키워라! | 화분에서 우주까지 키우는 농장',
+						description: '작은 화분에서 우주까지, 봉오리에 물을 주고 60종의 작물을 수확하세요.',
+						uploadedOn: '2026-12-27',
+						seconds: 29
+					}
+				},
+				en: {
+					id: 'nb9qAgRcolw',
+					details: {
+						title: 'Plant & Grow! | Grow a garden across space',
+						description: 'Water buds, harvest 60 crops and grow from a windowsill into the cosmos.',
+						uploadedOn: '2026-12-27',
+						seconds: 29
+					}
+				}
 			}
 		},
 		legal: []
@@ -1541,13 +1745,17 @@ export const products: Product[] = [
 		order: 140,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-12-14',
-		updatedOn: '2026-12-30',
+		updatedOn: '2027-01-01',
 		name: { ko: '모든 것을 감염시켜라', en: 'Infect Everything' },
 		tagline: {
 			ko: 'DNA를 모아 바이러스를 진화시키고 배양 접시에서 우주 끝까지 정복하세요.',
 			en: 'Collect DNA, evolve your virus and conquer the universe in short runs.'
+		},
+		description: {
+			ko: '10초 동안 모은 DNA의 종류와 양으로 숙주 30종을 차례로 정복하는 바이러스 키우기 게임입니다. 한 계통에 집중할지 여러 계통을 섞을지에 따라 같은 힘으로도 도착하는 곳이 달라집니다.',
+			en: 'A virus game of ten-second runs in which the kind of DNA you gather decides how many of 30 hosts fall. Focus on one family for a tough boss or mix several for a longer chain.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		paid: true,
@@ -1559,8 +1767,24 @@ export const products: Product[] = [
 		video: {
 			orientation: 'portrait',
 			youtube: {
-				ko: { id: '15bljlFVe5c' },
-				en: { id: 'oNBfdi9ZUMQ' }
+				ko: {
+					id: '15bljlFVe5c',
+					details: {
+						title: '모든 것을 감염시켜라 | 공식 플레이 영상',
+						description: 'DNA를 모아 바이러스를 진화시키고 배양 접시에서 우주 끝까지 정복하세요.',
+						uploadedOn: '2026-12-25',
+						seconds: 30
+					}
+				},
+				en: {
+					id: 'oNBfdi9ZUMQ',
+					details: {
+						title: 'Infect Everything | Official Gameplay Trailer',
+						description: 'Collect DNA, evolve your virus and conquer the universe in short runs.',
+						uploadedOn: '2026-12-25',
+						seconds: 30
+					}
+				}
 			}
 		},
 		legal: []
@@ -1570,13 +1794,17 @@ export const products: Product[] = [
 		order: 141,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-12-13',
-		updatedOn: '2026-12-30',
+		updatedOn: '2027-01-01',
 		name: { ko: '베이크핸드: 디저트 카드 게임', en: 'Bakehand: Dessert Card Game' },
 		tagline: {
 			ko: '한 손으로 즐기는 디저트 카드 로그라이크. 동물 파티시에 60명과 맛 콤보를 구워요.',
 			en: 'A one-handed dessert card roguelike. Bake flavor combos with 60 animal chefs.'
+		},
+		description: {
+			ko: '재료 카드로 디저트 콤보를 만들고 파티시에의 순서를 정해 점수를 키우는 카드 게임입니다. 사흘에 한 번 까다로운 주문이 오고 10일째 축제로 끝납니다.',
+			en: 'A card game about baking dessert combos and lining up chefs so their bonuses multiply. Awkward orders arrive every third day and a festival closes day 10.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		paid: true,
@@ -1585,8 +1813,26 @@ export const products: Product[] = [
 		video: {
 			orientation: 'portrait',
 			youtube: {
-				ko: { id: 'M263sK-S05k' },
-				en: { id: 'eSzHm__7fUo' }
+				ko: {
+					id: 'M263sK-S05k',
+					details: {
+						title: '베이크핸드 – 플레이 영상',
+						description:
+							'베이크핸드는 한 손으로 즐기는 디저트 카드 로그라이크입니다. 재료 카드를 최대 네 장 골라 11가지 콤보를 굽고, 동물 파티시에 60명을 줄 세워 점수를 키워 보세요. 한 번 구매로 끝나고 광고가 없으며 오프라인으로 플레이할 수 있습니다.',
+						uploadedOn: '2026-12-25',
+						seconds: 33
+					}
+				},
+				en: {
+					id: 'eSzHm__7fUo',
+					details: {
+						title: 'Bakehand – Gameplay Trailer',
+						description:
+							'Bakehand is a one-handed dessert card roguelike. Pick up to four ingredient cards, bake one of 11 combos, and line up 60 animal pâtissiers to raise the score. One purchase, no ads, fully offline.',
+						uploadedOn: '2026-12-25',
+						seconds: 33
+					}
+				}
 			}
 		},
 		legal: [
@@ -1602,13 +1848,17 @@ export const products: Product[] = [
 		order: 142,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-12-13',
-		updatedOn: '2026-12-30',
+		updatedOn: '2027-01-01',
 		name: { ko: '베타 아틀리에', en: 'Betta Atelier' },
 		tagline: {
 			ko: '다채로운 베타를 돌보고 번식시키며 나만의 수조를 꾸며 보세요.',
 			en: 'Care for colorful bettas, discover new varieties, and decorate your aquarium.'
+		},
+		description: {
+			ko: '베타를 돌보고 짝지어 꼬리와 색이 이어지는 새끼를 얻고 20품종 도감을 채우는 수조 게임입니다. 확률형 소환이 있으며 확률을 공개합니다.',
+			en: 'An aquarium game about caring for bettas, pairing them and recording 20 varieties as tails and colors pass to the young. It includes random summons with published odds.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -1619,8 +1869,26 @@ export const products: Product[] = [
 		video: {
 			orientation: 'portrait',
 			youtube: {
-				ko: { id: 'SIHx1Jq7x1I' },
-				en: { id: 'aecDOl4s_xo' }
+				ko: {
+					id: 'SIHx1Jq7x1I',
+					details: {
+						title: '베타 아틀리에 플레이 영상',
+						description:
+							'베타를 돌보고, 새로운 빛깔을 번식하고, 살아 있는 수조를 꾸며요. 영상은 모두 게임 안에서 촬영했어요.',
+						uploadedOn: '2026-12-24',
+						seconds: 29
+					}
+				},
+				en: {
+					id: 'aecDOl4s_xo',
+					details: {
+						title: 'Betta Atelier Gameplay',
+						description:
+							'Care for bettas, breed new colors, and decorate a living aquarium. Everything in this video was captured in the game.',
+						uploadedOn: '2026-12-24',
+						seconds: 29
+					}
+				}
 			}
 		},
 		legal: [
@@ -1636,13 +1904,17 @@ export const products: Product[] = [
 		order: 143,
 		status: 'live',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
 		releasedOn: '2026-12-10',
-		updatedOn: '2026-12-30',
+		updatedOn: '2027-01-01',
 		name: { ko: '장난감 포장소', en: 'Toybox Dispatch' },
 		tagline: {
-			ko: '선반을 밀어 주문 순서대로 장난감을 포장하는 오프라인 퍼즐 20판.',
-			en: 'Slide the trays and pack the toys in order in 20 offline puzzles.'
+			ko: '선반을 밀어 주문 순서대로 장난감을 포장하는 오프라인 퍼즐 40판.',
+			en: 'Slide the trays and pack the toys in order in 40 offline puzzles.'
+		},
+		description: {
+			ko: '선반 세 줄에서 머그와 별, 공을 하나씩 꺼내 주문 순서대로 포장하는 40판 퍼즐입니다. 임시 칸이 두 개뿐이라 몇 수 앞을 읽어야 합니다.',
+			en: 'A 40-level puzzle about taking mugs, stars, and balls off three trays and packing them in order. With only two holding slots, you need to read a few moves ahead.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [{ kind: 'google-play', packageName: 'com.seorilabs.toyboxdispatch' }],

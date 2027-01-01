@@ -7,5 +7,6 @@
 	locale="ko"
 	content={odomarkPrivacyContent.ko}
 	docKind="privacy"
+	productSlug="odomark"
 	documentPaths={odomarkPrivacyPaths}
 />

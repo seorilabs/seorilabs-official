@@ -7,6 +7,7 @@
 	locale="ko"
 	content={parasiteSupport.ko}
 	docKind="support"
+	productSlug="my-little-parasite"
 	documentPaths={[
 		{ key: 'ko', path: '/apps/my-little-parasite/support/' },
 		{ key: 'en', path: '/en/apps/my-little-parasite/support/' }

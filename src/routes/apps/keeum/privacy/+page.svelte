@@ -7,6 +7,7 @@
 	locale="ko"
 	content={keeumPrivacyContent.ko}
 	docKind="privacy"
+	productSlug="keeum"
 	documentPaths={[
 		{ key: 'ko', path: '/apps/keeum/privacy/' },
 		{ key: 'en', path: '/en/apps/keeum/privacy/' }

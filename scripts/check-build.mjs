@@ -293,18 +293,11 @@ if (existsSync(sitemapPath)) {
 	}
 }
 
-// 2026-12-23-product-landings에서 추가한 제품 상세. 화면, 질문, 광고와 결제 안내를 갖추고
-// 제품끼리 같은 문단을 쓰지 않아야 한다.
-const LANDING_SLUGS = [
-	'baby-feeding-logger',
-	'match-picture',
-	'lucid-reversi',
-	'crossword-puzzle',
-	'bloomhand',
-	'malang',
-	'vernhald',
-	'odomark'
-];
+// 제품 상세는 화면, 질문, 광고와 결제 안내를 갖추고 제품끼리 같은 문단을 쓰지 않아야 한다.
+// 머지 함대는 이 기준보다 먼저 만들어 화면이 JPG 두 장이다. 화면을 새로 넣으면 예외를 지운다.
+const LANDING_SLUGS = products
+	.filter((item) => item.hasLanding && item.slug !== 'merge-armada')
+	.map((item) => item.slug);
 
 /** WebP 파일 머리에서 실제 가로와 세로를 읽는다. 손실 압축(VP8)만 쓴다. */
 function webpSize(file) {

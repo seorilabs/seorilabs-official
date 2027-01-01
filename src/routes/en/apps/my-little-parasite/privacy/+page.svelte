@@ -7,6 +7,7 @@
 	locale="en"
 	content={parasitePrivacy.en}
 	docKind="privacy"
+	productSlug="my-little-parasite"
 	documentPaths={[
 		{ key: 'ko', path: '/apps/my-little-parasite/privacy/' },
 		{ key: 'en', path: '/en/apps/my-little-parasite/privacy/' }

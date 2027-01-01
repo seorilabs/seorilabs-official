@@ -4,7 +4,7 @@
 	import { trackContactClick } from '$lib/analytics';
 	import { content, site, type Locale } from '$lib/content';
 	import { LEGAL_DOC_KIND_LABEL } from '$lib/legal/docs';
-	import { appLandings } from '$lib/products/landings';
+	import type { AppLandingSet } from '$lib/products/landing';
 	import { channelUrl } from '$lib/products/storeLinks';
 	import type { Product } from '$lib/products/types';
 	import { breadcrumbSchema, ORGANIZATION_ID } from '$lib/seo/jsonld';
@@ -18,9 +18,10 @@
 	import { catalogLink, homeHref } from '$lib/ui/nav';
 	import { videoProducts } from './derive';
 
-	let { product, locale }: { product: Product; locale: Locale } = $props();
+	let { product, landing, locale }: { product: Product; landing: AppLandingSet; locale: Locale } =
+		$props();
 
-	const c = $derived(appLandings[product.slug][locale]);
+	const c = $derived(landing[locale]);
 	const prefix = $derived(locale === 'ko' ? '' : '/en');
 	const path = $derived(`${prefix}/apps/${product.slug}/`);
 	const otherPath = $derived(`${locale === 'ko' ? '/en' : ''}/apps/${product.slug}/`);
@@ -48,7 +49,8 @@
 		...(installUrls.length > 0 ? { installUrl: installUrls } : {}),
 		...(product.releasedOn ? { datePublished: product.releasedOn } : {}),
 		publisher: { '@id': ORGANIZATION_ID },
-		offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }
+		// 유료 제품의 가격은 스토어에서 바뀌므로 원장에 적지 않는다. 틀린 값을 알리지 않게 비워 둔다.
+		...(product.paid ? {} : { offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' } })
 	});
 
 	const videoProduct = $derived(videoProducts.find(({ slug }) => slug === product.slug));
@@ -96,7 +98,7 @@
 		{ hreflang: 'ko-KR', path: `/apps/${product.slug}/` },
 		{ hreflang: 'en', path: `/en/apps/${product.slug}/` }
 	]}
-	xDefaultPath={`${appLandings[product.slug].defaultLocale === 'en' ? '/en' : ''}/apps/${product.slug}/`}
+	xDefaultPath={`${landing.defaultLocale === 'en' ? '/en' : ''}/apps/${product.slug}/`}
 	image={ogImage(
 		product.media.ogImage?.[locale] ??
 			`/og/${product.category}s${locale === 'ko' ? '' : '-en'}-1200x630.png`,
@@ -202,7 +204,11 @@
 				{/if}
 
 				{#if section.kind !== 'policy' && section.kind !== 'changelog' && section.media}
-					<div class="shots" class:single={section.media.length === 1}>
+					<div
+						class="shots"
+						class:single={section.media.length === 1}
+						class:wide={section.media.every(({ width, height }) => width > height)}
+					>
 						{#each section.media as media (media.src)}
 							<img
 								src={media.src}
@@ -323,6 +329,7 @@
 		font-weight: 800;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
+		word-break: keep-all;
 	}
 
 	h1 {
@@ -331,6 +338,7 @@
 		font-size: 2.3rem;
 		line-height: 1.16;
 		word-break: keep-all;
+		text-wrap: balance;
 	}
 
 	.lead {
@@ -370,6 +378,7 @@
 		font-size: 1.54rem;
 		line-height: 1.3;
 		word-break: keep-all;
+		text-wrap: balance;
 	}
 
 	.version {
@@ -437,6 +446,15 @@
 		margin-top: 28px;
 	}
 
+	.shots.wide {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+	}
+
+	/* 가로 화면이 홀수 장이면 마지막 장을 한 줄로 펴서 빈칸을 남기지 않는다. */
+	.shots.wide img:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+
 	.shots img {
 		width: 100%;
 		height: auto;
@@ -458,8 +476,8 @@
 		aspect-ratio: 9 / 16;
 	}
 
-	.pixel-art .app-icon,
-	.pixel-art .shots img {
+	/* 화면 사진은 줄여서 보여 주므로 뺀다. 픽셀 방식으로 줄이면 글자 획이 빠진다. */
+	.pixel-art .app-icon {
 		image-rendering: pixelated;
 	}
 
@@ -475,6 +493,7 @@
 		color: var(--c-text-strong);
 		font-size: 1.4rem;
 		word-break: keep-all;
+		text-wrap: balance;
 	}
 
 	.faq {
@@ -559,6 +578,10 @@
 		.shots {
 			grid-template-columns: 1fr;
 			max-width: 300px;
+		}
+
+		.shots.wide {
+			max-width: none;
 		}
 	}
 </style>

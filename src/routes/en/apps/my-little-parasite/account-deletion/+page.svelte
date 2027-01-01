@@ -7,6 +7,7 @@
 	locale="en"
 	content={parasiteDeletion.en}
 	docKind="account-deletion"
+	productSlug="my-little-parasite"
 	documentPaths={[
 		{ key: 'ko', path: '/apps/my-little-parasite/account-deletion/' },
 		{ key: 'en', path: '/en/apps/my-little-parasite/account-deletion/' }

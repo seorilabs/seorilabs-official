@@ -8,3 +8,4 @@
 | 2026-12-23 | [제품 상세 페이지 8개 추가](2026-12-23-product-landings/design.md)                   | [#180](https://github.com/seorilabs/seorilabs-official/issues/180) |
 | 2026-12-30 | [공식 홈을 포털로 개편](2026-12-30-home-portal/design.md)                            | [#189](https://github.com/seorilabs/seorilabs-official/issues/189) |
 | 2026-12-30 | [웹사이트 분석 동의를 유럽 방문자에게만 묻기](2026-12-30-analytics-region/design.md) | [#191](https://github.com/seorilabs/seorilabs-official/issues/191) |
+| 2027-01-01 | [게임 제품 페이지 31개 추가](2027-01-01-game-landings/design.md)                     | [#194](https://github.com/seorilabs/seorilabs-official/issues/194) |

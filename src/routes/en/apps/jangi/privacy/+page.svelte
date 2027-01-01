@@ -7,6 +7,7 @@
 	locale="en"
 	content={hansuJanggiPrivacyContent.en}
 	docKind="privacy"
+	productSlug="jangi"
 	documentPaths={[
 		{ key: 'ko', path: '/apps/jangi/privacy/' },
 		{ key: 'en', path: '/en/apps/jangi/privacy/' }

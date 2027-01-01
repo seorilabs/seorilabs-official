@@ -10,5 +10,6 @@
 	locale="en"
 	content={toyboxDispatchPrivacyContent.en}
 	docKind="privacy"
+	productSlug="toybox-dispatch"
 	documentPaths={toyboxDispatchPrivacyPaths}
 />
