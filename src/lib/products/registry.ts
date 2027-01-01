@@ -1202,8 +1202,8 @@ export const products: Product[] = [
 			en: 'A pixel raising game where you study, work, and explore the forest with a trainee, then grow through auto-progress.'
 		},
 		description: {
-			ko: '방향과 한도만 정해 주면 수련생이 수업과 일, 원정을 스스로 고르는 도트 육성 게임. 광고와 결제 없이 오프라인으로 즐기며 한국어만 지원합니다.',
-			en: 'A Korean-language pixel raising sim. Set a direction and limits, and the trainee picks lessons, jobs and expeditions. No ads, no purchases, offline.'
+			ko: '처음에는 활동을 직접 고르고, 자동 진행을 켜면 수련생이 정해 준 방향에 맞춰 수업과 일, 원정을 스스로 고르는 도트 육성 게임. 광고와 결제 없이 오프라인으로 즐기며 한국어만 지원합니다.',
+			en: 'A Korean-language pixel raising sim. Run the first activities yourself, then switch on auto-run and the trainee picks lessons, jobs and expeditions. No ads, no purchases, offline.'
 		},
 		badges: { ko: ['게임', '광고 없음'], en: ['Game', 'No ads'] },
 		channels: [{ kind: 'google-play', packageName: 'com.seoleeapps.princesstycoon' }],

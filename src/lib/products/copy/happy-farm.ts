@@ -295,7 +295,7 @@ export const happyFarmLanding: AppLandingSet = {
 			},
 			{
 				q: 'Why does my screen look different from the pictures here?',
-				a: 'Version 1.14.0 moved Shop, Missions, Cooking, and the other menus to a tab bar at the bottom. These pictures were taken earlier, when the buttons sat near the top. The fields, crops, and numbers read the same way.'
+				a: 'In the current game, Shop, Missions, Production, and Cooking sit in a tab bar at the bottom. These pictures were taken earlier, when the buttons sat near the top. The fields, crops, and numbers read the same way.'
 			}
 		],
 		support: landingSupport.en

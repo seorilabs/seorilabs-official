@@ -42,7 +42,10 @@ export const spiritgateRiftfallLanding: AppLandingSet = {
 						'03-seal',
 						'봉인 도전 안내에 12마리 중 0마리 처치와 남은 시간 56초가 표시된 전투 장면'
 					),
-					shot('04-boss', '9분에 무너진 광장에 나타난 공성 악마와 붉은 경고 범위')
+					shot(
+						'04-boss',
+						'9분에 무너진 광장에서 공성 악마가 나타났다는 보스 출현 안내와 붉은 경고 범위'
+					)
 				]
 			},
 			{

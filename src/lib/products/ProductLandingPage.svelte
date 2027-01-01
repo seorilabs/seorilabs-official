@@ -329,6 +329,7 @@
 		font-weight: 800;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
+		word-break: keep-all;
 	}
 
 	h1 {
@@ -492,6 +493,7 @@
 		color: var(--c-text-strong);
 		font-size: 1.4rem;
 		word-break: keep-all;
+		text-wrap: balance;
 	}
 
 	.faq {

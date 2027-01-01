@@ -80,12 +80,12 @@ export const alleyMarketMatchLanding: AppLandingSet = {
 						body: '상자는 바로 옆 칸에서 재료가 사라질 때 부서집니다. 21번부터 섞여 나오는 쇠띠 상자는 두 번 맞혀야 합니다.'
 					},
 					{
-						title: '12번 스테이지, 끈',
-						body: '끈에 묶인 재료는 그 재료를 직접 맞춰야 풀립니다. 처음 맞출 때는 끈만 풀리고 재료는 주문에 들어가지 않습니다.'
-					},
-					{
 						title: '11번 스테이지, 빵',
 						body: '여섯 번째 재료인 빵이 섞여 나오고 13번에서 처음 주문에 들어갑니다. 13번부터는 가운데나 모서리에 빈칸이 뚫린 판도 있어 이어 맞추기가 까다로워집니다.'
+					},
+					{
+						title: '12번 스테이지, 끈',
+						body: '끈에 묶인 재료는 그 재료를 직접 맞춰야 풀립니다. 처음 맞출 때는 끈만 풀리고 재료는 주문에 들어가지 않습니다.'
 					},
 					{
 						title: '31번 스테이지, 기다리는 손님',
@@ -211,12 +211,12 @@ export const alleyMarketMatchLanding: AppLandingSet = {
 						body: 'A crate breaks when something clears right beside it. From stage 21, some have metal bands and take two hits.'
 					},
 					{
-						title: 'Stage 12: locks',
-						body: 'A tied-up ingredient has to be part of a match itself. That first match only removes the tie, and the ingredient does not count toward your order yet.'
-					},
-					{
 						title: 'Stage 11: bread',
 						body: 'A sixth ingredient joins the mix, and stage 13 is the first to order it. Boards with gaps in the middle or corners also start at 13, which makes long lines harder to set up.'
+					},
+					{
+						title: 'Stage 12: locks',
+						body: 'A tied-up ingredient has to be part of a match itself. That first match only removes the tie, and the ingredient does not count toward your order yet.'
 					},
 					{
 						title: 'Stage 31: a queue',

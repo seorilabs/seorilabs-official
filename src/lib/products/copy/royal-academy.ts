@@ -12,7 +12,7 @@ export const royalAcademyLanding: AppLandingSet = {
 	ko: {
 		metaTitle: '왕립 아카데미: 수련생 육성 - 광고 없는 도트 육성 게임',
 		metaDescription:
-			'수련생이 스스로 수업과 아르바이트를 고르고 플레이어는 성장 방향과 지킬 선을 정하는 도트 육성 게임입니다. 28일 시즌마다 칭호를 받으며, 광고와 결제가 없고 오프라인에서도 즐깁니다.',
+			'처음에는 활동을 직접 고르고, 자동 진행을 켜면 수련생이 성장 방향에 맞춰 수업과 아르바이트를 스스로 고르는 도트 육성 게임입니다. 28일 시즌마다 칭호를 받으며, 광고와 결제가 없고 오프라인에서도 즐깁니다.',
 		kicker: '맡기고 지켜보는 도트 육성 게임',
 		title: '왕립 아카데미: 수련생 육성',
 		lead: '처음에는 활동을 직접 골라 익히고, 자동 진행을 켜면 방향만 정해 주어도 되는 육성 게임입니다. 수련생은 정해 준 방향과 지갑 사정, 피로를 따져 다음 활동을 고르고 그 이유도 알려 줍니다.',
@@ -149,7 +149,7 @@ export const royalAcademyLanding: AppLandingSet = {
 	en: {
 		metaTitle: 'Royal Academy: Raising Trainees - Korean pixel raising sim',
 		metaDescription:
-			'A pixel raising sim in Korean only. Set a growth direction and limits, and your trainee picks lessons, jobs and trips alone. No ads or purchases, works offline.',
+			'A pixel raising sim in Korean only. Run the first activities yourself, then let auto-run pick lessons, jobs and trips. No ads or purchases, works offline.',
 		kicker: 'Korean-language pixel raising sim',
 		title: 'Royal Academy: Raising Trainees (왕립 아카데미)',
 		lead: 'All text in this game is Korean, and there is no language setting. In English the name would be Royal Academy: Raising Trainees. You run the first activities by hand. Once you pick a direction and switch on auto-run, your adult trainee chooses each lesson, job or break and tells you why.',
