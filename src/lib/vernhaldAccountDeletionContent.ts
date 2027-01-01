@@ -3,60 +3,67 @@ import type { LegalPageContent } from '$lib/legalContent';
 
 export const vernhaldAccountDeletionContent: Record<'ko' | 'en', LegalPageContent> = {
 	ko: {
-		title: '베른할드 연대기 리그 데이터 삭제',
+		title: '베른할드 연대기 데이터 삭제',
 		description:
-			'베른할드 연대기의 익명 리그 식별자와 서버에 저장된 데이터를 삭제 요청하는 방법입니다.',
+			'베른할드 연대기의 기기 내 데이터를 지우고 분석 데이터 삭제를 요청하는 방법입니다.',
 		kicker: 'Vernhald Chronicles Data Deletion',
-		lastUpdated: '2026년 10월 7일',
+		lastUpdated: '2027년 1월 1일',
 		intro:
-			'베른할드 연대기는 Seori Labs가 제공하며, 선택형 리그는 익명 인증 식별자로 덱과 경기 기록을 관리합니다.',
+			'베른할드 연대기는 Seori Labs가 제공합니다. 이용자 계정을 만들지 않으며 서버에 이용자 데이터를 보관하지 않습니다.',
 		sections: [
 			{
-				title: '웹에서 삭제 요청',
+				title: '기기에 저장된 데이터',
 				body: [
-					`${site.email}로 제목에 베른할드 연대기 리그 데이터 삭제 요청이라고 적어 보내 주세요.`,
-					'본문에 사용 기기, 최근 리그 참가 시점, 표시된 평점 등 본인 확인에 필요한 최소 정보만 적어 주세요. 비밀번호, 인증 토큰, 구매 토큰이나 결제 영수증은 보내지 마세요.',
-					'타인의 데이터 삭제를 막기 위해 최소한의 본인 확인 절차를 안내하고, 확인 후 삭제 결과를 회신합니다.'
+					'도전과 무한모드의 진행, 기록과 설정은 기기에만 저장됩니다. 앱을 삭제하면 함께 지워지며 되돌릴 수 없습니다.'
 				]
 			},
 			{
-				title: '삭제 요청 범위',
+				title: '이용 통계와 오류 보고',
 				body: [
-					'익명 인증 식별자와 연결된 이용자 문서, 준비판·제출 기록, 덱·등록·참가 기록, 구매 권한 연결과 개인 리그 기록을 삭제하도록 요청할 수 있습니다. 부정 이용 방지와 법적 보관 의무에 필요한 최소 거래 원장은 해당 필요 기간 동안 별도로 보관할 수 있습니다. 공동 경기 기록과 재생 자료에 포함된 본인 정보도 삭제하거나 이용자 연결을 제거합니다. 상대 이용자의 기록은 삭제하지 않습니다.',
-					'리그 참가 해제와 7일 참가 기간 만료는 새 경기 편성을 중단할 뿐 데이터를 삭제하지 않습니다. 앱 삭제도 서버 데이터 삭제 요청을 대신하지 않습니다.',
-					'기기 내 도전·무한모드 진행과 설정은 앱을 삭제하면 지워집니다. Google Play·App Store의 구매 내역과 각 제공자가 별도 처리하는 광고 데이터는 각 제공자의 삭제 절차를 따릅니다.'
+					'설정의 “사용 통계”와 “오류 보고”를 끄면 그 뒤로는 보내지 않습니다.',
+					`이미 보낸 데이터의 삭제를 요청하려면 ${site.email}로 제목에 베른할드 연대기 데이터 삭제 요청이라고 적어 보내 주세요. 사용 기기와 대략적인 이용 기간을 적어 주시면 확인할 수 있는 범위를 안내하고 처리 결과를 회신합니다. 비밀번호나 결제 영수증은 보내지 마세요.`
+				]
+			},
+			{
+				title: '종료한 정기 리그와 인앱 구매',
+				body: [
+					'이전 버전의 정기 리그와 구매 확인에 쓰던 익명 식별자, 덱과 경기 기록, 구매 권한 연결은 2027년 1월 1일에 서버에서 모두 삭제했습니다. 따로 요청하지 않아도 됩니다.',
+					'Google Play와 App Store의 구매 내역, 광고 제공자가 처리하는 데이터는 각 제공자의 삭제 절차를 따릅니다.'
 				]
 			}
 		],
-		footerNote: '삭제 요청의 본인 확인과 처리 결과 안내에 필요한 최소한의 정보만 사용합니다.'
+		footerNote: '삭제 요청을 확인하고 결과를 안내하는 데 필요한 최소한의 정보만 사용합니다.'
 	},
 	en: {
-		title: 'Vernhald Chronicles League Data Deletion',
+		title: 'Vernhald Chronicles Data Deletion',
 		description:
-			'How to request deletion of your anonymous league identifier and server-stored data.',
+			'How to remove on-device data from Vernhald Chronicles and request deletion of analytics data.',
 		kicker: 'Vernhald Chronicles Data Deletion',
-		lastUpdated: '7 October 2026',
+		lastUpdated: '1 January 2027',
 		intro:
-			'Vernhald Chronicles is provided by Seori Labs. Its optional league uses an anonymous authentication identifier to manage decks and match records.',
+			'Vernhald Chronicles is provided by Seori Labs. It does not create user accounts, and we do not keep player data on a server.',
 		sections: [
 			{
-				title: 'Request deletion online',
+				title: 'Data on your device',
 				body: [
-					`Email ${site.email} with the subject Vernhald Chronicles League Data Deletion Request.`,
-					'Include only minimal verification details such as your device, approximate date of recent participation, and displayed rating. Do not send passwords, authentication tokens, purchase tokens or payment receipts.',
-					'We will guide you through minimal ownership verification to protect other players and reply after processing your request.'
+					'Challenge and Endless progress, records and settings are stored only on your device. Uninstalling the app deletes them, and they cannot be restored.'
 				]
 			},
 			{
-				title: 'Deletion scope',
+				title: 'Usage statistics and crash reports',
 				body: [
-					'You can request deletion of your anonymous authentication identity and linked user documents, preparation and submission records, decks, registration and participation records, entitlement links and personal league records. Minimal transaction records needed for fraud prevention or legal retention may be retained separately for the required period. Your information in shared match records and replays will be deleted or disconnected from your identity. Other players’ records are not deleted.',
-					'Leaving the league or expiry of the seven-day participation period stops new matchmaking but does not delete data. Uninstalling the app does not replace a request to delete server data.',
-					'On-device Challenge and Endless saves and settings are deleted when you uninstall. Google Play and App Store purchase history and advertising data processed separately by their providers follow the respective provider’s deletion process.'
+					'Turn off “Usage stats” and “Crash reports” in Settings to stop sending them.',
+					`To request deletion of data already sent, email ${site.email} with the subject Vernhald Chronicles Data Deletion Request. Tell us your device and roughly when you played, and we will explain what we can identify and reply with the result. Do not send passwords or payment receipts.`
+				]
+			},
+			{
+				title: 'The discontinued league and in-app purchases',
+				body: [
+					'The anonymous identifiers, decks, match records and entitlement links used by the scheduled league and purchase checks in earlier versions were all deleted from our server on 1 January 2027. You do not need to request this.',
+					'Google Play and App Store purchase history and data processed by advertising providers follow the respective provider’s deletion process.'
 				]
 			}
 		],
-		footerNote:
-			'We use only the minimum information needed to verify ownership and communicate the result.'
+		footerNote: 'We use only the minimum information needed to process the request and reply.'
 	}
 };
