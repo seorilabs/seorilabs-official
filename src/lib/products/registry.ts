@@ -1942,6 +1942,12 @@ export const products: Product[] = [
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [],
 		media: { icon: '/products/crest-and-morph/icon-256.webp' },
-		legal: []
+		legal: [
+			{
+				kind: 'privacy',
+				path: { ko: '/apps/crest-and-morph/privacy/', en: '/en/apps/crest-and-morph/privacy/' },
+				updated: '2027-01-01'
+			}
+		]
 	}
 ];
