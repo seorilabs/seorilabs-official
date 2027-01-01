@@ -7,7 +7,7 @@ const shot = (file: string, alt: string, en = false): LandingMedia => ({
 	height: 1168
 });
 
-/** 화면은 App Store 등록 화면이다. 정기 리그는 온라인, 도전과 무한모드는 오프라인으로 나눠 적는다. */
+/** 화면은 App Store 등록 화면이다. */
 export const vernhaldLanding: AppLandingSet = {
 	ko: {
 		metaTitle: '베른할드 연대기 - 혼자 하는 20라운드 오토체스',
@@ -16,12 +16,7 @@ export const vernhaldLanding: AppLandingSet = {
 		kicker: '혼자 두는 중세 판타지 오토체스',
 		title: '베른할드 연대기',
 		lead: '오토체스를 하고 싶지만 여덟 명이 모이기를 기다리거나 남의 속도에 맞추기 싫은 사람을 위한 게임입니다. 상점에서 말을 사고 판을 짜는 시간에 제한 없이, 혼자 20라운드를 버팁니다.',
-		quickFacts: [
-			'무료, 선택형 광고와 구매',
-			'한 판 15~20분',
-			'도전은 오프라인',
-			'판 밖 전투력 없음'
-		],
+		quickFacts: ['무료, 선택형 광고', '한 판 15~20분', '오프라인 플레이', '판 밖 전투력 없음'],
 		installCtaTitle: '첫 판 시작하기',
 		applicationCategory: 'GameApplication',
 		operatingSystem: 'Android, iOS',
@@ -70,7 +65,7 @@ export const vernhaldLanding: AppLandingSet = {
 			{
 				kind: 'feature-list',
 				id: 'modes',
-				title: '세 가지로 즐깁니다',
+				title: '두 가지로 즐깁니다',
 				items: [
 					{
 						title: '도전',
@@ -79,31 +74,25 @@ export const vernhaldLanding: AppLandingSet = {
 					{
 						title: '무한모드',
 						body: '첫 판을 마치면 열립니다. 체력이 남아 있는 한 20라운드 뒤로도 계속 갑니다.'
-					},
-					{
-						title: '정기 리그',
-						body: '준비판에서 완성한 덱을 등록하면 7일 동안 하루 세 번 자동으로 경기가 열립니다. 결과와 월간 순위를 보고, 전투를 다시 재생합니다.'
 					}
 				],
-				media: [shot('05-title', '새 판, 리그, 말 도감, 상점 버튼이 있는 베른할드 연대기 첫 화면')]
+				media: [shot('05-title', '새 판과 말 도감 버튼이 있는 베른할드 연대기 첫 화면')]
 			},
 			{
 				kind: 'policy',
 				id: 'pricing',
-				title: '광고, 구매, 저장',
+				title: '광고와 저장',
 				bullets: [
-					'무료로 시작하며, 판을 유리하게 만드는 영구 강화는 팔지도 쌓이지도 않습니다.',
+					'무료이며 인앱 구매가 없습니다. 판을 유리하게 만드는 영구 강화도 쌓이지 않습니다.',
 					'광고는 강화 카드를 다시 뽑거나 진 뒤에 체력을 되찾고 싶을 때 직접 고르는 보상형뿐입니다. 전면 광고와 배너는 없습니다.',
-					'"광고 없는 보상"을 사면 같은 보상을 광고 없이 받습니다. 확장 팩 1은 해적과 태엽 출신, 새 강화 카드, 악몽 단계를 더합니다. 둘 다 한 번만 삽니다.',
-					'도전과 무한모드 진행은 기기에 저장됩니다. 구매는 같은 스토어 계정으로 복원되지만 지워진 진행은 돌아오지 않습니다.',
-					'리그에 참가하면 등록한 덱과 경기 결과가 서버에 저장되고 다른 이용자에게 보일 수 있습니다.'
+					'도전과 무한모드 진행은 기기에만 저장됩니다. 앱을 지우면 함께 사라지고 돌아오지 않습니다.'
 				]
 			}
 		],
 		faq: [
 			{
 				q: '다른 사람과 실시간으로 겨루나요?',
-				a: '아니요. 도전과 무한모드는 혼자 합니다. 정기 리그는 미리 등록한 덱끼리 자동으로 싸우는 방식이라 접속해 있지 않아도 됩니다.'
+				a: '아니요. 도전과 무한모드 모두 혼자 합니다.'
 			},
 			{
 				q: '오토체스를 처음 해도 되나요?',
@@ -111,11 +100,7 @@ export const vernhaldLanding: AppLandingSet = {
 			},
 			{
 				q: '인터넷이 필요한 부분은 어디인가요?',
-				a: '정기 리그와 상점 구매, 광고 보상에 연결이 필요합니다. 도전과 무한모드는 연결 없이 진행됩니다.'
-			},
-			{
-				q: '리그에 참가하려면 가입해야 하나요?',
-				a: '이름이나 이메일로 가입하지 않습니다. 리그에 연결할 때 익명 식별자가 만들어집니다.'
+				a: '광고 보상을 받을 때만 필요합니다. 도전과 무한모드는 연결 없이 진행됩니다.'
 			}
 		],
 		support: landingSupport.ko
@@ -128,9 +113,9 @@ export const vernhaldLanding: AppLandingSet = {
 		title: 'Vernhald Chronicles',
 		lead: 'For anyone who likes auto chess but not the lobby. No waiting for seven other players, and no shop timer. Take as long as you want to build a team, then see whether it lasts 20 rounds.',
 		quickFacts: [
-			'Free, optional ads and purchases',
+			'Free, optional ads',
 			'15-20 minutes a run',
-			'Challenge plays offline',
+			'Plays offline',
 			'No power carried between runs'
 		],
 		installCtaTitle: 'Start your first run',
@@ -189,7 +174,7 @@ export const vernhaldLanding: AppLandingSet = {
 			{
 				kind: 'feature-list',
 				id: 'modes',
-				title: 'Three ways to play',
+				title: 'Two ways to play',
 				items: [
 					{
 						title: 'Challenge',
@@ -198,33 +183,25 @@ export const vernhaldLanding: AppLandingSet = {
 					{
 						title: 'Endless',
 						body: 'Opens after your first run. Keep going past round 20 for as long as your health holds.'
-					},
-					{
-						title: 'Scheduled league',
-						body: 'Submit a finished deck and it plays automatic matches three times a day for seven days. Check results and the monthly ranking, or replay a fight.'
 					}
 				],
-				media: [
-					shot('05-title', 'Title screen with New run, League, Piece catalogue, and Shop', true)
-				]
+				media: [shot('05-title', 'Title screen with New run and Piece catalogue', true)]
 			},
 			{
 				kind: 'policy',
 				id: 'pricing',
-				title: 'Ads, purchases, and saves',
+				title: 'Ads and saves',
 				bullets: [
-					'The game is free to start. Permanent power is neither sold nor earned between runs.',
+					'The game is free with no in-app purchases, and no permanent power builds up between runs.',
 					'The only ads are ones you pick, to redraw upgrade cards or recover health after a loss. There are no full-screen or banner ads.',
-					'Ad-free rewards gives the same bonuses without watching. Expansion Pack 1 adds the Corsairs and Clockwork origins, more upgrade cards, and the Nightmare step. Both are one-time purchases.',
-					'Challenge and Endless progress is saved on the device. The same store account restores purchases, but not deleted progress.',
-					'If you join the league, your submitted deck and results are stored on a server and may be shown to other players.'
+					'Challenge and Endless progress is saved only on the device. Uninstalling the app deletes it for good.'
 				]
 			}
 		],
 		faq: [
 			{
 				q: 'Do I play against people in real time?',
-				a: 'No. Challenge and Endless are solo. The league runs saved decks against each other automatically, so you do not have to be online at match time.'
+				a: 'No. Both Challenge and Endless are solo.'
 			},
 			{
 				q: 'Is it a good first auto chess game?',
@@ -232,11 +209,7 @@ export const vernhaldLanding: AppLandingSet = {
 			},
 			{
 				q: 'Which parts need internet?',
-				a: 'The league, shop purchases, and ad rewards. Challenge and Endless run offline.'
-			},
-			{
-				q: 'Do I need an account for the league?',
-				a: 'You never enter a name or email. An anonymous ID is created when you connect.'
+				a: 'Only ad rewards. Challenge and Endless run offline.'
 			}
 		],
 		support: landingSupport.en

@@ -783,15 +783,15 @@ export const products: Product[] = [
 		status: 'live',
 		category: 'game',
 		hasLanding: true,
-		updatedOn: '2026-12-23',
+		updatedOn: '2027-01-01',
 		name: { ko: '베른할드 연대기', en: 'Vernhald Chronicles' },
 		tagline: {
-			ko: '장난감 말을 합쳐 도전·무한모드와 정기 리그를 즐기는 오토체스',
-			en: 'Merge toy pieces for 20-round challenges, endless runs and a scheduled league.'
+			ko: '말을 사고 합쳐 20라운드를 버티는 혼자 하는 오토체스',
+			en: 'Single-player auto chess with 20-round challenges and endless runs.'
 		},
 		description: {
-			ko: '말을 사고 합쳐 20라운드를 버티는 싱글 오토체스. 도전과 무한모드는 오프라인으로, 정기 리그는 온라인으로 즐깁니다.',
-			en: 'Single-player auto chess: buy, merge, and place pieces to survive 20 rounds. Challenge and Endless play offline, with an online scheduled league.'
+			ko: '말을 사고 합쳐 20라운드를 버티는 싱글 오토체스. 도전과 무한모드를 오프라인으로 즐깁니다.',
+			en: 'Single-player auto chess: buy, merge, and place pieces to survive 20 rounds. Challenge and Endless both play offline.'
 		},
 		badges: { ko: ['게임'], en: ['Game'] },
 		channels: [
@@ -803,12 +803,12 @@ export const products: Product[] = [
 			{
 				kind: 'privacy',
 				path: { ko: '/apps/vernhald/privacy/', en: '/en/apps/vernhald/privacy/' },
-				updated: '2026-10-06'
+				updated: '2027-01-01'
 			},
 			{
 				kind: 'account-deletion',
 				path: { ko: '/apps/vernhald/account-deletion/', en: '/en/apps/vernhald/account-deletion/' },
-				updated: '2026-10-06'
+				updated: '2027-01-01'
 			}
 		]
 	},
