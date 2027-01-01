@@ -1926,5 +1926,22 @@ export const products: Product[] = [
 				updated: '2026-12-09'
 			}
 		]
+	},
+	{
+		slug: 'crest-and-morph',
+		order: 144,
+		status: 'upcoming',
+		category: 'game',
+		hasLanding: false,
+		updatedOn: '2027-01-01',
+		name: { ko: '크레스티드 모프 숍: 도마뱀 키우기', en: 'Crest & Morph: Gecko Shop' },
+		tagline: {
+			ko: '무늬를 살펴 게코를 들이고, 교배로 새끼를 키우며 129종 모프를 모으는 도마뱀 가게 경영 게임.',
+			en: 'Run a cozy gecko shop: check markings, breed crested geckos, collect 129 morphs.'
+		},
+		badges: { ko: ['게임'], en: ['Game'] },
+		channels: [],
+		media: { icon: '/products/crest-and-morph/icon-256.webp' },
+		legal: []
 	}
 ];
