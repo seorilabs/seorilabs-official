@@ -63,7 +63,7 @@ export const crestAndMorphPrivacyContent: Record<'ko' | 'en', LegalDocContent> =
 			{
 				title: 'We do not collect your data',
 				body: [
-					'The game does not collect personal data or usage statistics. It has no account, ads or analytics, and it does not send your game to a Seori Labs server.'
+					'The game does not collect personal data or usage statistics. It has no account, ads or analytics, and it does not send your game progress to a Seori Labs server.'
 				]
 			},
 			{
@@ -75,7 +75,7 @@ export const crestAndMorphPrivacyContent: Record<'ko' | 'en', LegalDocContent> =
 			{
 				title: 'Optional purchases',
 				body: [
-					'The store where you buy an item processes the payment. Seori Labs does not receive card or bank details. The game checks the purchase confirmed by the store on your device only. It saves which items you own, a scrambled form of the transaction number that cannot be read back, and the time of any purchase still waiting for approval.',
+					'The store where you buy an item processes the payment. Seori Labs does not receive card or bank details. The game checks purchases confirmed by the store, and it does so only on your device. It saves which items you own, a scrambled form of the transaction number that cannot be read back, and when you requested any purchase that is still waiting for approval.',
 					'In the seller tools of each store, Seori Labs can see sales records such as the item, price and country. We use them only for refunds, support and tax reporting.'
 				],
 				items: [

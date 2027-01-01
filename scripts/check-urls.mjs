@@ -21,6 +21,7 @@ const KO_PATHS = [
 	'/ja/apps/jomul/privacy/',
 	'/apps/babycare/privacy/',
 	'/apps/babycare/account-deletion/',
+	'/apps/crest-and-morph/privacy/',
 	'/apps/cutlist-offcut/privacy/',
 	'/apps/fretrelay/privacy/',
 	'/apps/limitpack/privacy/',
