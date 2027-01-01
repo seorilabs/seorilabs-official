@@ -48,7 +48,8 @@
 		...(installUrls.length > 0 ? { installUrl: installUrls } : {}),
 		...(product.releasedOn ? { datePublished: product.releasedOn } : {}),
 		publisher: { '@id': ORGANIZATION_ID },
-		offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }
+		// 유료 제품의 가격은 스토어에서 바뀌므로 원장에 적지 않는다. 틀린 값을 알리지 않게 비워 둔다.
+		...(product.paid ? {} : { offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' } })
 	});
 
 	const videoProduct = $derived(videoProducts.find(({ slug }) => slug === product.slug));
@@ -202,7 +203,11 @@
 				{/if}
 
 				{#if section.kind !== 'policy' && section.kind !== 'changelog' && section.media}
-					<div class="shots" class:single={section.media.length === 1}>
+					<div
+						class="shots"
+						class:single={section.media.length === 1}
+						class:wide={section.media.every(({ width, height }) => width > height)}
+					>
 						{#each section.media as media (media.src)}
 							<img
 								src={media.src}
@@ -435,6 +440,10 @@
 		grid-template-columns: repeat(auto-fit, minmax(220px, 270px));
 		gap: 16px;
 		margin-top: 28px;
+	}
+
+	.shots.wide {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
 	}
 
 	.shots img {
