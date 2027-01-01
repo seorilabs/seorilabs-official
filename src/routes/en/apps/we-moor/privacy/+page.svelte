@@ -7,6 +7,7 @@
 	locale="en"
 	content={weMoorPrivacyContent.en}
 	docKind="privacy"
+	productSlug="we-moor"
 	documentPaths={[
 		{ key: 'ko', path: '/apps/we-moor/privacy/' },
 		{ key: 'en', path: '/en/apps/we-moor/privacy/' }

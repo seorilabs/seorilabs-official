@@ -13,6 +13,7 @@
 	locale="ko"
 	content={bettaAtelierPrivacyContent.ko}
 	docKind="privacy"
+	productSlug="betta-raising"
 	documentPaths={bettaAtelierPrivacyPaths}
 	{contactHref}
 />

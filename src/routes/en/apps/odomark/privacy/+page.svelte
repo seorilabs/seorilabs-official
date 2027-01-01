@@ -7,5 +7,6 @@
 	locale="en"
 	content={odomarkPrivacyContent.en}
 	docKind="privacy"
+	productSlug="odomark"
 	documentPaths={odomarkPrivacyPaths}
 />

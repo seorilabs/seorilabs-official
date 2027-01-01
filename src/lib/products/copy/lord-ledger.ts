@@ -3,8 +3,8 @@ import { landingSupport, type AppLandingSet, type LandingMedia } from '$lib/prod
 const shot = (file: string, alt: string, en = false): LandingMedia => ({
 	src: `/products/lord-ledger/shots/${en ? 'en/' : ''}${file}.webp`,
 	alt,
-	width: 960,
-	height: 540
+	width: 1280,
+	height: 720
 });
 
 /** 규칙 수치는 공개 버전 1.4.0의 core/ 코드와 data/ 파일에서 읽었다. 처리방침은 게임 전용 문서를 따른다. */

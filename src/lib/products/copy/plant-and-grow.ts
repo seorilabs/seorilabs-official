@@ -3,8 +3,8 @@ import { landingSupport, type AppLandingSet, type LandingMedia } from '$lib/prod
 const shot = (file: string, alt: string, en = false): LandingMedia => ({
 	src: `/products/plant-and-grow/shots/${en ? 'en/' : ''}${file}.webp`,
 	alt,
-	width: 960,
-	height: 540
+	width: 1600,
+	height: 900
 });
 
 export const plantAndGrowLanding: AppLandingSet = {

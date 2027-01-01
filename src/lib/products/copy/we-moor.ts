@@ -3,8 +3,8 @@ import { landingSupport, type AppLandingSet, type LandingMedia } from '$lib/prod
 const shot = (file: string, alt: string, en = false): LandingMedia => ({
 	src: `/products/we-moor/shots/${en ? 'en/' : ''}${file}.webp`,
 	alt,
-	width: 960,
-	height: 540
+	width: 1280,
+	height: 720
 });
 
 /** Android 공개판 기준이다. 친구 마을과 클라우드 저장은 코드에만 있고 공개판에서 꺼져 있어 쓰지 않는다. */

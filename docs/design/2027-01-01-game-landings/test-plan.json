@@ -1,8 +1,14 @@
 {
 	"schemaVersion": 1,
 	"level": "L3",
-	"baseline": "7726369526abfdb9c485ba13ca893b51413eb94c",
-	"changedFeatures": ["product-catalog", "product-landings", "seo-discovery"],
+	"baseline": "26f2fc6b01163b7bd5c602fdbc35efc885e5da42",
+	"changedFeatures": [
+		"product-catalog",
+		"product-landings",
+		"legal-documents",
+		"support-contact",
+		"seo-discovery"
+	],
 	"environments": ["dev"],
 	"redesign": true,
 	"foundationRerun": false,
