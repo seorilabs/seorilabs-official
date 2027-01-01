@@ -49,7 +49,7 @@ export const cyclePairAccountDeletionContent: Record<Locale, LegalDocContent> = 
 			{
 				title: '처리 시점과 보존 정보',
 				body: [
-					'삭제를 확인하면 서버가 데이터를 재귀적으로 삭제합니다. 삭제 요청 응답이 유실되어도 15분 주기 finalizer가 완료를 보장하며, 완료가 확인되기 전까지 기기에서는 기존 민감정보 접근이 차단됩니다.',
+					'삭제를 확인하면 서버가 데이터를 재귀적으로 삭제합니다. 삭제 요청 응답이 유실되거나 처리가 중단되어도 하루 한 번 실행되는 정리 작업이 이어서 완료하며, 완료가 확인되기 전까지 기기에서는 기존 민감정보 접근이 차단됩니다.',
 					'삭제 완료 확인은 기기에만 저장되는 1회성 receipt로 이루어지고 서버에는 receipt의 해시만 남습니다.',
 					'계정 삭제 시에는 그 계정이 속했던 Pair의 해제 기록(pairTombstones)도 함께 삭제되므로 삭제 후 서버에 남는 Pair 식별 정보가 없습니다.',
 					'백업에 잔존하는 데이터는 삭제 요청일로부터 30일 이내에 파기합니다.',
@@ -106,7 +106,7 @@ export const cyclePairAccountDeletionContent: Record<Locale, LegalDocContent> = 
 			{
 				title: 'Timing and retained information',
 				body: [
-					'Once confirmed, the server deletes your data recursively. If the response is lost, a finalizer that runs every 15 minutes guarantees completion, and the device blocks access to previous sensitive data until completion is confirmed.',
+					'Once confirmed, the server deletes your data recursively. If the response is lost or processing is interrupted, a cleanup job that runs once a day completes the deletion, and the device blocks access to previous sensitive data until completion is confirmed.',
 					'Completion is confirmed with a single-use receipt stored only on the device; the server keeps only a hash of that receipt.',
 					'Account deletion also removes the unlink records for pairs your account belonged to, so no pair-identifying information about you remains on the server afterwards.',
 					'Data remaining in backups is destroyed within 30 days of the deletion request.',
