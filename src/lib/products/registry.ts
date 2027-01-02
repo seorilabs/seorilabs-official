@@ -1949,5 +1949,39 @@ export const products: Product[] = [
 				updated: '2027-01-01'
 			}
 		]
+	},
+	{
+		slug: 'planet-merge',
+		order: 145,
+		status: 'upcoming',
+		category: 'game',
+		hasLanding: false,
+		updatedOn: '2027-01-02',
+		name: {
+			ko: '달에서 태양까지',
+			en: 'Moon to Sun'
+		},
+		tagline: {
+			ko: '큰 행성의 중력으로 휘는 점선을 따라 조준하고, 같은 천체를 합쳐 두 태양을 만나게 해 보세요.',
+			en: 'Use gravity to curve your aim, merge planets and bring two suns together.'
+		},
+		badges: {
+			ko: ['게임', '유료'],
+			en: ['Game', 'Paid']
+		},
+		channels: [],
+		media: {
+			icon: '/products/planet-merge/icon-256.webp'
+		},
+		legal: [
+			{
+				kind: 'privacy',
+				path: {
+					ko: '/apps/planet-merge/privacy/',
+					en: '/en/apps/planet-merge/privacy/'
+				},
+				updated: '2027-01-02'
+			}
+		]
 	}
 ];
