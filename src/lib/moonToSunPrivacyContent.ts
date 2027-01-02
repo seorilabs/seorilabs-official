@@ -22,13 +22,13 @@ export const moonToSunPrivacyContent: Record<'ko' | 'en', LegalDocContent> = {
 			{
 				title: '게임 기록',
 				body: [
-					'별도 회원 가입 없이 세 가지 모드를 이용할 수 있습니다. 기기는 진행 중인 판, 최고 점수, 퍼즐 기록, 발견한 천체, 배지와 설정을 저장합니다. 앱은 게임 플레이 분석, 맞춤형 광고, 앱 내 결제를 사용하지 않습니다. 유료 다운로드와 환불은 구입한 마켓에서 처리합니다.'
+					'별도 회원 가입 없이 세 가지 모드를 이용할 수 있습니다. 기기는 진행 중인 판, 최고 점수, 퍼즐 기록, 발견한 천체, 배지와 설정을 저장합니다. Seori Labs는 플레이를 분석하지 않습니다. 게임에는 광고와 앱 내 결제가 없습니다. 유료 다운로드와 환불은 구입한 마켓에서 처리합니다.'
 				]
 			},
 			{
 				title: '순위와 업적',
 				body: [
-					'기기와 플랫폼 설정에 따라 게임 서비스에 자동으로 로그인될 수 있습니다. 게임 서비스에 연결하면 플랫폼의 플레이어 식별자를 사용해 계정별로 전송 대기 중인 기록과 처리 결과를 기기에 구분하여 보관합니다. Google Play Games 또는 Apple Game Center에서 클래식 최고 점수와 업적을 처리합니다. 순위표에 표시되는 프로필과 점수의 공개 범위는 각 플랫폼의 설정에 따릅니다. 네트워크에 연결되지 않아도 게임을 진행할 수 있습니다.'
+					'기기와 플랫폼 설정에 따라 게임 서비스에 자동으로 로그인될 수 있습니다. 게임 서비스에 연결하면 플랫폼의 플레이어 식별자를 사용해 계정별로 전송 대기 중인 기록과 처리 결과를 기기에 구분하여 보관합니다. Google Play Games 또는 Apple Game Center에서 클래식 최고 점수와 업적을 처리합니다. 순위표에 표시되는 프로필과 점수의 공개 범위는 각 플랫폼의 설정에 따릅니다. 네트워크에 연결되지 않아도 게임을 진행할 수 있습니다. Android에서는 Google Play 게임즈가 서비스 안정성과 개선을 위해 사용 정보와 진단 정보를 자동으로 수집합니다. Google은 게임 프로필을 만들거나 바꿀 때 게이머 이름과 아바타를 처리합니다. 이 게임은 친구 목록을 요청하지 않습니다. Google Play 게임즈 프로필에서 이 게임의 데이터를 삭제할 수 있습니다.'
 				]
 			},
 			{
@@ -87,13 +87,13 @@ export const moonToSunPrivacyContent: Record<'ko' | 'en', LegalDocContent> = {
 			{
 				title: 'Progress on this device',
 				body: [
-					'All three modes work without a separate game account. The device stores your current games, scores, puzzle progress, discoveries, badges and preferences. The game has no gameplay analytics, ads or in-app purchases. The store where you bought the game handles payment and refund requests.'
+					'All three modes work without a separate game account. The device stores your current games, scores, puzzle progress, discoveries, badges and preferences. Seori Labs does not analyze your gameplay. The game has no ads or in-app purchases. The store where you bought the game handles payment and refund requests.'
 				]
 			},
 			{
 				title: 'Rankings and achievements',
 				body: [
-					'Your device or platform settings may sign you into a game service automatically. When connected, the game uses your platform player identifier to keep pending and acknowledged results separate for each account on this device. Google Play Games or Apple Game Center handles your Classic best score and achievements. Your platform settings govern how your profile and scores appear to other players. You can play offline.'
+					'Your device or platform settings may sign you into a game service automatically. When connected, the game uses your platform player identifier to keep pending and acknowledged results separate for each account on this device. Google Play Games or Apple Game Center handles your Classic best score and achievements. Your platform settings govern how your profile and scores appear to other players. You can play offline. On Android, Google Play Games automatically collects usage and diagnostic data for service stability and improvements. Google processes your gamer name and avatar when you create or update a gaming profile. This game does not request your friends list. You can delete data for this game in your Google Play Games profile.'
 				]
 			},
 			{

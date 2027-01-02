@@ -1955,7 +1955,33 @@ export const products: Product[] = [
 		order: 145,
 		status: 'upcoming',
 		category: 'game',
-		hasLanding: false,
+		hasLanding: true,
+		paid: true,
+		video: {
+			orientation: 'portrait',
+			youtube: {
+				ko: {
+					id: '78fPhXL5NKc',
+					details: {
+						title: '달에서 태양까지 | 중력으로 궤적을 그리는 행성 합치기',
+						description:
+							'목성 옆에서 달을 놓으면 어디에 닿을까요? 지구와 그보다 큰 천체의 중력이 작은 천체가 떨어지는 길을 살짝 휘게 해요. 손가락을 움직이면 금빛 점선이 휘고, 끝에 있는 원이 처음 닿을 위치를 알려 줍니다. 원하는 궤적을 찾았다면 손을 떼세요.\n\n한 수 퍼즐 24번에서 금성을 지구로 바꿔 보세요. 오른쪽에서 중력을 타고 내려온 지구가 여섯 번의 합체를 거쳐 블랙홀을 만들 수 있어요.',
+						uploadedOn: '2027-01-02',
+						seconds: 24
+					}
+				},
+				en: {
+					id: 'KJEJPR3AEeo',
+					details: {
+						title: 'Moon to Sun | Bend each drop with gravity',
+						description:
+							'Where will the Moon land if you drop it beside Jupiter? Gravity from Earth and larger bodies gently bends the path of smaller ones as they fall. Slide your finger to bend the golden dotted line. The circle at its tip shows where your drop will first touch down.\n\nTry puzzle 24. Swap Venus for Earth, aim near the right edge and let gravity start a chain of six merges that ends in a black hole.',
+						uploadedOn: '2027-01-02',
+						seconds: 24
+					}
+				}
+			}
+		},
 		updatedOn: '2027-01-02',
 		name: {
 			ko: '달에서 태양까지',
