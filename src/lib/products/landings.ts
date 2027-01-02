@@ -26,6 +26,7 @@ import { monsterPartyLanding } from '$lib/products/copy/monster-party';
 import { myLittleParasiteLanding } from '$lib/products/copy/my-little-parasite';
 import { odomarkLanding } from '$lib/products/copy/odomark';
 import { pepperWarsLanding } from '$lib/products/copy/pepper-wars';
+import { moonToSunLanding } from '$lib/products/copy/planet-merge';
 import { plantAndGrowLanding } from '$lib/products/copy/plant-and-grow';
 import { reascendLanding } from '$lib/products/copy/reascend';
 import { royalAcademyLanding } from '$lib/products/copy/royal-academy';
@@ -71,6 +72,7 @@ export const appLandings: Record<string, AppLandingSet> = {
 	'my-little-parasite': myLittleParasiteLanding,
 	odomark: odomarkLanding,
 	'pepper-wars': pepperWarsLanding,
+	'planet-merge': moonToSunLanding,
 	'plant-and-grow': plantAndGrowLanding,
 	reascend: reascendLanding,
 	'royal-academy': royalAcademyLanding,

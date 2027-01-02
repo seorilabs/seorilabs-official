@@ -16,7 +16,6 @@
 	import VideoTile from '$lib/ui/VideoTile.svelte';
 	import YouTubeFrame from '$lib/ui/YouTubeFrame.svelte';
 	import { catalogLink, homeHref } from '$lib/ui/nav';
-	import { videoProducts } from './derive';
 
 	let { product, landing, locale }: { product: Product; landing: AppLandingSet; locale: Locale } =
 		$props();
@@ -53,7 +52,7 @@
 		...(product.paid ? {} : { offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' } })
 	});
 
-	const videoProduct = $derived(videoProducts.find(({ slug }) => slug === product.slug));
+	const videoProduct = $derived(product.video ? { ...product, video: product.video } : undefined);
 	const video = $derived(videoProduct?.video.youtube[locale]);
 	let playing = $state(false);
 	let player = $state<HTMLDivElement>();

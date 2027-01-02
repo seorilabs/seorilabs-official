@@ -16,7 +16,9 @@ export const upcomingProducts: Product[] = products
  * 반드시 같은 목록을 써야 한다. 어긋나면 prerender가 없는 페이지를 크롤하거나
  * entry generator mismatch로 빌드가 깨진다.
  */
-export const landingProducts: Product[] = liveProducts.filter((product) => product.hasLanding);
+export const landingProducts: Product[] = products
+	.filter((product) => product.hasLanding)
+	.sort(byOrder);
 
 export const landingSlugs: Set<string> = new Set(landingProducts.map((product) => product.slug));
 

@@ -18,11 +18,10 @@
 		showFree?: boolean;
 	} = $props();
 
-	// 출시 전 제품은 랜딩도 스토어 버튼도 만들지 않는다. 미공개 채널이 원장에 적혀 있어도
-	// 스토어 페이지가 없어 죽은 링크가 되기 때문이다.
+	// 출시 전에는 공개된 소개 페이지만 연결하고 마켓 버튼은 숨긴다.
 	const isLive = $derived(product.status === 'live');
 	const landingHref = $derived(
-		isLive && product.hasLanding ? `${locale === 'ko' ? '' : '/en'}/apps/${product.slug}/` : null
+		product.hasLanding ? `${locale === 'ko' ? '' : '/en'}/apps/${product.slug}/` : null
 	);
 	const name = $derived(product.name[locale]);
 	const price = $derived(
@@ -69,7 +68,11 @@
 				</div>
 			</div>
 		</details>
-	{:else}<div class="preview">{@render heading()}</div>{/if}
+	{:else if landingHref}<a class="preview" href={landingHref}>{@render heading()}</a>{:else}<div
+			class="preview"
+		>
+			{@render heading()}
+		</div>{/if}
 </article>
 
 <style>
